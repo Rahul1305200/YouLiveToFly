@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/YouLiveToFly/">
+  <title>men – You Live to Fly</title>
+  <meta name="description" content="men">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/brand/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital@0;1&display=swap">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== Global header ===================== -->
+  <header class="site-header" data-header>
+    <div class="site-header__bar">
+      <button class="icon-btn site-header__menu-btn" type="button" aria-expanded="false" aria-controls="drawer" data-drawer-open>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__list" role="list">
+          <li class="site-nav__item site-nav__item--has-menu">
+            <a class="site-nav__link" href="/YouLiveToFly/shop/">Shop</a>
+            <div class="mega">
+              <div class="mega__inner">
+                <ul class="mega__links" role="list">
+                  <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
+                  <li><a href="/YouLiveToFly/product-category/street-collection/">YLTF Street Collection</a></li>
+                  <li><a href="/YouLiveToFly/shop/">All</a></li>
+                </ul>
+                <div class="mega__floor" aria-hidden="true">
+                  <a class="mega__tile" href="/YouLiveToFly/product-category/be-bold-collection/" tabindex="-1">
+                    <span class="mega__figure"><img src="assets/img/products/forever-charming-side-cutout-organza-gown-1-700.webp" width="700" height="875" alt="" loading="lazy" decoding="async"></span>
+                    <span>Be Bold Collection</span>
+                  </a>
+                  <a class="mega__tile" href="/YouLiveToFly/product-category/street-collection/" tabindex="-1">
+                    <span class="mega__figure"><img src="assets/img/products/conquering-attitude-black-wash-denim-jacket-and-pants-set-1-700.webp" width="700" height="875" alt="" loading="lazy" decoding="async"></span>
+                    <span>YLTF Street Collection</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/runway/">Runway</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/blog/">Blog</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/about/">About</a></li>
+        </ul>
+      </nav>
+
+      <a class="brand" href="/YouLiveToFly/" aria-label="You Live to Fly, home">
+        <img class="brand__logo" src="assets/img/brand/logo-yltf.png" width="2259" height="277" alt="">
+      </a>
+
+      <ul class="site-tools" role="list">
+        <li>
+          <button class="icon-btn" type="button" aria-haspopup="dialog" aria-controls="search" data-search-open>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+            <span class="visually-hidden">Search</span>
+          </button>
+        </li>
+        <li class="site-tools__wide">
+          <a class="icon-btn" href="/YouLiveToFly/my-account-2/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.4-6 8-6s6.5 2 8 6"/></svg>
+            <span class="visually-hidden">Account</span>
+          </a>
+        </li>
+        <li class="site-tools__wide">
+          <a class="icon-btn" href="/YouLiveToFly/wishlist-2/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg>
+            <span class="visually-hidden">Wishlist</span>
+          </a>
+        </li>
+        <li>
+          <a class="icon-btn" href="/YouLiveToFly/cart-2/" data-cart-open>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="bag__count" aria-hidden="true">0</span>
+            <span class="visually-hidden">Bag, 0 items</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </header>
+
+  <!-- Search -->
+  <dialog class="search-panel" id="search" aria-label="Search">
+    <div class="search-panel__inner">
+      <form class="search-panel__form" role="search" action="/YouLiveToFly/" data-search-form>
+        <label class="visually-hidden" for="search-q">Search products</label>
+        <svg class="search-panel__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input class="search-panel__input" id="search-q" type="search" name="s" placeholder="Search products" autocomplete="off" spellcheck="false" data-search-input>
+        <input type="hidden" name="post_type" value="product">
+        <button class="icon-btn" type="button" data-search-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+          <span class="visually-hidden">Close search</span>
+        </button>
+      </form>
+
+      <div class="search-panel__body">
+        <div class="search-panel__idle" data-search-idle>
+          <div class="search-panel__group">
+            <h2 class="search-panel__heading">Collections</h2>
+            <ul class="search-panel__collections" role="list">
+              <li><a class="btn btn--ghost" href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
+              <li><a class="btn btn--ghost" href="/YouLiveToFly/product-category/street-collection/">YLTF Street Collection</a></li>
+              <li><a class="btn btn--ghost" href="/YouLiveToFly/shop/">All products</a></li>
+            </ul>
+          </div>
+          <div class="search-panel__group">
+            <h2 class="search-panel__heading">Popular</h2>
+            <ul class="search-results" role="list" data-search-popular data-look-set></ul>
+          </div>
+        </div>
+        <div class="search-panel__group" data-search-results-wrap hidden>
+          <h2 class="search-panel__heading" data-search-status aria-live="polite"></h2>
+          <ul class="search-results" role="list" data-search-results data-look-set></ul>
+          <a class="btn btn--ghost search-panel__all" href="/YouLiveToFly/shop/" data-search-all hidden>View all results</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Look view: a look takes over the screen -->
+  <dialog class="lookview" id="lookview" aria-labelledby="lv-title">
+    <div class="lookview__stage" data-lv-stage>
+      <div class="lookview__figure"><img data-lv-img src="data:," width="1400" height="1750" alt=""></div>
+      <div class="lookview__nav">
+        <button class="icon-btn" type="button" data-lv-prev>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+          <span class="visually-hidden">Previous look</span>
+        </button>
+        <span class="lookview__count" data-lv-count></span>
+        <button class="icon-btn" type="button" data-lv-next>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+          <span class="visually-hidden">Next look</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="lookview__panel" data-lv-panel>
+      <button class="icon-btn lookview__close" type="button" data-lv-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        <span class="visually-hidden">Close</span>
+      </button>
+
+      <div class="lookview__content" data-lv-content>
+        <div class="lookview__head">
+          <h2 class="lookview__title" id="lv-title" tabindex="-1" data-lv-title></h2>
+          <p class="lookview__price" data-lv-price></p>
+          <p class="lookview__collection" data-lv-collection></p>
+        </div>
+
+        <ul class="lookview__thumbs" role="list" data-lv-thumbs></ul>
+
+        <form class="lookview__buy" data-lv-form>
+          <fieldset class="sizes" data-lv-sizes-wrap>
+            <legend class="sizes__legend">Size</legend>
+            <div class="sizes__list" data-lv-sizes></div>
+          </fieldset>
+          <button class="btn btn--block" type="submit" data-lv-add>Add to bag</button>
+          <a class="btn btn--ghost btn--block" href="#" data-lv-details>View full details</a>
+          <p class="lookview__msg" aria-live="polite" data-lv-msg></p>
+        </form>
+
+        <div class="lookview__custom" data-lv-custom hidden>
+          <p>This piece was made for the runway in one size. We can make it to your measurements.</p>
+          <a class="btn btn--ghost" href="/YouLiveToFly/custom-order-terms/">Made to measure</a>
+        </div>
+
+        <section class="lookview__more" aria-labelledby="lv-more-title">
+          <h3 class="lookview__more-title" id="lv-more-title" data-lv-more-title></h3>
+          <ul class="lookview__more-list" role="list" data-lv-more></ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Side cart: opens from the bag icon and after Add to bag -->
+  <dialog class="sheet cart" id="cart" aria-labelledby="cart-title">
+    <div class="sheet__head">
+      <h2 class="sheet__title" id="cart-title" tabindex="-1" autofocus>Bag <span class="cart__count" data-cart-count></span></h2>
+      <button class="icon-btn" type="button" data-cart-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        <span class="visually-hidden">Close bag</span>
+      </button>
+    </div>
+    <p class="cart__added" data-cart-added aria-live="polite" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+      <span data-cart-added-text></span>
+    </p>
+    <div class="cart__body">
+      <ul class="cart__items" role="list" data-cart-items></ul>
+      <div class="cart__empty" data-cart-empty>
+        <p>Your bag is empty.</p>
+        <a class="btn" href="/YouLiveToFly/product-category/be-bold-collection/">Shop Be Bold</a>
+        <a class="btn btn--ghost" href="/YouLiveToFly/product-category/street-collection/">Shop Street</a>
+      </div>
+    </div>
+    <div class="cart__foot" data-cart-foot hidden>
+      <p class="cart__row"><span>Subtotal</span><span data-cart-subtotal></span></p>
+      <p class="cart__note">Shipping and taxes are calculated at checkout.</p>
+      <a class="btn btn--block" href="/YouLiveToFly/checkout-2/">Checkout</a>
+      <a class="btn btn--ghost btn--block" href="/YouLiveToFly/cart-2/">View bag</a>
+    </div>
+  </dialog>
+
+  <!-- The full show, with sound, only when asked for; the piece on the runway sits beside it -->
+  <dialog class="film" id="film" aria-label="Los Angeles Fashion Week, the show">
+    <div class="film__screen">
+      <div class="film__video film__vimeo" data-film data-vimeo="1252679003" data-vimeo-title="LA Fashion Week, You Live To Fly"></div>
+    </div>
+    <aside class="film__side" aria-label="On the runway now">
+      <div class="film__side-head">
+        <p class="film__now"><span>On the runway</span> <strong data-film-look>Look 01</strong></p>
+        <button class="icon-btn" type="button" data-film-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+          <span class="visually-hidden">Close the show</span>
+        </button>
+      </div>
+      <div class="film__piece" aria-live="polite" data-film-piece></div>
+      <div class="film__all">
+        <h3 class="film__all-title">All looks</h3>
+        <ol class="film__looks" role="list" data-film-looks></ol>
+      </div>
+    </aside>
+  </dialog>
+
+  <!-- Mobile menu -->
+  <dialog class="drawer" id="drawer" aria-label="Menu">
+    <div class="drawer__head">
+      <a class="brand" href="/YouLiveToFly/" aria-label="You Live to Fly, home">
+        <img class="brand__logo" src="assets/img/brand/logo-yltf.png" width="2259" height="277" alt="">
+      </a>
+      <button class="icon-btn" type="button" data-drawer-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        <span class="visually-hidden">Close menu</span>
+      </button>
+    </div>
+    <nav class="drawer__body" aria-label="Mobile">
+      <div class="drawer__group">
+        <p class="drawer__label">Shop</p>
+        <ul class="drawer__primary" role="list">
+          <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
+          <li><a href="/YouLiveToFly/product-category/street-collection/">YLTF Street Collection</a></li>
+          <li><a href="/YouLiveToFly/shop/">All</a></li>
+        </ul>
+      </div>
+      <ul class="drawer__primary" role="list">
+        <li><a href="/YouLiveToFly/runway/">Runway</a></li>
+        <li><a href="/YouLiveToFly/blog/">Blog</a></li>
+        <li><a href="/YouLiveToFly/about/">About</a></li>
+      </ul>
+      <ul class="drawer__secondary" role="list">
+        <li><a href="/YouLiveToFly/my-account-2/">Account</a></li>
+        <li><a href="/YouLiveToFly/wishlist-2/">Wishlist</a></li>
+        <li><a href="/YouLiveToFly/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </dialog>
+
+  <main class="site-main" id="main">
+    <header class="page-head">
+      <div class="page-head__stack">
+        <p class="page-head__label">Tag</p>
+        <h1 class="page-head__title" data-reveal>men</h1>
+      </div>
+      <p class="page-head__count" data-reveal>2 posts</p>
+    </header>
+    <div class="blog-layout">
+      <div class="blog-main">
+        <ul class="post-rows" role="list" data-post-rows>
+        <li class="post-row" data-post-row data-words="elevate your style: a guide to timeless men&#x27;s fashion (part1) part 1: the art of timeless style when it comes to men&#x27;s fashion, the key to looking good and feeling confident lies in mastering the art of timeless style. fashion isn&#x27;t just about clothing; it&#x27;s a reflection of your… wardrobe style fashion men tips" data-reveal>
+          <a class="post-row__figure" href="/YouLiveToFly/elevate-your-style-a-guide-to-timeless-mens-fashion-part1/" tabindex="-1" aria-hidden="true">
+            <img src="assets/img/about/about-strip-3.webp" width="900" height="1350" alt="" loading="lazy" decoding="async">
+            <span class="date-badge" aria-hidden="true"><span>19.</span><span>Sep</span></span>
+          </a>
+          <div class="post-row__text">
+            <span class="post-meta"><a href="/YouLiveToFly/category/tips/">Tips</a><time datetime="2023-09-19">September 19, 2023</time></span>
+            <h2 class="post-row__title"><a href="/YouLiveToFly/elevate-your-style-a-guide-to-timeless-mens-fashion-part1/">Elevate Your Style: A Guide to Timeless Men&#x27;s Fashion (Part1)</a></h2>
+            <p class="post-row__summary">Part 1: The Art of Timeless Style When it comes to men&#x27;s fashion, the key to looking good and feeling confident lies in mastering the art of timeless style. Fashion isn&#x27;t just about clothing; it&#x27;s a reflection of your personality and a means to make a lasting impression. In this section, we&#x27;ll explore the fundamental principles that form the cornerstone of a stylish and versatile men&#x27;s wardrobe. 1. The Foundation:…</p>
+            <a class="btn btn--ghost" href="/YouLiveToFly/elevate-your-style-a-guide-to-timeless-mens-fashion-part1/">Read More<span class="visually-hidden">: Elevate Your Style: A Guide to Timeless Men&#x27;s Fashion (Part1)</span></a>
+          </div>
+        </li>
+        <li class="post-row" data-post-row data-words="guiding boys to choose the right style for their age: a fashion journey fashion isn&#x27;t just for adults; it&#x27;s a form of self-expression that starts at a young age. as boys grow and develop, their style preferences evolve too. parents and guardians play a vital role in helping them navigate… wardrobe items style fashion boys men tips" data-reveal>
+          <a class="post-row__figure" href="/YouLiveToFly/guiding-boys-to-choose-theire-right-style/" tabindex="-1" aria-hidden="true">
+            <img src="assets/img/blog/jeune-homme-choisissant-chiffons-dans-boutique-vetements-pou.webp" width="1600" height="1066" alt="" loading="lazy" decoding="async">
+            <span class="date-badge" aria-hidden="true"><span>06.</span><span>Sep</span></span>
+          </a>
+          <div class="post-row__text">
+            <span class="post-meta"><a href="/YouLiveToFly/category/tips/">Tips</a><time datetime="2023-09-06">September 6, 2023</time></span>
+            <h2 class="post-row__title"><a href="/YouLiveToFly/guiding-boys-to-choose-theire-right-style/">Guiding Boys to Choose the Right Style for Their Age: A Fashion Journey</a></h2>
+            <p class="post-row__summary">Fashion isn&#x27;t just for adults; it&#x27;s a form of self-expression that starts at a young age. As boys grow and develop, their style preferences evolve too. Parents and guardians play a vital role in helping them navigate this journey by guiding them to choose the right style based on their age. In this blog, we&#x27;ll explore some practical tips on how to do just that while keeping SEO best practices in mind. The…</p>
+            <a class="btn btn--ghost" href="/YouLiveToFly/guiding-boys-to-choose-theire-right-style/">Read More<span class="visually-hidden">: Guiding Boys to Choose the Right Style for Their Age: A Fashion Journey</span></a>
+          </div>
+        </li>
+        </ul>
+        <p class="post-rows__empty" data-post-empty hidden>Sorry, but nothing matched your search terms. Please try again with some different keywords.</p>
+      </div>
+      <aside class="blog-side" aria-label="Blog">
+        <section class="side-block">
+          <h2 class="side-block__title">Search</h2>
+          <form class="side-search" role="search" action="/YouLiveToFly/blog/" method="get" data-post-search-form>
+            <label class="visually-hidden" for="post-q">Search the blog</label>
+            <input class="field" id="post-q" name="q" type="search" placeholder="Search" autocomplete="off" data-post-search>
+          </form>
+        </section>
+        <section class="side-block">
+          <h2 class="side-block__title">Categories</h2>
+          <ul class="side-list" role="list">
+            <li><a href="/YouLiveToFly/category/fashion/"><span>Fashion</span><span class="side-list__count">1</span></a></li>
+            <li><a href="/YouLiveToFly/category/tips/"><span>Tips</span><span class="side-list__count">8</span></a></li>
+          </ul>
+        </section>
+        <section class="side-block">
+          <h2 class="side-block__title">Tags</h2>
+          <div class="chips"><a class="chip" href="/YouLiveToFly/tag/boys/">boys <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/dresses/">Dresses <span class="chip__count">4</span></a><a class="chip" href="/YouLiveToFly/tag/essentials/">Essentials <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/fashion/">fashion <span class="chip__count">6</span></a><a class="chip" href="/YouLiveToFly/tag/fashion-trends/">fashion trends <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/identity/">identity <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/items/">Items <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/makeup/">makeup <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/men/">men <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/selena-gomez/">Selena Gomez <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/style/">Style <span class="chip__count">6</span></a><a class="chip" href="/YouLiveToFly/tag/unique-style/">unique style <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/unique-style-dressing-up-fashion-trends/">unique style; Dressing up; Fashion trends <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/wardrobe/">Wardrobe <span class="chip__count">7</span></a><a class="chip" href="/YouLiveToFly/tag/women/">women <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/zendaya/">Zendaya <span class="chip__count">1</span></a></div>
+        </section>
+        <section class="side-block">
+          <h2 class="side-block__title">Recent Posts</h2>
+          <ul class="side-recent" role="list">
+            <li><a class="side-recent__item" href="/YouLiveToFly/celebrity-red-carpet-looks-what-are-the-fashion-icons-wearing/">
+              <span class="side-recent__figure"><img src="assets/img/about/about-strip-2.webp" width="900" height="1350" alt="" loading="lazy" decoding="async"></span>
+              <span class="side-recent__text"><span class="side-recent__title">Celebrity Red Carpet Looks – What Are the Fashion Icons Wearing</span><time datetime="2025-05-19">May 19, 2025</time></span>
+            </a></li>
+            <li><a class="side-recent__item" href="/YouLiveToFly/comfy-in-style-this-fall-in-sweatshirts-here-is-how-to-style-them/">
+              <span class="side-recent__figure"><img src="assets/img/blog/e72a3177-ylfrose-red2-webblog.webp" width="1200" height="1800" alt="" loading="lazy" decoding="async"></span>
+              <span class="side-recent__text"><span class="side-recent__title">Comfy In Style This Fall in Sweatshirts – Here is How to Style Them</span><time datetime="2023-10-26">October 26, 2023</time></span>
+            </a></li>
+            <li><a class="side-recent__item" href="/YouLiveToFly/unveiling-elegance-crafting-a-unique-identity-through-womens-fashion-part2/">
+              <span class="side-recent__figure"><img src="assets/img/blog/brune-pale-mode-longue-robe-verte-veste-noire-lunettes-solei.webp" width="1600" height="1066" alt="" loading="lazy" decoding="async"></span>
+              <span class="side-recent__text"><span class="side-recent__title">Unveiling Elegance: Crafting a Unique Identity through Women&#x27;s Fashion (Part2)</span><time datetime="2023-09-21">September 21, 2023</time></span>
+            </a></li>
+          </ul>
+        </section>
+        <section class="side-block">
+          <h2 class="side-block__title">Follow us</h2>
+          <div class="chips"><a class="chip" href="https://www.instagram.com/youlivetofly3" rel="noopener" target="_blank">Instagram</a><a class="chip" href="https://www.facebook.com/profile.php?id=100076401091868" rel="noopener" target="_blank">Facebook</a><a class="chip" href="https://www.pinterest.com/youlivetofly/" rel="noopener" target="_blank">Pinterest</a></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===================== Global footer ===================== -->
+  <footer class="site-footer">
+    <!-- Closing call to action on every page: custom design orders (from Custom Order Terms) -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <img class="cta-band__img" src="assets/video/poster-finale.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+      <div class="cta-band__text">
+        <h2 class="cta-band__title" id="cta-title" data-reveal>Custom Design Orders</h2>
+        <p class="cta-band__lede" data-reveal>Custom garments are made specifically for you. Within 3 business days, we send a written quote confirming scope, price, and your scheduled start date.</p>
+        <div class="cta-band__actions" data-reveal>
+          <a class="btn btn--light" href="/YouLiveToFly/contact/?subject=Custom%20order">Start a custom order</a>
+          <a class="btn btn--ghost-light" href="/YouLiveToFly/custom-order-terms/">How it works</a>
+        </div>
+      </div>
+    </section>
+    <div class="site-footer__inner">
+      <div class="site-footer__top">
+        <form data-reveal class="newsletter" action="#" method="post" novalidate data-newsletter>
+          <label class="newsletter__label" for="nl-email">Subscribe to newsletter</label>
+          <div class="newsletter__row">
+            <input class="field" id="nl-email" type="email" name="email" placeholder="Email address" autocomplete="email" required aria-describedby="nl-msg">
+            <button class="btn" type="submit">Subscribe</button>
+          </div>
+          <p class="newsletter__msg" id="nl-msg" aria-live="polite" data-newsletter-msg></p>
+        </form>
+
+        <nav data-reveal class="footer-nav" aria-label="Footer">
+          <div>
+            <h2 class="footer-nav__title">Shop</h2>
+            <ul role="list">
+              <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
+              <li><a href="/YouLiveToFly/product-category/street-collection/">YLTF Street Collection</a></li>
+              <li><a href="/YouLiveToFly/wishlist-2/">Wishlist</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer-nav__title">Discover</h2>
+            <ul role="list">
+              <li><a href="/YouLiveToFly/about/">Our Mission</a></li>
+              <li><a href="/YouLiveToFly/runway/">Runway</a></li>
+              <li><a href="/YouLiveToFly/blog/">Blog</a></li>
+              <li><a href="/YouLiveToFly/order-tracking/">Track and Trace</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer-nav__title">Help &amp; Information</h2>
+            <ul role="list">
+              <li><a href="/YouLiveToFly/custom-order-terms/">Custom Order Terms</a></li>
+              <li><a href="/YouLiveToFly/shipping-return-policy/">Shipping &amp; Return Policy</a></li>
+              <li><a href="/YouLiveToFly/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/YouLiveToFly/contact/">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="site-footer__base">
+        <a class="brand" href="/YouLiveToFly/" aria-label="You Live to Fly, home">
+          <img class="brand__logo" src="assets/img/brand/logo-yltf.png" width="2259" height="277" alt="" loading="lazy">
+        </a>
+        <ul class="socials" role="list" aria-label="Follow You Live to Fly">
+          <li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
+            <span>Instagram</span></a></li>
+          <li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.7V11H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.2c0-.5.3-.7.7-.7z"/></svg>
+            <span>Facebook</span></a></li>
+          <li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.2 9.4 20.5M11 13.5c.6 1 1.4 1.5 2.4 1.5 2.1 0 3.4-1.9 3.4-4.3 0-2.6-2-4.5-4.8-4.5-3 0-5 2.1-5 4.6 0 1 .4 2 1.1 2.4"/></svg>
+            <span>Pinterest</span></a></li>
+        </ul>
+        <p>&copy; 2026 You Live to Fly</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Newsletter: offered once, never on every page load -->
+  <dialog class="nl-pop" id="newsletter-pop" aria-labelledby="nl-pop-title">
+    <div class="nl-pop__figure" aria-hidden="true">
+      <img src="assets/img/products/definite-allure-gold-pom-pom-mini-dress-1-700.webp" width="700" height="875" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="nl-pop__body">
+      <button class="icon-btn nl-pop__close" type="button" data-nl-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        <span class="visually-hidden">Close</span>
+      </button>
+      <h2 class="nl-pop__title" id="nl-pop-title" tabindex="-1" autofocus>Subscribe to our newsletter</h2>
+      <p class="nl-pop__text">Subscribe to our newsletter and get exclusive offers &amp; promo codes.</p>
+      <form class="nl-pop__form" action="#" method="post" novalidate data-newsletter>
+        <label class="visually-hidden" for="nl-pop-email">Email address</label>
+        <input class="field" id="nl-pop-email" type="email" name="email" placeholder="Email address" autocomplete="email" required aria-describedby="nl-pop-msg">
+        <button class="btn btn--block" type="submit">Subscribe</button>
+        <p class="newsletter__msg" id="nl-pop-msg" aria-live="polite" data-newsletter-msg></p>
+      </form>
+      <button class="nl-pop__skip" type="button" data-nl-close>No, thank you</button>
+    </div>
+  </dialog>
+</body>
+</html>

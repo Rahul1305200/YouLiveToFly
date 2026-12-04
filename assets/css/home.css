@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Home page
+   1. Hero: the line-up
+   2. Collection sections
+   3. Runway teaser
+   4. Brand story
+   ========================================================================== */
+
+/* 1. Hero: the line-up ---------------------------------------------------- */
+/* Each look is a 4:5 frame whose cut-out figure fills about half its width,
+   so frames overlap by --overlap on each side and the figures stand close,
+   like a line-up at the end of a show. --fig-h is the height of one look. */
+.hero {
+  --overlap: 0.15;
+  --fig-h: min(calc(100svh - var(--header-h) - 15rem), 124vw);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
+  margin-top: calc(var(--header-h) * -1);   /* runs under the transparent header */
+  padding-top: var(--header-h);
+  overflow-x: clip;
+  background: var(--c-floor);
+}
+
+/* Phone: a horizontal strip, about one and a half looks in view */
+.lineup {
+  display: flex;
+  align-items: flex-end;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: var(--s-6) calc(var(--gutter) + var(--fig-h) * var(--overlap)) 0;
+  scrollbar-width: none;
+}
+
+.lineup::-webkit-scrollbar {
+  display: none;
+}
+
+.lineup__item {
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(var(--fig-h) * 0.8);
+  margin-inline: calc(var(--fig-h) * var(--overlap) * -1);
+  scroll-snap-align: center;
+}
+
+.lineup__item:hover,
+.lineup__item:focus-within {
+  z-index: var(--z-raise);
+}
+
+.lineup__link {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.lineup__link:focus-visible {
+  outline-offset: -2px;
+}
+
+.lineup__figure {
+  display: block;
+  height: var(--fig-h);
+}
+
+.lineup__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.lineup__caption {
+  display: grid;
+  gap: var(--s-1);
+  width: calc(var(--fig-h) * (0.8 - 2 * var(--overlap)));
+  margin-inline: auto;
+  text-align: center;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+}
+
+.lineup__name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lineup__price {
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__foot {
+  display: grid;
+  gap: var(--s-5);
+  align-items: end;
+  justify-items: start;
+  padding: var(--s-7) var(--gutter) var(--s-7);
+}
+
+.hero__title {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  max-width: 16ch;
+}
+
+/* One authored entrance: once the photos are decoded the looks walk in, one
+   after another, then the line and the button follow. Transitions on transform
+   and opacity only, so it runs on the compositor. Without JS nothing is hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .lineup__item {
+    opacity: 0;
+    transform: translate3d(0, 2.5rem, 0);
+    transition: opacity 1200ms var(--ease-out), transform 1600ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 120ms);
+  }
+
+  .js .hero.is-ready .lineup__item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-hero-text] {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0);
+    transition: opacity var(--dur-reveal) var(--ease-out),
+      transform var(--dur-reveal) var(--ease-out),
+      background-color var(--dur-base) var(--ease-out);
+    transition-delay: 650ms, 650ms, 0s;
+  }
+
+  .js .hero.is-ready [data-hero-text] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tablet and up: the five looks share the full width in equal columns and
+   stand on one floor line; each is as tall as the screen allows. */
+@media (min-width: 48rem) {
+  .hero {
+    --caption-band: 6.5rem;   /* two lines of name + price, never reaching the headline */
+    --fig-h: min(
+      calc(100svh - var(--header-h) - 16rem),
+      calc((100vw - 2 * var(--gutter)) / 5 * 1.25 * 1.45)
+    );
+  }
+
+  .lineup {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    overflow: visible;
+    padding: var(--s-5) var(--gutter) var(--caption-band);   /* a clear band for the caption under each look */
+  }
+
+  .lineup__item {
+    width: auto;
+    margin-inline: 0;
+    scroll-snap-align: none;
+  }
+
+  /* the figure keeps its height and may be wider than its column:
+     cut-outs are mostly air at the sides, so neighbours overlap a little */
+  .lineup__figure {
+    width: calc(var(--fig-h) * 0.8);
+    margin-inline: calc((100% - var(--fig-h) * 0.8) / 2);
+  }
+
+  .lineup__caption {
+    position: absolute;
+    top: calc(100% + var(--s-3));
+    left: 50%;
+    opacity: 0;
+    transform: translate(-50%, -0.25rem);
+    transition: opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+    pointer-events: none;
+  }
+
+  .lineup__link:hover .lineup__caption,
+  .lineup__link:focus-visible .lineup__caption {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* Pointing at one look quiets the others */
+  .lineup:has(.lineup__link:hover, .lineup__link:focus-visible)
+    .lineup__item:not(:hover):not(:focus-within) img {
+    opacity: 0.28;
+  }
+
+  .hero__foot {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: var(--s-6);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero__title {
+    max-width: none;
+  }
+}
+
+/* 2. Collection sections -------------------------------------------------- */
+.collection {
+  margin-top: 0;   /* the section head carries equal space above and below */
+}
+
+/* 3. Runway teaser -------------------------------------------------------- */
+/* the runway continues the Street floor: one ground, no white band between */
+.runway {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--head-space) 0;
+  background: var(--c-floor);
+}
+
+.runway__stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding-top: var(--s-6);
+}
+
+.runway__stage img {
+  flex: 0 0 auto;
+  width: auto;
+  height: 92%;
+  aspect-ratio: var(--ratio-product);
+  object-fit: contain;
+  object-position: 50% 100%;
+  margin-inline: -9%;
+}
+
+.runway__text {
+  display: grid;
+  gap: var(--s-4);
+  align-content: end;
+  justify-items: start;
+  padding-inline: var(--gutter);
+}
+
+.runway__lede {
+  margin-bottom: var(--s-2);
+}
+
+.runway__title {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+}
+
+.runway__lede {
+  color: var(--c-ink-muted);
+}
+
+@media (min-width: 64rem) {
+  .runway {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 0;
+  }
+
+  .runway__text {
+    order: -1;
+    padding-bottom: var(--s-2);
+  }
+
+  .runway__stage {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* 4. Brand story ---------------------------------------------------------- */
+.story {
+  display: grid;
+  gap: var(--s-5);
+  margin-top: var(--section-gap);
+  padding-inline: var(--gutter);
+}
+
+.story__title {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  max-width: 14ch;
+}
+
+.story__body {
+  display: grid;
+  gap: var(--s-6);
+  max-width: var(--text-max);
+  justify-items: start;
+  font-size: var(--fs-body);
+}
+
+@media (min-width: 64rem) {
+  .story {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: var(--s-6);
+    align-items: start;
+  }
+
+  .story__body {
+    padding-top: var(--s-2);
+  }
+}

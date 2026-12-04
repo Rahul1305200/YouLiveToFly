@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Product page (single-product.php in the theme)
+   1. Layout: gallery + information
+   2. Gallery
+   3. Information and buying
+   4. Accordions
+   5. Phone buy bar
+   6. Size guide sheet
+   ========================================================================== */
+
+/* 1. Layout --------------------------------------------------------------- */
+.product__top {
+  display: grid;
+}
+
+@media (min-width: 64rem) {
+  .product__top {
+    grid-template-columns: minmax(0, 7fr) minmax(24rem, 5fr);
+    align-items: start;
+  }
+}
+
+/* 2. Gallery: one continuous floor, photos stacked, hover to zoom --------- */
+.product__gallery {
+  position: relative;
+  background: var(--c-floor);
+}
+
+.product__shots {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.product__shots::-webkit-scrollbar {
+  display: none;
+}
+
+.product__shot {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.product__frame {
+  position: relative;
+  aspect-ratio: var(--ratio-product);
+  overflow: hidden;
+}
+
+.product__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  transform-origin: var(--zx, 50%) var(--zy, 50%);
+  transition: transform 500ms var(--ease-out);
+}
+
+.product__frame img.is-opaque {
+  mix-blend-mode: multiply;
+}
+
+.product__shot-count {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--s-4);
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product__frame {
+    cursor: zoom-in;
+  }
+
+  .product__frame.is-zooming img {
+    transform: scale(var(--zoom, 2.2));
+  }
+}
+
+@media (min-width: 64rem) {
+  .product__shots {
+    display: block;
+    overflow: visible;
+  }
+
+  /* each photo fills one screen height, on the same floor */
+  .product__frame {
+    aspect-ratio: auto;
+    height: calc(100svh - var(--header-h));
+    min-height: 32rem;
+    padding: var(--s-7) var(--gutter) var(--s-6);
+  }
+
+  .product__shot-count {
+    display: none;
+  }
+}
+
+/* 3. Information and buying ----------------------------------------------- */
+.product__info {
+  display: grid;
+  gap: var(--s-6);
+  align-content: start;
+  padding: var(--s-6) var(--gutter) var(--s-8);
+}
+
+@media (min-width: 64rem) {
+  .product__info {
+    position: sticky;
+    top: var(--sticky-top, var(--header-h));   /* product.js lowers it when the column is taller than the screen */
+    padding: var(--s-9) clamp(2rem, 4.5vw, 5.5rem) var(--s-8);
+    border-left: 1px solid var(--c-line);
+    min-height: calc(100svh - var(--header-h));
+  }
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: var(--s-2);
+  color: var(--c-line);
+}
+
+.crumbs a {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.crumbs a:hover {
+  color: var(--c-ink);
+}
+
+.product__title {
+  margin-top: calc(var(--s-3) * -1);
+  font-size: var(--fs-lv-title);
+  line-height: 1.15;
+  max-width: 20ch;
+}
+
+.product__price {
+  margin-top: calc(var(--s-4) * -1);
+  font-size: var(--fs-price);
+  font-variant-numeric: tabular-nums;
+}
+
+.product__buy {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 36rem;
+}
+
+/* "Size" on the left, "Size guide" on the right, sizes underneath */
+.sizes--page .sizes__legend {
+  float: left;
+  margin-bottom: var(--s-2);
+  line-height: var(--tap);
+}
+
+.sizes--page .sizes__list {
+  clear: both;
+}
+
+.sizes__guide {
+  float: right;
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.sizes__guide:hover {
+  color: var(--c-ink);
+}
+
+.product__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-2);
+}
+
+.btn--icon {
+  width: 3.25rem;
+  padding: 0;
+}
+
+.btn--icon svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+.btn--icon[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.product__msg {
+  min-height: 1.5em;
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+}
+
+.product__msg:empty {
+  min-height: 0;
+}
+
+.product__custom {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  max-width: 36rem;
+  padding: var(--s-5);
+  background: var(--c-floor);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+}
+
+/* 4. Accordions ----------------------------------------------------------- */
+.product__details {
+  max-width: 36rem;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.accordion {
+  border-top: 1px solid var(--c-line);
+}
+
+.accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.75rem;
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  list-style: none;
+  cursor: pointer;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+/* plus that turns into a minus */
+.accordion summary::after {
+  content: "";
+  width: 0.875rem;
+  height: 0.875rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.25px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.25px 100% no-repeat;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.accordion[open] summary::after {
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.25px no-repeat;
+}
+
+.accordion__body {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  padding-bottom: var(--s-6);
+  color: var(--c-ink-muted);
+}
+
+.accordion[open] .accordion__body {
+  animation: accordion-in var(--dur-slow) var(--ease-out);
+}
+
+@keyframes accordion-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -0.5rem, 0);
+  }
+}
+
+/* related looks under the product */
+.product__more {
+  margin-top: 0;
+}
+
+/* 5. Phone buy bar -------------------------------------------------------- */
+.buy-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom));
+  background: var(--c-page);
+  box-shadow: 0 -1px 0 var(--c-line);
+  transform: translate3d(0, 110%, 0);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.buy-bar.is-visible {
+  transform: none;
+}
+
+.buy-bar__text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-meta);
+}
+
+.buy-bar__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.buy-bar__price {
+  color: var(--c-ink-muted);
+}
+
+@media (min-width: 64rem) {
+  .buy-bar {
+    display: none;
+  }
+}
+
+/* 6. Size guide (the sheet itself lives in components.css) ---------------- */
+.sheet__lede,
+.sheet__note {
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+}
+
+.sheet__subtitle {
+  margin-top: var(--s-4);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+}
+
+.measure {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  font-size: var(--fs-meta);
+}
+
+.measure div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: var(--s-3);
+}
+
+.measure dt {
+  font-weight: var(--fw-medium);
+}
+
+.measure dd {
+  margin: 0;
+  color: var(--c-ink-muted);
+}

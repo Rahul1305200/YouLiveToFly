@@ -1,0 +1,167 @@
+{
+ "upper": [
+  [
+   "neck",
+   "Neck",
+   "Around the base of your neck where a collar sits.",
+   25,
+   60
+  ],
+  [
+   "shoulder",
+   "Shoulder width",
+   "From shoulder point to shoulder point across the back.",
+   30,
+   60
+  ],
+  [
+   "chest",
+   "Chest / bust",
+   "Around the fullest part, level all the way round.",
+   60,
+   160
+  ],
+  [
+   "underbust",
+   "Under bust",
+   "Directly under the bust, snug against the ribcage.",
+   55,
+   150
+  ],
+  [
+   "waist",
+   "Natural waist",
+   "The narrowest part of your torso, just above the navel.",
+   50,
+   160
+  ],
+  [
+   "stomach",
+   "Stomach",
+   "Around the fullest part of your stomach, ~8 cm below waist.",
+   55,
+   175
+  ],
+  [
+   "hip",
+   "Hip / seat",
+   "Around the fullest part of the hips and seat, feet together.",
+   60,
+   175
+  ],
+  [
+   "backwidth",
+   "Back width",
+   "Across the back from armhole crease to armhole crease.",
+   25,
+   60
+  ],
+  [
+   "armhole",
+   "Armhole",
+   "Around the top of the arm and through the armpit.",
+   30,
+   72
+  ],
+  [
+   "sleeve",
+   "Sleeve length",
+   "Shoulder point to wrist bone, arm slightly bent.",
+   45,
+   85
+  ],
+  [
+   "bicep",
+   "Bicep",
+   "Around the fullest part of the upper arm, arm relaxed.",
+   20,
+   60
+  ],
+  [
+   "wrist",
+   "Wrist",
+   "Around the wrist bone, tape flat.",
+   12,
+   30
+  ],
+  [
+   "napewaist",
+   "Nape to waist",
+   "Base of neck straight down spine to natural waist.",
+   30,
+   60
+  ],
+  [
+   "length",
+   "Garment length",
+   "Neck base down the back to where the hem should finish.",
+   40,
+   170
+  ]
+ ],
+ "lower": [
+  [
+   "tWaist",
+   "Trouser waist",
+   "Around where you want the waistband to sit.",
+   50,
+   165
+  ],
+  [
+   "lowhip",
+   "Low hip",
+   "About 20 cm below the waistband, fullest part of seat.",
+   60,
+   175
+  ],
+  [
+   "rise",
+   "Rise",
+   "Sit on a hard chair — waistband side down to the seat.",
+   18,
+   48
+  ],
+  [
+   "thigh",
+   "Thigh",
+   "Around the fullest part of the upper thigh.",
+   35,
+   95
+  ],
+  [
+   "knee",
+   "Knee",
+   "Around the knee cap, leg straight.",
+   25,
+   68
+  ],
+  [
+   "calf",
+   "Calf",
+   "Around the widest part of the calf.",
+   22,
+   62
+  ],
+  [
+   "ankle",
+   "Ankle",
+   "Around the ankle bone.",
+   15,
+   42
+  ],
+  [
+   "inseam",
+   "Inseam",
+   "Crotch seam straight down the inside of the leg to the hem.",
+   50,
+   105
+  ],
+  [
+   "outseam",
+   "Outseam",
+   "Waistband top, down the outside of the leg to the hem.",
+   75,
+   135
+  ]
+ ]
+}

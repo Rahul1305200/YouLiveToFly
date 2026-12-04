@@ -1,0 +1,2092 @@
+[
+ {
+  "id": 76,
+  "slug": "ylf-rose-hoodie",
+  "title": "YLF Rose Hoodie",
+  "price": 60.0,
+  "collection": "street",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/ylf-rose-hoodie/",
+  "images": [
+   {
+    "file": "assets/img/products/ylf-rose-hoodie-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/01/file-57.png",
+    "thumb": "assets/img/products/ylf-rose-hoodie-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/ylf-rose-hoodie-2.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/01/file-58.png",
+    "thumb": "assets/img/products/ylf-rose-hoodie-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/ylf-rose-hoodie-3.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/01/file-56.png",
+    "thumb": "assets/img/products/ylf-rose-hoodie-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/ylf-rose-hoodie-4.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/01/file-55.png",
+    "thumb": "assets/img/products/ylf-rose-hoodie-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": []
+ },
+ {
+  "id": 77,
+  "slug": "ylf-red-joggers-2",
+  "title": "YLF Red Joggers",
+  "price": 60.0,
+  "collection": "street",
+  "home_feature": true,
+  "url": "/YouLiveToFly/product/ylf-red-joggers-2/",
+  "images": [
+   {
+    "file": "assets/img/products/ylf-red-joggers-2-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/01/file-51.png",
+    "thumb": "assets/img/products/ylf-red-joggers-2-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/ylf-red-joggers-2-2.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/01/file-53.png",
+    "thumb": "assets/img/products/ylf-red-joggers-2-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/ylf-red-joggers-2-3.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/01/file-52.png",
+    "thumb": "assets/img/products/ylf-red-joggers-2-3-700.webp"
+   }
+  ],
+  "sizes": [],
+  "pairs": [],
+  "description": []
+ },
+ {
+  "id": 78,
+  "slug": "black-ylf-rose-hoodie-2",
+  "title": "Black YLF Rose Hoodie",
+  "price": 60.0,
+  "collection": "street",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/black-ylf-rose-hoodie-2/",
+  "images": [
+   {
+    "file": "assets/img/products/black-ylf-rose-hoodie-2-1.webp",
+    "w": 825,
+    "h": 1100,
+    "alpha": true,
+    "src": "2026/01/IphoneIMG_08491logorosehoodieblackback.jpg",
+    "thumb": "assets/img/products/black-ylf-rose-hoodie-2-1-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/black-ylf-rose-hoodie-2-2.webp",
+    "w": 1015,
+    "h": 1100,
+    "alpha": true,
+    "src": "2026/01/IphoneIMG_08691logorosehoodieblackflatfront.jpg",
+    "thumb": "assets/img/products/black-ylf-rose-hoodie-2-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/black-ylf-rose-hoodie-2-3.webp",
+    "w": 710,
+    "h": 1100,
+    "alpha": true,
+    "src": "2026/01/IphoneIMG_08501logorosehoodieblackback1.jpg",
+    "thumb": "assets/img/products/black-ylf-rose-hoodie-2-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/black-ylf-rose-hoodie-2-4.webp",
+    "w": 918,
+    "h": 1100,
+    "alpha": true,
+    "src": "2026/01/IphoneIMG_08711logorosehoodieblackflat.jpg",
+    "thumb": "assets/img/products/black-ylf-rose-hoodie-2-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": []
+ },
+ {
+  "id": 6274,
+  "slug": "white-logo-patch-hoodie-2",
+  "title": "White Logo Patch Hoodie",
+  "price": 80.0,
+  "collection": "street",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/white-logo-patch-hoodie-2/",
+  "images": [
+   {
+    "file": "assets/img/products/white-logo-patch-hoodie-2-1.webp",
+    "w": 889,
+    "h": 1100,
+    "alpha": true,
+    "src": "2025/09/NikonDSC_2235logopatchhoodiewhitesidefront2.jpg",
+    "thumb": "assets/img/products/white-logo-patch-hoodie-2-1-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/white-logo-patch-hoodie-2-2.webp",
+    "w": 465,
+    "h": 1100,
+    "alpha": true,
+    "src": "2025/09/NikonDSC_2235logopatchhoodiewhiteside.jpg",
+    "thumb": "assets/img/products/white-logo-patch-hoodie-2-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/white-logo-patch-hoodie-2-3.webp",
+    "w": 512,
+    "h": 1100,
+    "alpha": true,
+    "src": "2025/09/IphoneIMG_08271logopatchhoodiewhitesidefront.jpg",
+    "thumb": "assets/img/products/white-logo-patch-hoodie-2-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/white-logo-patch-hoodie-2-4.webp",
+    "w": 825,
+    "h": 1100,
+    "alpha": true,
+    "src": "2025/09/IphoneIMG_08111logopatchhoodiewhitefront.jpg",
+    "thumb": "assets/img/products/white-logo-patch-hoodie-2-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "pairs": [],
+  "description": []
+ },
+ {
+  "id": 6275,
+  "slug": "ylf-black-joggers-2",
+  "title": "YLF Black Joggers",
+  "price": 65.0,
+  "collection": "street",
+  "home_feature": true,
+  "url": "/YouLiveToFly/product/ylf-black-joggers-2/",
+  "images": [
+   {
+    "file": "assets/img/products/ylf-black-joggers-2-1.webp",
+    "w": 406,
+    "h": 1100,
+    "alpha": true,
+    "src": "2025/09/PhoneIMG_10251blackjoggerfrontJJ.jpg",
+    "thumb": "assets/img/products/ylf-black-joggers-2-1-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/ylf-black-joggers-2-2.webp",
+    "w": 600,
+    "h": 1100,
+    "alpha": true,
+    "src": "2025/09/PhoneIMG_10131.jpgblackjoggersideJJ.jpg",
+    "thumb": "assets/img/products/ylf-black-joggers-2-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/ylf-black-joggers-2-3.webp",
+    "w": 591,
+    "h": 1100,
+    "alpha": true,
+    "src": "2025/09/IphoneIMG_08511Logojoggersblackside.jpg",
+    "thumb": "assets/img/products/ylf-black-joggers-2-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/ylf-black-joggers-2-4.webp",
+    "w": 614,
+    "h": 1100,
+    "alpha": true,
+    "src": "2025/09/IphoneIMG_06951logojoggersblackflat.jpg",
+    "thumb": "assets/img/products/ylf-black-joggers-2-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "pairs": [],
+  "description": []
+ },
+ {
+  "id": 6280,
+  "slug": "romantic-flair-satin-3d-rose-jacket-saya-skirt-2-piece-set",
+  "title": "Romantic Flair Satin 3D Rose Jacket  & Saya Skirt 2-piece set",
+  "price": 300.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/romantic-flair-satin-3d-rose-jacket-saya-skirt-2-piece-set/",
+  "images": [
+   {
+    "file": "assets/img/products/romantic-flair-satin-3d-rose-jacket-saya-skirt-2-piece-set-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2025/10/file-21.png",
+    "thumb": "assets/img/products/romantic-flair-satin-3d-rose-jacket-saya-skirt-2-piece-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/romantic-flair-satin-3d-rose-jacket-saya-skirt-2-piece-set-2.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2025/10/file-23-1.png",
+    "thumb": "assets/img/products/romantic-flair-satin-3d-rose-jacket-saya-skirt-2-piece-set-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/romantic-flair-satin-3d-rose-jacket-saya-skirt-2-piece-set-3.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2025/10/file-22.png",
+    "thumb": "assets/img/products/romantic-flair-satin-3d-rose-jacket-saya-skirt-2-piece-set-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/romantic-flair-satin-3d-rose-jacket-saya-skirt-2-piece-set-4.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2025/10/file-20.png",
+    "thumb": "assets/img/products/romantic-flair-satin-3d-rose-jacket-saya-skirt-2-piece-set-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "M"
+  ],
+  "pairs": [],
+  "description": []
+ },
+ {
+  "id": 6497,
+  "slug": "midnight-elegance-metallic-silver-tulle-sleeveless-gown",
+  "title": "Midnight Elegance Metallic Silver Tulle Sleeveless Gown",
+  "price": 375.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/midnight-elegance-metallic-silver-tulle-sleeveless-gown/",
+  "images": [
+   {
+    "file": "assets/img/products/midnight-elegance-metallic-silver-tulle-sleeveless-gown-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/01/Adobe-Express-file-21.webp",
+    "thumb": "assets/img/products/midnight-elegance-metallic-silver-tulle-sleeveless-gown-1-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "There is nothing better than slipping into something as extravagant as the Midnight Elegance Metallic Silver Tulle Sleeveless Gown. Dainty shoulder straps are embellished with rhinestones and fall to a striped polyester knit bust construction. A sheer panel is spotted just underneath with boning to cinch in the fit. The attached skirt is crafted from luxe textured velvet and falls to the floor as it is adorned with a metallic silver tulle overskirt that steals the spotlight. The sparkly silver belt along the waist is the perfect finishing touch."
+  ]
+ },
+ {
+  "id": 6524,
+  "slug": "ready-to-conquer-metallic-brocade-4-piece-matching-pants-set",
+  "title": "Ready To Conquer Metallic Brocade 4-Piece Matching Pants Set",
+  "price": 1500.0,
+  "collection": "be-bold",
+  "home_feature": true,
+  "url": "/YouLiveToFly/product/ready-to-conquer-metallic-brocade-4-piece-matching-pants-set/",
+  "images": [
+   {
+    "file": "assets/img/products/ready-to-conquer-metallic-brocade-4-piece-matching-pants-set-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/01/Adobe-Express-file-22.webp",
+    "thumb": "assets/img/products/ready-to-conquer-metallic-brocade-4-piece-matching-pants-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/ready-to-conquer-metallic-brocade-4-piece-matching-pants-set-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/01/Adobe-Express-file-23.webp",
+    "thumb": "assets/img/products/ready-to-conquer-metallic-brocade-4-piece-matching-pants-set-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/ready-to-conquer-metallic-brocade-4-piece-matching-pants-set-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/01/Adobe-Express-file-24.webp",
+    "thumb": "assets/img/products/ready-to-conquer-metallic-brocade-4-piece-matching-pants-set-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/ready-to-conquer-metallic-brocade-4-piece-matching-pants-set-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/01/DSC_0235.webp",
+    "thumb": "assets/img/products/ready-to-conquer-metallic-brocade-4-piece-matching-pants-set-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "M"
+  ],
+  "pairs": [],
+  "description": [
+   "You’ll be the one to lookout for, all thanks to the Ready To Conquer Metallic Brocade 4-Piece Matching Pants Set. This ultimate powerhouse outfit is crafted from metallic brocade fabric and features a sparkly look throughout. The sleeveless vest has a cropped silhouette with a buttoned bodice. The alluring jacket on top comes with a turn down collar, long sleeves and a button closure. A satin waistband is spotted along the high-waist pants that form a relaxed silhouette, completed with a silver buckle along the front. The organza train along the back completes the look. A rhinestone sparkly trim is seen along the jacket and pants."
+  ]
+ },
+ {
+  "id": 6527,
+  "slug": "love-spark-embellished-3-piece-set",
+  "title": "Love Spark Embellished 3-Piece Set",
+  "price": 850.0,
+  "collection": "be-bold",
+  "home_feature": true,
+  "url": "/YouLiveToFly/product/love-spark-embellished-3-piece-set/",
+  "images": [
+   {
+    "file": "assets/img/products/love-spark-embellished-3-piece-set-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/01/MG_8241-LoveSpark2.webp",
+    "thumb": "assets/img/products/love-spark-embellished-3-piece-set-1-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/love-spark-embellished-3-piece-set-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/01/MG_8241-LoveSpark.webp",
+    "thumb": "assets/img/products/love-spark-embellished-3-piece-set-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/love-spark-embellished-3-piece-set-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/01/file-3.webp",
+    "thumb": "assets/img/products/love-spark-embellished-3-piece-set-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/love-spark-embellished-3-piece-set-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/01/file-2.webp",
+    "thumb": "assets/img/products/love-spark-embellished-3-piece-set-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "M"
+  ],
+  "pairs": [],
+  "description": [
+   "Let your sexy side out with this elegant set designed with a luxurious emerald green color that creates an instantly eye-catching ensemble. The drape-style off-shoulder top features a halter neck, exaggerated puff sleeves and ruffled edges, while the shimmering embellishments add up to the shine. Matching shorts and signature Saya skirt adds up to the enchanting look."
+  ]
+ },
+ {
+  "id": 6549,
+  "slug": "regal-appeal-silk-organza-top-and-mini-skirt-matching-set",
+  "title": "Regal Appeal Silk Organza Top and Mini Skirt Matching Set",
+  "price": 300.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/regal-appeal-silk-organza-top-and-mini-skirt-matching-set/",
+  "images": [
+   {
+    "file": "assets/img/products/regal-appeal-silk-organza-top-and-mini-skirt-matching-set-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-17.webp",
+    "thumb": "assets/img/products/regal-appeal-silk-organza-top-and-mini-skirt-matching-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/regal-appeal-silk-organza-top-and-mini-skirt-matching-set-2.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/20250419_151630.webp",
+    "thumb": "assets/img/products/regal-appeal-silk-organza-top-and-mini-skirt-matching-set-2-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "Cultivating a mesmerizing look will be possible with the Regal Appeal Silk Organza Top and Mini Skirt Matching Set. Luxe silk organza shapes the blouse that is covered with an abstract pattern. The top shapes a mock neckline with long, exaggerated puff sleeves that end in cuffed hems. The attached skirt is also crafted from organza and comes with pleated detailing along the waist as it falls to a high-low hemline. A stone embellished trim is seem along the neckline and waist."
+  ]
+ },
+ {
+  "id": 6554,
+  "slug": "moment-maker-satin-and-lace-3-piece-shorts-set",
+  "title": "Moment Maker Satin and Lace 3-Piece Shorts Set",
+  "price": 350.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/moment-maker-satin-and-lace-3-piece-shorts-set/",
+  "images": [
+   {
+    "file": "assets/img/products/moment-maker-satin-and-lace-3-piece-shorts-set-1.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-14.webp",
+    "thumb": "assets/img/products/moment-maker-satin-and-lace-3-piece-shorts-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/moment-maker-satin-and-lace-3-piece-shorts-set-2.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-13.webp",
+    "thumb": "assets/img/products/moment-maker-satin-and-lace-3-piece-shorts-set-2-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "No one will be able to stop talking about how good you look in the Moment Maker Satin and Lace 3-Piece Shorts Set. The front open jacket is crafted from sateen weave and features a turn down collar, long sleeves and an oversized silhouette. The matching pants are crafted from the same sparkly fabric and come with a mid-rise waist, embellished trim and relaxed short legs. Delicate rose patterned lace shapes the camisole that features built-in bra cups with an underwire for additional support."
+  ]
+ },
+ {
+  "id": 6557,
+  "slug": "confidence-boost-striped-metallic-3-piece-matching-set",
+  "title": "Confidence Boost Striped Metallic 3-Piece Matching Set",
+  "price": 675.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/confidence-boost-striped-metallic-3-piece-matching-set/",
+  "images": [
+   {
+    "file": "assets/img/products/confidence-boost-striped-metallic-3-piece-matching-set-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-9.webp",
+    "thumb": "assets/img/products/confidence-boost-striped-metallic-3-piece-matching-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/confidence-boost-striped-metallic-3-piece-matching-set-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0257.webp",
+    "thumb": "assets/img/products/confidence-boost-striped-metallic-3-piece-matching-set-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/confidence-boost-striped-metallic-3-piece-matching-set-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0255.webp",
+    "thumb": "assets/img/products/confidence-boost-striped-metallic-3-piece-matching-set-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/confidence-boost-striped-metallic-3-piece-matching-set-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0251.webp",
+    "thumb": "assets/img/products/confidence-boost-striped-metallic-3-piece-matching-set-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "The Confidence Boost Striped Metallic 3-Piece Matching Set is bound to make you feel your best, no matter what occasion. Crafted from chocolate coloured silk organza, the top is decorated with a striped pattern all over and shapes an asymmetrical bodice with an embellished button and a crop silhouette from the front and a cascading floor-length silhouette along the back. The matching pants are completely sheer and have a flared cut, completed with a striped organza panel along the hem. The inner pants are made from crinkled taffeta and provide some additional coverage."
+  ]
+ },
+ {
+  "id": 6565,
+  "slug": "exquisite-energy-tulle-skirt-black-tux-dress",
+  "title": "Exquisite Energy Tulle Skirt Black Tux Dress",
+  "price": 250.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/exquisite-energy-tulle-skirt-black-tux-dress/",
+  "images": [
+   {
+    "file": "assets/img/products/exquisite-energy-tulle-skirt-black-tux-dress-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-15.webp",
+    "thumb": "assets/img/products/exquisite-energy-tulle-skirt-black-tux-dress-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/exquisite-energy-tulle-skirt-black-tux-dress-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0145.webp",
+    "thumb": "assets/img/products/exquisite-energy-tulle-skirt-black-tux-dress-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/exquisite-energy-tulle-skirt-black-tux-dress-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0138.webp",
+    "thumb": "assets/img/products/exquisite-energy-tulle-skirt-black-tux-dress-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/exquisite-energy-tulle-skirt-black-tux-dress-4.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/20250419_175139.webp",
+    "thumb": "assets/img/products/exquisite-energy-tulle-skirt-black-tux-dress-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "This little black dress is a great choice when you want to walk in the room and steal the spotlight. Crafted from viscose satin, this dress gives off feminine vibes with a bit of chicness. The bodice is designed to mimic the look of a tuxedo, thanks to the cinched in waist and buttoned bodice. The dress features a V-neckline with long sleeves and embellished flap pockets. The attached skirt is crafted from printed tulle and ends in a flirty mini hem."
+  ]
+ },
+ {
+  "id": 6571,
+  "slug": "street-chic-geometric-pattern-oversized-denim-jacket",
+  "title": "Street Chic Geometric Pattern Oversized Denim Jacket",
+  "price": 150.0,
+  "collection": "street",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/street-chic-geometric-pattern-oversized-denim-jacket/",
+  "images": [
+   {
+    "file": "assets/img/products/street-chic-geometric-pattern-oversized-denim-jacket-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-5.webp",
+    "thumb": "assets/img/products/street-chic-geometric-pattern-oversized-denim-jacket-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/street-chic-geometric-pattern-oversized-denim-jacket-2.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-5.webp",
+    "thumb": "assets/img/products/street-chic-geometric-pattern-oversized-denim-jacket-2-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "You’re sure to gather compliments for your amazing style whenever you’re out wearing the Street Chic Geometric Pattern Oversized Denim Jacket. The turn-down collar leads to a button-front bodice with long sleeves. The jacket features an oversized silhouette and is decorated with top-stitch like geometric pattern all over. Dual chest pockets are adorned with a flap closure."
+  ]
+ },
+ {
+  "id": 6573,
+  "slug": "forever-charming-side-cutout-organza-gown",
+  "title": "Forever Charming Side Cutout Organza Gown",
+  "price": 750.0,
+  "collection": "be-bold",
+  "home_feature": true,
+  "url": "/YouLiveToFly/product/forever-charming-side-cutout-organza-gown/",
+  "images": [
+   {
+    "file": "assets/img/products/forever-charming-side-cutout-organza-gown-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-25.webp",
+    "thumb": "assets/img/products/forever-charming-side-cutout-organza-gown-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/forever-charming-side-cutout-organza-gown-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-27.webp",
+    "thumb": "assets/img/products/forever-charming-side-cutout-organza-gown-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/forever-charming-side-cutout-organza-gown-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-26.webp",
+    "thumb": "assets/img/products/forever-charming-side-cutout-organza-gown-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/forever-charming-side-cutout-organza-gown-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/20250419_191030.webp",
+    "thumb": "assets/img/products/forever-charming-side-cutout-organza-gown-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "You’ll own the night as soon as you step out wearing the Forever Charming Side Cutout Organza Gown. Designed to keep you in the spotlight, this dress features a silk organza bodice that is decorated with neoprene cutout detailing all along the sides. The strapless neckline is adorned with an organza ruffled trim as the dress offers a hip-hugging fit. The dress offers a mermaid silhouette and features a sheer organza panel along the hemline."
+  ]
+ },
+ {
+  "id": 6580,
+  "slug": "perfected-glamour-silver-waist-trim-black-organza-mini-dress",
+  "title": "Perfected Glamour Silver Waist Trim Black Organza Mini Dress",
+  "price": 250.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/perfected-glamour-silver-waist-trim-black-organza-mini-dress/",
+  "images": [
+   {
+    "file": "assets/img/products/perfected-glamour-silver-waist-trim-black-organza-mini-dress-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-16.webp",
+    "thumb": "assets/img/products/perfected-glamour-silver-waist-trim-black-organza-mini-dress-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/perfected-glamour-silver-waist-trim-black-organza-mini-dress-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/20250419_184750.webp",
+    "thumb": "assets/img/products/perfected-glamour-silver-waist-trim-black-organza-mini-dress-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/perfected-glamour-silver-waist-trim-black-organza-mini-dress-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/20250419_184541.webp",
+    "thumb": "assets/img/products/perfected-glamour-silver-waist-trim-black-organza-mini-dress-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/perfected-glamour-silver-waist-trim-black-organza-mini-dress-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/20250419_184258.webp",
+    "thumb": "assets/img/products/perfected-glamour-silver-waist-trim-black-organza-mini-dress-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "The cocktail party invites are coming in, which means it’s time to pull out the Perfected Glamour Silver Waist Trim Black Organza Mini Dress. This little black dress feature a black silk organza bodice that is slightly sheer and offers a fitted silhouette. The boat neckline leads to three-quarter sleeves, accented with a ruffle trim and organza panel along the hem. The waist is adorned with a sparkly silver trim that steals the spotlight. A patterned tulle skirt is attached below that is double layered and flares out beautifully before ending in a flirty mini hem."
+  ]
+ },
+ {
+  "id": 6585,
+  "slug": "conquering-attitude-black-wash-denim-jacket-and-pants-set",
+  "title": "Conquering Attitude Black Wash Denim Jacket and Pants Set",
+  "price": 450.0,
+  "collection": "street",
+  "home_feature": true,
+  "url": "/YouLiveToFly/product/conquering-attitude-black-wash-denim-jacket-and-pants-set/",
+  "images": [
+   {
+    "file": "assets/img/products/conquering-attitude-black-wash-denim-jacket-and-pants-set-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-2.webp",
+    "thumb": "assets/img/products/conquering-attitude-black-wash-denim-jacket-and-pants-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/conquering-attitude-black-wash-denim-jacket-and-pants-set-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0221.webp",
+    "thumb": "assets/img/products/conquering-attitude-black-wash-denim-jacket-and-pants-set-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/conquering-attitude-black-wash-denim-jacket-and-pants-set-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0217.webp",
+    "thumb": "assets/img/products/conquering-attitude-black-wash-denim-jacket-and-pants-set-3-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "You’ll be the one setting an example in the fashion industry whenever you’re spotted wearing this matching set. Crafted from black wash cotton denim, the jacket features a turn-down collar design with a button front bodice, dual chest pockets and long sleeves. The matching pants offer a high-rise waist that falls into a trendy wide-leg silhouette. White topstitch detailing is spotted along the entire set, giving it a unique appeal."
+  ]
+ },
+ {
+  "id": 6589,
+  "slug": "power-moves-denim-jacket-shorts-and-3d-embellished-camisole-matching-set",
+  "title": "Power Moves Denim Jacket, Shorts and 3D Embellished Camisole Matching Set",
+  "price": 225.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/power-moves-denim-jacket-shorts-and-3d-embellished-camisole-matching-set/",
+  "images": [
+   {
+    "file": "assets/img/products/power-moves-denim-jacket-shorts-and-3d-embellished-camisole-matching-set-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-6.webp",
+    "thumb": "assets/img/products/power-moves-denim-jacket-shorts-and-3d-embellished-camisole-matching-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/power-moves-denim-jacket-shorts-and-3d-embellished-camisole-matching-set-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0277.webp",
+    "thumb": "assets/img/products/power-moves-denim-jacket-shorts-and-3d-embellished-camisole-matching-set-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/power-moves-denim-jacket-shorts-and-3d-embellished-camisole-matching-set-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0271.webp",
+    "thumb": "assets/img/products/power-moves-denim-jacket-shorts-and-3d-embellished-camisole-matching-set-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/power-moves-denim-jacket-shorts-and-3d-embellished-camisole-matching-set-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0267.webp",
+    "thumb": "assets/img/products/power-moves-denim-jacket-shorts-and-3d-embellished-camisole-matching-set-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "This 3-piece set will have you setting standards no matter where you go. Designed to empower women to conquer their dreams, this set features a blue wash cotton denim jacket that comes with a front open design, lapel collar and long sleeves. The front pockets along the hem add a touch of functionality to this piece. The matching denim shorts offer a banded waist and feature an overlapping silhouette and mini hem. To finish off the look, this set comes with a feminine white camisole that has 3D embellishments all over. The flirty camisole helps balance out this masculine set perfectly."
+  ]
+ },
+ {
+  "id": 6594,
+  "slug": "significant-persona-tie-dye-denim-sleeveless-gown",
+  "title": "Significant Persona Tie-Dye Denim Sleeveless Gown",
+  "price": 250.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/significant-persona-tie-dye-denim-sleeveless-gown/",
+  "images": [
+   {
+    "file": "assets/img/products/significant-persona-tie-dye-denim-sleeveless-gown-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-3.webp",
+    "thumb": "assets/img/products/significant-persona-tie-dye-denim-sleeveless-gown-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/significant-persona-tie-dye-denim-sleeveless-gown-2.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/20250419_183111.webp",
+    "thumb": "assets/img/products/significant-persona-tie-dye-denim-sleeveless-gown-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/significant-persona-tie-dye-denim-sleeveless-gown-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/20250419_182936.webp",
+    "thumb": "assets/img/products/significant-persona-tie-dye-denim-sleeveless-gown-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/significant-persona-tie-dye-denim-sleeveless-gown-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/20250419_182819.webp",
+    "thumb": "assets/img/products/significant-persona-tie-dye-denim-sleeveless-gown-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "All your special day time events call for a gown as glamorous as this one. Decorated with a tie-dye pattern all over, this luxe piece shapes a plunging neckline held together with a halter neck straps that are secured along the back and dangle along the backless cut. Featuring a light wash design and a cotton denim design, this dress is perfect for formal summer parties. The dress cinches in along the waist before falling into a flowy maxi silhouette, completed with a high-low hemline."
+  ]
+ },
+ {
+  "id": 6599,
+  "slug": "shimmering-star-strapless-peplum-blouse-and-printed-leggings-set",
+  "title": "Shimmering Star Strapless Peplum Blouse and Printed Leggings Set",
+  "price": 150.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/shimmering-star-strapless-peplum-blouse-and-printed-leggings-set/",
+  "images": [
+   {
+    "file": "assets/img/products/shimmering-star-strapless-peplum-blouse-and-printed-leggings-set-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-7.webp",
+    "thumb": "assets/img/products/shimmering-star-strapless-peplum-blouse-and-printed-leggings-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/shimmering-star-strapless-peplum-blouse-and-printed-leggings-set-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0265.webp",
+    "thumb": "assets/img/products/shimmering-star-strapless-peplum-blouse-and-printed-leggings-set-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/shimmering-star-strapless-peplum-blouse-and-printed-leggings-set-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/DSC_0261.webp",
+    "thumb": "assets/img/products/shimmering-star-strapless-peplum-blouse-and-printed-leggings-set-3-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "You are surely going to gather some extra attention thanks to this unique looking matching set. The blouse shapes a strapless neckline and is crafted from black stretch knit fabric. The silk organza hem helps to create that peplum silhouette that flares out beautifully. The sexy cutout below the bust adds another element of chicness to this piece. The printed leggings are made from a blend of polyester and elastance to offer that form-fitting but stretchy silhouette. Decorated with the You Live To Fly rose pattern, these leggings offer a high-rise waist and an ankle length hem."
+  ]
+ },
+ {
+  "id": 6603,
+  "slug": "definite-allure-gold-pom-pom-mini-dress",
+  "title": "Definite Allure Gold Pom Pom Mini Dress",
+  "price": 650.0,
+  "collection": "be-bold",
+  "home_feature": true,
+  "url": "/YouLiveToFly/product/definite-allure-gold-pom-pom-mini-dress/",
+  "images": [
+   {
+    "file": "assets/img/products/definite-allure-gold-pom-pom-mini-dress-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-10.webp",
+    "thumb": "assets/img/products/definite-allure-gold-pom-pom-mini-dress-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/definite-allure-gold-pom-pom-mini-dress-2.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file-11.webp",
+    "thumb": "assets/img/products/definite-allure-gold-pom-pom-mini-dress-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/definite-allure-gold-pom-pom-mini-dress-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/20250419_181536.webp",
+    "thumb": "assets/img/products/definite-allure-gold-pom-pom-mini-dress-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/definite-allure-gold-pom-pom-mini-dress-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/20250419_181333.webp",
+    "thumb": "assets/img/products/definite-allure-gold-pom-pom-mini-dress-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "Stealing the spotlight will be easy when you arrive wearing the Definite Allure Gold Pom Pom Mini Dress. The sparkly gold metallic rope holds the dress in place as it falls to the loosely constructed organza bodice. The attached silk jersey skirt offers a sparkly touch as it forms a flowy silhouette, completed with pom pom detailing along the hem. The bodice is adorned with an embellished motif that adds a bit more opulence to the dress. Turn around to reveal cutouts along the back as the gold rope loops through and forms dangling tassels."
+  ]
+ },
+ {
+  "id": 6609,
+  "slug": "peplum-blouse-and-silver-pants",
+  "title": "Peplum Blouse and Silver Pants",
+  "price": 150.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/peplum-blouse-and-silver-pants/",
+  "images": [
+   {
+    "file": "assets/img/products/peplum-blouse-and-silver-pants-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/file-30-1.webp",
+    "thumb": "assets/img/products/peplum-blouse-and-silver-pants-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/peplum-blouse-and-silver-pants-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-29.webp",
+    "thumb": "assets/img/products/peplum-blouse-and-silver-pants-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/peplum-blouse-and-silver-pants-3.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/file-32.webp",
+    "thumb": "assets/img/products/peplum-blouse-and-silver-pants-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/peplum-blouse-and-silver-pants-4.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/file-31.webp",
+    "thumb": "assets/img/products/peplum-blouse-and-silver-pants-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "It’s time you show everyone just how good your fashion sense is with this chic outfit! The blouse comes in a crew neck style with a sleeveless cut bodice that falls into a peplum style silhouette. The attached silver panel is sheer and decorated with polka dots. The silver pants are super shiny and form a high waist that falls into tapered pant legs with self-tie detailing along the ankles."
+  ]
+ },
+ {
+  "id": 6614,
+  "slug": "hooded-top-and-harem-pants-matching-set",
+  "title": "Hooded Top and Harem Pants Matching Set",
+  "price": 350.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/hooded-top-and-harem-pants-matching-set/",
+  "images": [
+   {
+    "file": "assets/img/products/hooded-top-and-harem-pants-matching-set-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/file-45.webp",
+    "thumb": "assets/img/products/hooded-top-and-harem-pants-matching-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/hooded-top-and-harem-pants-matching-set-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-47.webp",
+    "thumb": "assets/img/products/hooded-top-and-harem-pants-matching-set-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/hooded-top-and-harem-pants-matching-set-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-46.webp",
+    "thumb": "assets/img/products/hooded-top-and-harem-pants-matching-set-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/hooded-top-and-harem-pants-matching-set-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/E72A3155-Silver-harem4-Photoroom.webp",
+    "thumb": "assets/img/products/hooded-top-and-harem-pants-matching-set-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": []
+ },
+ {
+  "id": 6620,
+  "slug": "purple-bomber-jacket",
+  "title": "Purple Bomber Jacket",
+  "price": 150.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/purple-bomber-jacket/",
+  "images": [
+   {
+    "file": "assets/img/products/purple-bomber-jacket-1.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/E72A3061-Rose-Bommer-Purple-4-Photoroom.webp",
+    "thumb": "assets/img/products/purple-bomber-jacket-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/purple-bomber-jacket-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-27.webp",
+    "thumb": "assets/img/products/purple-bomber-jacket-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/purple-bomber-jacket-3.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/file-26.webp",
+    "thumb": "assets/img/products/purple-bomber-jacket-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/purple-bomber-jacket-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/E72A3061-Rose-Bommer-Purple-6-Photoroom.webp",
+    "thumb": "assets/img/products/purple-bomber-jacket-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": []
+ },
+ {
+  "id": 6627,
+  "slug": "metallic-green-crop-blouse-and-harem-pants-matching-set",
+  "title": "Metallic Green Crop Blouse and Harem Pants Matching Set",
+  "price": 350.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/metallic-green-crop-blouse-and-harem-pants-matching-set/",
+  "images": [
+   {
+    "file": "assets/img/products/metallic-green-crop-blouse-and-harem-pants-matching-set-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/file-39.webp",
+    "thumb": "assets/img/products/metallic-green-crop-blouse-and-harem-pants-matching-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/metallic-green-crop-blouse-and-harem-pants-matching-set-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-43.webp",
+    "thumb": "assets/img/products/metallic-green-crop-blouse-and-harem-pants-matching-set-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/metallic-green-crop-blouse-and-harem-pants-matching-set-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-42.webp",
+    "thumb": "assets/img/products/metallic-green-crop-blouse-and-harem-pants-matching-set-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/metallic-green-crop-blouse-and-harem-pants-matching-set-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-41.webp",
+    "thumb": "assets/img/products/metallic-green-crop-blouse-and-harem-pants-matching-set-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": []
+ },
+ {
+  "id": 6633,
+  "slug": "in-the-cloud-joggers-black",
+  "title": "In the Cloud Joggers – Black",
+  "price": 40.0,
+  "collection": "street",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/in-the-cloud-joggers-black/",
+  "images": [
+   {
+    "file": "assets/img/products/in-the-cloud-joggers-black-1.webp",
+    "w": 1200,
+    "h": 1704,
+    "alpha": true,
+    "src": "2026/02/IMG_2821-web-flat-black-jogger.webp",
+    "thumb": "assets/img/products/in-the-cloud-joggers-black-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-joggers-black-2.webp",
+    "w": 600,
+    "h": 800,
+    "alpha": true,
+    "src": "2026/02/IMG_2833-web-khaki-joggers-stand-1-1.webp",
+    "thumb": "assets/img/products/in-the-cloud-joggers-black-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-joggers-black-3.webp",
+    "w": 600,
+    "h": 1200,
+    "alpha": true,
+    "src": "2026/02/IMG_2819-web-flat-black-jogger-full.webp",
+    "thumb": "assets/img/products/in-the-cloud-joggers-black-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-joggers-black-4.webp",
+    "w": 600,
+    "h": 922,
+    "alpha": true,
+    "src": "2026/02/IMG_2817-web-flat-khaki-jogger-fold-1.webp",
+    "thumb": "assets/img/products/in-the-cloud-joggers-black-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "In the Cloud Joggers- Black. You will be looking super cool and trendy in the In the Cloud Joggers. It features the “YouLivetofly” logo in a raised font on the leg of the joggers and completed with a drawstring waist that falls to a relaxed silhouette. Pair with the In the Cloud Hoodie – Black, for a matching set and flaunt your bold fashion choices."
+  ]
+ },
+ {
+  "id": 6638,
+  "slug": "in-the-cloud-joggers-khaki",
+  "title": "In the Cloud Joggers – Khaki",
+  "price": 40.0,
+  "collection": "street",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/in-the-cloud-joggers-khaki/",
+  "images": [
+   {
+    "file": "assets/img/products/in-the-cloud-joggers-khaki-1.webp",
+    "w": 1200,
+    "h": 1784,
+    "alpha": true,
+    "src": "2026/02/IMG_2816-web-flat-khaki-jogger-fold2.webp",
+    "thumb": "assets/img/products/in-the-cloud-joggers-khaki-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-joggers-khaki-2.webp",
+    "w": 600,
+    "h": 800,
+    "alpha": true,
+    "src": "2026/02/IMG_2833-web-khaki-joggers-stand-1.webp",
+    "thumb": "assets/img/products/in-the-cloud-joggers-khaki-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-joggers-khaki-3.webp",
+    "w": 600,
+    "h": 922,
+    "alpha": true,
+    "src": "2026/02/IMG_2817-web-flat-khaki-jogger-fold.webp",
+    "thumb": "assets/img/products/in-the-cloud-joggers-khaki-3-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "You will be looking super cool and trendy in the In the Cloud Joggers. It features the “YouLivetofly” logo in a raised font on the leg of the joggers and completed with a drawstring waist that falls to a relaxed silhouette. Pair with the In the Cloud Hoodie – Khaki, for a matching set and flaunt your bold fashion choices."
+  ]
+ },
+ {
+  "id": 6642,
+  "slug": "in-the-cloud-joggers-cream",
+  "title": "In the Cloud Joggers – Cream",
+  "price": 40.0,
+  "collection": "street",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/in-the-cloud-joggers-cream/",
+  "images": [
+   {
+    "file": "assets/img/products/in-the-cloud-joggers-cream-1.webp",
+    "w": 1200,
+    "h": 1892,
+    "alpha": true,
+    "src": "2026/02/IMG_2824-web-flat-creme-jogger-fold.webp",
+    "thumb": "assets/img/products/in-the-cloud-joggers-cream-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-joggers-cream-2.webp",
+    "w": 600,
+    "h": 800,
+    "alpha": true,
+    "src": "2026/02/IMG_2833-web-khaki-joggers-stand.webp",
+    "thumb": "assets/img/products/in-the-cloud-joggers-cream-2-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "You will be looking super cool and trendy in the In the Cloud Joggers. It features the “YouLivetofly” logo in a raised font on the leg of the joggers and completed with a drawstring waist that falls to a relaxed silhouette. Pair with the In the Cloud Hoodie – Cream, for a matching set and flaunt your bold fashion choices."
+  ]
+ },
+ {
+  "id": 6645,
+  "slug": "in-the-cloud-hoodie-khaki",
+  "title": "In the Cloud Hoodie – Khaki",
+  "price": 60.0,
+  "collection": "street",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/in-the-cloud-hoodie-khaki/",
+  "images": [
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-khaki-1.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/file-34.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-khaki-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-khaki-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/E72A3113-Wing-Khaki-Hoddie2-Photoroom.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-khaki-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-khaki-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/E72A3113-Wing-Khaki-Hoddie-Photoroom.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-khaki-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-khaki-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/E72A3113-Wing-Khaki-Hoddie3-Photoroom.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-khaki-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "You will be looking super cool and trendy in the In the Cloud Hoodie. It showcases the “You Live To Fly” in a raised font across the front of the hood and the logo wing in back which adds to its appeal to make it an absolute must-have in your wardrobe. The clean look also features a kangaroo pocket which is perfect to keep your hands warm on those cold days or nights. Pair with the In the Cloud Joggers – Khaki, for a matching set and flaunt your bold fashion choices."
+  ]
+ },
+ {
+  "id": 6650,
+  "slug": "in-the-cloud-hoodie-black",
+  "title": "In the Cloud Hoodie-Black",
+  "price": 60.0,
+  "collection": "street",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/in-the-cloud-hoodie-black/",
+  "images": [
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-black-1.webp",
+    "w": 600,
+    "h": 746,
+    "alpha": true,
+    "src": "2026/02/IMG_2856-web-black-hoodie-black-stand.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-black-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-black-2.webp",
+    "w": 600,
+    "h": 1080,
+    "alpha": true,
+    "src": "2026/02/IMG_2911-web-full-black-scj-back.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-black-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-black-3.webp",
+    "w": 600,
+    "h": 840,
+    "alpha": true,
+    "src": "2026/02/IMG_2852-web-creme-hoodie-back-stand2-1.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-black-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-black-4.webp",
+    "w": 600,
+    "h": 892,
+    "alpha": true,
+    "src": "2026/02/IMG_2827-web-khaki-back-stand2.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-black-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "In the Cloud Hoodie – Black. You will be looking super cool and trendy in the In the Cloud Hoodie. It showcases the “You Live To Fly” in a raised font across the front of the hood and the logo wing in back which adds to its appeal to make it an absolute must-have in your wardrobe. The clean look also features a kangaroo pocket which is perfect to keep your hands warm on those cold days or nights. Pair with the In the Cloud Joggers – Black, for a matching set and flaunt your bold fashion choices."
+  ]
+ },
+ {
+  "id": 6656,
+  "slug": "in-the-cloud-hoodie-cream",
+  "title": "In the Cloud Hoodie – Cream",
+  "price": 60.0,
+  "collection": "street",
+  "home_feature": true,
+  "url": "/YouLiveToFly/product/in-the-cloud-hoodie-cream/",
+  "images": [
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-cream-1.webp",
+    "w": 600,
+    "h": 840,
+    "alpha": true,
+    "src": "2026/02/IMG_2852-web-creme-hoodie-back-stand2.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-cream-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-cream-2.webp",
+    "w": 600,
+    "h": 800,
+    "alpha": true,
+    "src": "2026/02/IMG_2945-web-full-creme-scj-back.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-cream-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-cream-3.webp",
+    "w": 600,
+    "h": 800,
+    "alpha": true,
+    "src": "2026/02/IMG_2855-web-black-hoodie-back-stand2.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-cream-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/in-the-cloud-hoodie-cream-4.webp",
+    "w": 600,
+    "h": 892,
+    "alpha": true,
+    "src": "2026/02/IMG_2830-web-khaki-hoodie-back-stand1.webp",
+    "thumb": "assets/img/products/in-the-cloud-hoodie-cream-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "YLF Just a Vibe Hoodie – Cream. You will be looking super cool and trendy in the Just a Vibe Hoodie. It showcases the “You Live To Fly” in a raised font across the front of the hood and the logo wing in back which adds to its appeal to make it an absolute must-have in your wardrobe. The clean look also features a kangaroo pocket which is perfect to keep your hands warm on those cold days or nights. Pair with the YLF Just a Vibe Joggers – Cream, for a matching set and flaunt your bold fashion choices."
+  ]
+ },
+ {
+  "id": 6662,
+  "slug": "metallic-embroidered-silver-grey-3-piece-tuxedo-set",
+  "title": "Metallic Embroidered Silver Grey 3-Piece Tuxedo Set",
+  "price": 650.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/metallic-embroidered-silver-grey-3-piece-tuxedo-set/",
+  "images": [
+   {
+    "file": "assets/img/products/metallic-embroidered-silver-grey-3-piece-tuxedo-set-1.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-15.webp",
+    "thumb": "assets/img/products/metallic-embroidered-silver-grey-3-piece-tuxedo-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/metallic-embroidered-silver-grey-3-piece-tuxedo-set-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-18.webp",
+    "thumb": "assets/img/products/metallic-embroidered-silver-grey-3-piece-tuxedo-set-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/metallic-embroidered-silver-grey-3-piece-tuxedo-set-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-15.webp",
+    "thumb": "assets/img/products/metallic-embroidered-silver-grey-3-piece-tuxedo-set-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/metallic-embroidered-silver-grey-3-piece-tuxedo-set-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-19.webp",
+    "thumb": "assets/img/products/metallic-embroidered-silver-grey-3-piece-tuxedo-set-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "If you want a formal look but with an avant-garde flair, then this silver metallic tuxedo set is the one for you. It features a jacket with sheer sleeves, and matching pants with a flattering fit. It is complemented with a Saya skirt that tops an elasticized waistband and signature open front design. Floral embroidered lace adds up to the charm."
+  ]
+ },
+ {
+  "id": 6667,
+  "slug": "alluring-black-white-3-piece-set",
+  "title": "Alluring Black & White 3-Piece Set",
+  "price": 780.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/alluring-black-white-3-piece-set/",
+  "images": [
+   {
+    "file": "assets/img/products/alluring-black-white-3-piece-set-1.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/7J4A2529-2-Alluring2-Photoroom.webp",
+    "thumb": "assets/img/products/alluring-black-white-3-piece-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/alluring-black-white-3-piece-set-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/Adobe-Express-file.webp",
+    "thumb": "assets/img/products/alluring-black-white-3-piece-set-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/alluring-black-white-3-piece-set-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/7J4A2529-2-Alluring8-Photoroom.webp",
+    "thumb": "assets/img/products/alluring-black-white-3-piece-set-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/alluring-black-white-3-piece-set-4.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/7J4A2529-2-Alluring7-Photoroom.webp",
+    "thumb": "assets/img/products/alluring-black-white-3-piece-set-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "That special someone will instantly fall head over heels for you in this Alluring Black & White 3-Piece set. The top showcases a high neck, a bust cut-out for some sultry appeal and long puffed sleeves. The open back includes a waist closure with bow ties which can be in front or back. The easy fit shorts features a skirt front and is topped with our signature Saya skirt with a full front opening and a buckled elasticized waist. Wear this to your next big event and gather some compliments!"
+  ]
+ },
+ {
+  "id": 6676,
+  "slug": "black-silver-lame-top",
+  "title": "Black Silver Lame Top",
+  "price": 60.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/black-silver-lame-top/",
+  "images": [
+   {
+    "file": "assets/img/products/black-silver-lame-top-1.webp",
+    "w": 828,
+    "h": 1100,
+    "alpha": true,
+    "src": "2026/02/PhoneIMG_06151blacksilverlametopfront2.webp",
+    "thumb": "assets/img/products/black-silver-lame-top-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/black-silver-lame-top-2.webp",
+    "w": 600,
+    "h": 880,
+    "alpha": true,
+    "src": "2026/02/PhoneIMG_06211blacksilvertopfrontbelt.webp",
+    "thumb": "assets/img/products/black-silver-lame-top-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/black-silver-lame-top-3.webp",
+    "w": 600,
+    "h": 882,
+    "alpha": true,
+    "src": "2026/02/PhoneIMG_06161blacksilverlametopback.webp",
+    "thumb": "assets/img/products/black-silver-lame-top-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/black-silver-lame-top-4.webp",
+    "w": 600,
+    "h": 874,
+    "alpha": true,
+    "src": "2026/02/PhoneIMG_06131Blacksilverlametopfront.webp",
+    "thumb": "assets/img/products/black-silver-lame-top-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "pairs": [],
+  "description": [
+   "This beautiful abstract printed silvery and black hooded crop top features rolled hem and long flared bell sleeves. Fabric is metallic lame with a slight stretch."
+  ]
+ },
+ {
+  "id": 6683,
+  "slug": "black-logo-patch-hoodie",
+  "title": "Black Logo Patch Hoodie",
+  "price": 80.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/black-logo-patch-hoodie/",
+  "images": [
+   {
+    "file": "assets/img/products/black-logo-patch-hoodie-1.webp",
+    "w": 885,
+    "h": 1100,
+    "alpha": true,
+    "src": "2026/02/NikonDSC_2129logopatchhoodieblackfront2.webp",
+    "thumb": "assets/img/products/black-logo-patch-hoodie-1-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/black-logo-patch-hoodie-2.webp",
+    "w": 600,
+    "h": 876,
+    "alpha": true,
+    "src": "2026/02/IphoneIMG_07731logopatchhoodieblackfrontsleeve.webp",
+    "thumb": "assets/img/products/black-logo-patch-hoodie-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/black-logo-patch-hoodie-3.webp",
+    "w": 600,
+    "h": 636,
+    "alpha": true,
+    "src": "2026/02/IphoneIMG_07861logopatchhoodieblackflat.webp",
+    "thumb": "assets/img/products/black-logo-patch-hoodie-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/black-logo-patch-hoodie-4.webp",
+    "w": 485,
+    "h": 1024,
+    "alpha": true,
+    "src": "2026/02/NikonDSC_2128logopatchhoodieblacksidefull2.webp",
+    "thumb": "assets/img/products/black-logo-patch-hoodie-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "pairs": [],
+  "description": [
+   "Introducing Limited Edition YLF logo hoodie with logo embroidery patches on sleeve and rose logo on chest. Ultra-soft comfort weight fleece. The hoodie features flat drawcords and 3 panel hood for fashion and comfort."
+  ]
+ },
+ {
+  "id": 6694,
+  "slug": "heartbeat-hoodie",
+  "title": "Heartbeat Hoodie",
+  "price": 65.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/heartbeat-hoodie/",
+  "images": [
+   {
+    "file": "assets/img/products/heartbeat-hoodie-1.webp",
+    "w": 600,
+    "h": 736,
+    "alpha": true,
+    "src": "2026/02/NikonDSC_2223heartbeathoodieblacksidefront2.webp",
+    "thumb": "assets/img/products/heartbeat-hoodie-1-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/heartbeat-hoodie-2.webp",
+    "w": 1068,
+    "h": 1100,
+    "alpha": true,
+    "src": "2026/02/IphoneIMG_07821heartbeathoodieblackflat.webp",
+    "thumb": "assets/img/products/heartbeat-hoodie-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/heartbeat-hoodie-3.webp",
+    "w": 600,
+    "h": 756,
+    "alpha": true,
+    "src": "2026/02/IphoneIMG_07911heartbeathoodiestand2.webp",
+    "thumb": "assets/img/products/heartbeat-hoodie-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/heartbeat-hoodie-4.webp",
+    "w": 684,
+    "h": 1100,
+    "alpha": true,
+    "src": "2026/02/IphoneIMG_07901heartbeathoodieblackstand.webp",
+    "thumb": "assets/img/products/heartbeat-hoodie-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "pairs": [],
+  "description": [
+   "The hoodie features a heartbeat design in full rhinestones. Ultra-soft comfort weight fleece. The hoodie features flat draw cords, 3 panel hood for fashion and comfort."
+  ]
+ },
+ {
+  "id": 6705,
+  "slug": "blooming-style-rose-embellished-3-piece-set",
+  "title": "Blooming Style Rose Embellished 3-Piece Set",
+  "price": 475.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/blooming-style-rose-embellished-3-piece-set/",
+  "images": [
+   {
+    "file": "assets/img/products/blooming-style-rose-embellished-3-piece-set-1.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-13.webp",
+    "thumb": "assets/img/products/blooming-style-rose-embellished-3-piece-set-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/blooming-style-rose-embellished-3-piece-set-2.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-12.webp",
+    "thumb": "assets/img/products/blooming-style-rose-embellished-3-piece-set-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/blooming-style-rose-embellished-3-piece-set-3.webp",
+    "w": 600,
+    "h": 750,
+    "alpha": true,
+    "src": "2026/02/file-11.webp",
+    "thumb": "assets/img/products/blooming-style-rose-embellished-3-piece-set-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/blooming-style-rose-embellished-3-piece-set-4.webp",
+    "w": 1400,
+    "h": 1750,
+    "alpha": true,
+    "src": "2026/02/file-10.webp",
+    "thumb": "assets/img/products/blooming-style-rose-embellished-3-piece-set-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "M"
+  ],
+  "pairs": [],
+  "description": [
+   "We are taking your party look up a notch with the Blooming Style 3-piece set. The surplice top features a wrap closure with oversized ruffle sleeves, further enhanced with a rose embellishment to add some romance. Matching shorts form a flattering fit, while the signature Saya skirt comes with an open-front design to lend your overall ensemble a truly luxurious touch."
+  ]
+ },
+ {
+  "id": 6712,
+  "slug": "rose-bomber-jacket",
+  "title": "Rose Bomber Jacket",
+  "price": 130.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/rose-bomber-jacket/",
+  "images": [
+   {
+    "file": "assets/img/products/rose-bomber-jacket-1.webp",
+    "w": 600,
+    "h": 596,
+    "alpha": true,
+    "src": "2026/02/IphoneIMG_09101blackbomberjacketinsideflat.webp",
+    "thumb": "assets/img/products/rose-bomber-jacket-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/rose-bomber-jacket-2.webp",
+    "w": 600,
+    "h": 788,
+    "alpha": true,
+    "src": "2026/02/cannonIMG_0163blackbomberjacketfrontweb.webp",
+    "thumb": "assets/img/products/rose-bomber-jacket-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/rose-bomber-jacket-3.webp",
+    "w": 600,
+    "h": 880,
+    "alpha": true,
+    "src": "2026/02/cannonIMG_0159blackbomberjacketbackweb.webp",
+    "thumb": "assets/img/products/rose-bomber-jacket-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/rose-bomber-jacket-4.webp",
+    "w": 1400,
+    "h": 1082,
+    "alpha": true,
+    "src": "2026/02/nikonDSC_2055blackrosebomberjacketweb.webp",
+    "thumb": "assets/img/products/rose-bomber-jacket-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "M"
+  ],
+  "pairs": [],
+  "description": [
+   "An elegant spin on the regular day bomber jacket. Elegant black rose fabric beautiful with delicate 3D roses made of satin ribbon. Quilted padded interior lining. Embellished front flap pockets and cuff details and zipper closure. Great for a special evening out – easily add to any outfit to keep warm or just to make a statement!"
+  ]
+ },
+ {
+  "id": 6718,
+  "slug": "saya-top-skirt",
+  "title": "Saya Top & Skirt",
+  "price": 150.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/saya-top-skirt/",
+  "images": [
+   {
+    "file": "assets/img/products/saya-top-skirt-1.webp",
+    "w": 565,
+    "h": 1024,
+    "alpha": true,
+    "src": "2026/02/NikonDSC_2151darkgreysilvertosidefrontfull.webp",
+    "thumb": "assets/img/products/saya-top-skirt-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/saya-top-skirt-2.webp",
+    "w": 543,
+    "h": 1024,
+    "alpha": true,
+    "src": "2026/02/IphoneIMG_07261darkgreysilverfullback.webp",
+    "thumb": "assets/img/products/saya-top-skirt-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/saya-top-skirt-3.webp",
+    "w": 1400,
+    "h": 2294,
+    "alpha": true,
+    "src": "2026/02/NikonDSC_2147darkgreysilvertopsidedetail-scaled-1.webp",
+    "thumb": "assets/img/products/saya-top-skirt-3-700.webp"
+   }
+  ],
+  "sizes": [
+   "M"
+  ],
+  "pairs": [],
+  "description": [
+   "Saya Top and Skirt. This elegant flattering silver-grey top wraps around and features oversized, ruffled trim sleeves and a long flowing attached sash. Fabric features all-over embroidery. The sash can be worn tied in a bow at the front or back or even to the side. Have fun with changing it each time you wear it out. Make a statement every time!"
+  ]
+ },
+ {
+  "id": 6724,
+  "slug": "ylf-white-joggers",
+  "title": "YLF White Joggers",
+  "price": 60.0,
+  "collection": "be-bold",
+  "home_feature": true,
+  "url": "/YouLiveToFly/product/ylf-white-joggers/",
+  "images": [
+   {
+    "file": "assets/img/products/ylf-white-joggers-1.webp",
+    "w": 299,
+    "h": 1024,
+    "alpha": true,
+    "src": "2026/02/PhoneIMG_10171whitejoggerfrontviewWJ.webp",
+    "thumb": "assets/img/products/ylf-white-joggers-1-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/ylf-white-joggers-2.webp",
+    "w": 600,
+    "h": 804,
+    "alpha": true,
+    "src": "2026/02/PhoneIMG_09201whiteYLFjoggerflat.webp",
+    "thumb": "assets/img/products/ylf-white-joggers-2-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/ylf-white-joggers-3.webp",
+    "w": 451,
+    "h": 1024,
+    "alpha": true,
+    "src": "2026/02/PhoneIMG_09251ylfwhitejoggerflat2.webp",
+    "thumb": "assets/img/products/ylf-white-joggers-3-700.webp",
+    "ground": "floor"
+   },
+   {
+    "file": "assets/img/products/ylf-white-joggers-4.webp",
+    "w": 399,
+    "h": 1024,
+    "alpha": true,
+    "src": "2026/02/PhoneIMG_10141whitejoggersideviewWJ.webp",
+    "thumb": "assets/img/products/ylf-white-joggers-4-700.webp",
+    "ground": "floor"
+   }
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "pairs": [],
+  "description": [
+   "Jogger pants feature YLF logo branding tape down the sides. Made from ultra-soft comfort cotton fleece with side slash pockets, back right pocket. Also feature a gusseted crutch for ultimate comfort and style and rib-knit ankle cuffs. Classic elasticized waistband and drawstring."
+  ]
+ }
+]

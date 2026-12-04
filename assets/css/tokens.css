@@ -1,0 +1,87 @@
+/* ==========================================================================
+   You Live to Fly — design tokens
+   The single source of truth. Every value in the other stylesheets comes
+   from here, so every page of the site shares one system.
+
+   Breakpoints (media queries cannot read custom properties):
+     48rem  /  768px   tablet: grids widen
+     64rem  / 1024px   desktop: full header navigation
+     The site is full width at every size; nothing is capped or centred.
+   ========================================================================== */
+
+:root {
+  /* Colour roles ---------------------------------------------------------- */
+  --c-page: #ffffff;        /* page background */
+  --c-floor: #ebebe9;       /* the one ground behind every product image */
+  --c-ink: #141414;         /* text, icons, primary button */
+  --c-ink-muted: #4a4a48;   /* prices, secondary text (8.5:1 on page, 7.3:1 on floor) */
+  --c-line: #cfcfcc;        /* field borders, the only rule line */
+  --c-inverse: #ffffff;     /* text on ink */
+  --c-ink-hover: #3a3a3a;   /* primary button hover */
+
+  /* Type ------------------------------------------------------------------ */
+  /* One family, two voices: headings upright, every other text italic.
+     Times New Roman is installed on Windows, macOS and iOS; Tinos (metric-
+     compatible, loaded only when Times is missing) covers Android and Linux. */
+  --font-main: "Times New Roman", Tinos, Times, "Liberation Serif", serif;
+  --text-weight: 0.36px;    /* Times has no medium weight: a hairline in the text colour reads as one */
+  --x-height: 0.5;          /* Times draws small: match the x-height the sizes were designed for */
+
+  --fs-small: 0.875rem;     /* 14px: footer links, helper text */
+  --fs-meta: 0.9375rem;     /* 15px: nav, product name, price, buttons */
+  --lh-meta: 1.45;
+  --fs-body: 1.0625rem;     /* 17px: prose */
+  --lh-body: 1.6;
+  --fs-title: clamp(1.625rem, 1.2rem + 1.2vw, 2.375rem);    /* section headings 26-38px */
+  --lh-title: 1.15;
+  --fs-display: clamp(2rem, 1.3rem + 2.2vw, 3.25rem);       /* hero line and story heading 32-52px */
+  --lh-display: 1.06;
+  --fs-lv-title: clamp(1.5rem, 1.15rem + 0.9vw, 2.125rem);  /* product name in Look view / product page 24-34px */
+  --fs-lv-sub: clamp(1.25rem, 1rem + 0.6vw, 1.625rem);      /* sub-section heading inside a panel 20-26px */
+  --fs-price: 1.25rem;      /* 20px: price on Look view / product page */
+  --fs-search: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);      /* search input 24-36px */
+  --fs-drawer: 1.75rem;     /* mobile menu links */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --tr-heading: -0.01em;
+  --tr-ui: 0;
+  --logo-h: clamp(1.25rem, 1rem + 0.8vw, 1.875rem);         /* staging logo height 20-30px */
+
+  /* Spacing: 4px base ------------------------------------------------------ */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 7.5rem;
+
+  /* Layout rules: one gutter, one section gap, one image ratio ------------- */
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);           /* 16px -> 40px */
+  --section-gap: clamp(4.5rem, 2.8rem + 5.2vw, 7.5rem);    /* 72px -> 120px */
+  --head-space: clamp(3.5rem, 2.4rem + 3.4vw, 6rem);       /* above and below a section heading */
+  --seam: 2px;                                             /* gap between product images */
+  --ratio-product: 4 / 5;
+  --header-h: 4.5rem;
+  --text-max: 34rem;
+  --tap: 2.75rem;                                          /* 44px touch target */
+
+  /* Motion ---------------------------------------------------------------- */
+  --dur-fast: 200ms;
+  --dur-base: 320ms;
+  --dur-slow: 700ms;
+  --dur-reveal: 1100ms;                      /* scroll reveals and the hero entrance */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);  /* exponential ease-out: fast start, long soft landing */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --reveal-shift: 2rem;                      /* how far an element travels as it appears */
+
+  /* Layers ---------------------------------------------------------------- */
+  --z-raise: 2;
+  --z-header: 50;
+  --z-menu: 60;
+  --z-skip: 100;
+}

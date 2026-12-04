@@ -1,0 +1,134 @@
+/* You Live to Fly — product page behaviour.
+   The page works without this file (sizes are real radio buttons, the size
+   guide is in the document). It adds: hover zoom on the photos, the photo
+   counter on phones, the sticky information column, the size guide sheet,
+   add to bag / wishlist feedback, and the phone buy bar. */
+(() => {
+  const page = document.querySelector("[data-product]");
+  if (!page) return;
+
+  /* Hover zoom: magnify around the cursor (mouse and trackpad only) ------- */
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    page.querySelectorAll("[data-zoom]").forEach((frame) => {
+      const aim = (e) => {
+        const r = frame.getBoundingClientRect();
+        frame.style.setProperty("--zx", `${Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100))}%`);
+        frame.style.setProperty("--zy", `${Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100))}%`);
+      };
+      frame.addEventListener("pointerenter", (e) => { aim(e); frame.classList.add("is-zooming"); });
+      frame.addEventListener("pointermove", aim);
+      frame.addEventListener("pointerleave", () => frame.classList.remove("is-zooming"));
+    });
+  }
+
+  /* Phone gallery counter ----------------------------------------------- */
+  const track = page.querySelector("[data-gallery-track]");
+  const count = page.querySelector("[data-gallery-count]");
+  if (track && count) {
+    const total = track.children.length;
+    if (total < 2) count.hidden = true;
+    track.addEventListener("scroll", () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      count.textContent = `${Math.min(total, i + 1)} / ${total}`;
+    }, { passive: true });
+  }
+
+  /* Sticky information column: if it is taller than the screen, let it
+     stick by its bottom edge so nothing in it is ever out of reach -------- */
+  const info = page.querySelector(".product__info");
+  const header = document.querySelector("[data-header]");
+  const placeInfo = () => {
+    if (!info) return;
+    const headerH = header ? header.offsetHeight : 72;
+    const top = Math.min(headerH, window.innerHeight - info.offsetHeight);
+    info.style.setProperty("--sticky-top", `${top}px`);
+  };
+  placeInfo();
+  window.addEventListener("resize", placeInfo);
+  page.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", placeInfo));
+
+  /* Size guide sheet ----------------------------------------------------- */
+  const guide = document.getElementById("size-guide");
+  let guideOpener = null;
+  if (guide && typeof guide.showModal === "function") {
+    document.querySelectorAll("[data-size-guide-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        guideOpener = btn;
+        guide.showModal();
+        document.body.classList.add("is-locked");
+      });
+    });
+    guide.querySelector("[data-size-guide-close]")?.addEventListener("click", () => guide.close());
+    guide.addEventListener("click", (e) => { if (e.target === guide) guide.close(); });
+    guide.addEventListener("close", () => {
+      document.body.classList.remove("is-locked");
+      guideOpener?.focus();
+    });
+  }
+
+  /* Add to bag: into the side cart, which opens with a confirmation */
+  const form = page.querySelector("[data-buy]");
+  const msg = page.querySelector("[data-msg]");
+  const askForSize = () => {
+    msg.textContent = "Please choose a size.";
+    const first = form.querySelector("input[name=size]");
+    first?.closest(".sizes")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    first?.focus({ preventScroll: true });
+  };
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const hasSizes = !!form.querySelector("input[name=size]");
+      const chosen = form.querySelector("input[name=size]:checked");
+      if (hasSizes && !chosen) return askForSize();
+      msg.textContent = "";
+      const d = page.dataset;
+      window.yltfCart?.add({ slug: d.product, title: d.title, price: Number(d.price), size: chosen ? chosen.value : "",
+        image: d.image, url: d.url }, form.querySelector("[data-add]"));
+    });
+    form.addEventListener("invalid", (e) => { e.preventDefault(); askForSize(); }, true);
+    form.addEventListener("change", () => { if (msg.textContent === "Please choose a size.") msg.textContent = ""; });
+  }
+
+  const wish = page.querySelector("[data-wish]");
+  if (wish) {
+    const label = wish.querySelector("[data-wish-label]");
+    const slug = page.dataset.product;
+    const saved = () => { try { return JSON.parse(localStorage.getItem("yltf-wishlist")) || []; } catch (e) { return []; } };
+    if (saved().includes(slug)) {
+      wish.setAttribute("aria-pressed", "true");
+      label.textContent = "Remove from wishlist";
+    }
+    wish.addEventListener("click", () => {
+      const on = wish.getAttribute("aria-pressed") !== "true";
+      wish.setAttribute("aria-pressed", String(on));
+      try {
+        const list = saved().filter((s) => s !== slug);
+        if (on) list.unshift(slug);
+        localStorage.setItem("yltf-wishlist", JSON.stringify(list));
+      } catch (e) { /* storage unavailable */ }
+      label.textContent = on ? "Remove from wishlist" : "Add to wishlist";
+      msg.textContent = on ? "Saved to your wishlist." : "Removed from your wishlist.";
+    });
+  }
+
+  /* Phone buy bar: appears once the main Add to bag button has scrolled away */
+  const bar = document.querySelector("[data-buy-bar]");
+  const mainAdd = page.querySelector("[data-add]");
+  if (bar && mainAdd) {
+    let ticking = false;
+    const check = () => {
+      ticking = false;
+      const gone = mainAdd.getBoundingClientRect().bottom < 0;
+      if (gone === bar.classList.contains("is-visible")) return;
+      bar.classList.toggle("is-visible", gone);
+      bar.setAttribute("aria-hidden", String(!gone));
+      bar.querySelector("button").tabIndex = gone ? 0 : -1;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(check); }
+    }, { passive: true });
+    check();
+    bar.querySelector("[data-buy-bar-add]").addEventListener("click", () => form.requestSubmit());
+  }
+})();
