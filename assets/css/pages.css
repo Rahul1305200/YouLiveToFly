@@ -754,7 +754,7 @@
   color: inherit;
 }
 
-/* tags: quiet words, the count beside each, no boxes */
+/* tags: quiet words, no counts, no boxes */
 .tag-list {
   display: flex;
   flex-wrap: wrap;
@@ -772,12 +772,6 @@
 
 .tag-list a:hover {
   color: var(--c-ink-muted);
-}
-
-.tag-list__count {
-  font-size: var(--fs-small);
-  color: var(--c-ink-muted);
-  font-variant-numeric: tabular-nums;
 }
 
 /* photos placed side by side in a post */

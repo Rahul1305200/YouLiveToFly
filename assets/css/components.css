@@ -1078,10 +1078,16 @@
 }
 
 .lookview__thumbs {
+  --gap: var(--s-3);
+  --pad: var(--s-4);
+  /* one tile is a quarter of the row; with fewer tiles the box shrinks to fit them */
+  --col: calc((100% - 2 * var(--pad) - (var(--slots, 4) - 1) * var(--gap)) / var(--slots, 4));
   display: grid;
   grid-template-columns: repeat(var(--tiles, 4), minmax(0, 1fr));
-  gap: var(--s-3);
-  padding: var(--s-4) var(--s-4) var(--s-3);
+  gap: var(--gap);
+  width: calc(var(--col) * var(--tiles, 4) + (var(--tiles, 4) - 1) * var(--gap) + 2 * var(--pad));
+  max-width: 100%;
+  padding: var(--pad) var(--pad) var(--s-3);
   background: var(--c-floor);
 }
 

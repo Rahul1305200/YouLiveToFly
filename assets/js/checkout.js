@@ -68,15 +68,23 @@
     const errorBox = document.querySelector("[data-checkout-error]");
     const placeBtn = document.querySelector("[data-place-order]");
 
+    /* PayPal finishes on PayPal, so the button says where it goes */
+    let total = "";
+    const label = () => {
+      const paypal = form.querySelector("[data-pay]:checked")?.value === "paypal";
+      placeBtn.textContent = paypal ? "Continue to PayPal" : total ? `Place order · ${total}` : "Place order";
+    };
+
     cart.on((items) => {
-      const total = money(sum(items));
+      total = items.length ? money(sum(items)) : "";
       document.querySelector("[data-co-list]").innerHTML = items.length
         ? items.map(summaryItem).join("")
         : `<li class="summary-item"><span></span><span>Your bag is empty.</span><span></span></li>`;
-      document.querySelector("[data-co-subtotal]").textContent = total;
-      document.querySelector("[data-co-total]").textContent = total;
-      document.querySelector("[data-co-total-top]").textContent = total;
-      placeBtn.textContent = items.length ? `Place order · ${total}` : "Place order";
+      const shown = money(sum(items));
+      document.querySelector("[data-co-subtotal]").textContent = shown;
+      document.querySelector("[data-co-total]").textContent = shown;
+      document.querySelector("[data-co-total-top]").textContent = shown;
+      label();
     });
 
     /* summary starts folded on phones, open on desktop */
@@ -86,6 +94,7 @@
     /* payment method panels */
     form.querySelectorAll("[data-pay]").forEach((radio) => radio.addEventListener("change", () => {
       form.querySelectorAll("[data-pay-panel]").forEach((p) => { p.hidden = p.dataset.payPanel !== radio.value; });
+      label();
     }));
 
     /* light input formatting for card fields (Stripe's own fields replace these in the theme) */
@@ -174,7 +183,7 @@
         number: String(Math.floor(10000 + Math.random() * 89999)),
         date: new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
         email: document.getElementById("email").value.trim(),
-        payment: usesCard() ? "Credit or debit card" : "PayPal",
+        payment: usesCard() ? "Credit Card Payment" : "PayPal",
         items,
         total: sum(items),
       };

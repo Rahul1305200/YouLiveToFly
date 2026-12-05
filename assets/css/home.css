@@ -11,6 +11,7 @@
    so frames overlap by --overlap on each side and the figures stand close,
    like a line-up at the end of a show. --fig-h is the height of one look. */
 .hero {
+  position: relative;
   --overlap: 0.15;
   --fig-h: min(calc(100svh - var(--header-h) - 15rem), 124vw);
   display: grid;
@@ -60,8 +61,79 @@
 }
 
 .lineup__figure {
+  position: relative;
   display: block;
   height: var(--fig-h);
+}
+
+/* the introduction (site.js): the line-up starts empty, each look lands in
+   turn from the stage on the right, then the words arrive */
+.lineup__figure {
+  transform-origin: 50% 100%;
+}
+
+.hero__stage {
+  position: absolute;
+  top: calc(var(--header-h) + var(--s-5));
+  left: 50%;
+  z-index: 3;
+  height: calc(var(--fig-h) + var(--s-5));
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #0c0c0c;
+  opacity: 0;
+  translate: -50% 0;
+  transform: scale(0.97);
+  transition: opacity 300ms var(--ease-out), transform 900ms var(--ease-out);
+  pointer-events: none;
+}
+
+.hero__stage.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 47.99rem) {
+  .hero__stage {
+    height: var(--fig-h);
+  }
+}
+
+/* placed photos sit above the film, so a wide hem never slips under it;
+   on a phone the film fills the width, so only the moving photo rises */
+.js .hero.is-intro .lineup .lineup__item.is-landed:not(.is-settled) {
+  position: relative;
+  z-index: 4;
+}
+
+@media (min-width: 48rem) {
+  .js .hero.is-intro .lineup .lineup__item.is-landed {
+    position: relative;
+    z-index: 4;
+  }
+}
+
+.js .hero.is-intro .lineup {
+  pointer-events: none;   /* it becomes clickable once the line-up is complete */
+}
+
+.js .hero.is-intro .lineup .lineup__item {
+  opacity: 0;
+  transform: none;
+  transition: none;
+}
+
+.js .hero.is-intro .lineup .lineup__item.is-landed {
+  opacity: 1;
+}
+
+.js .hero.is-intro .lineup .lineup__item:not(.is-settled) .lineup__caption {
+  opacity: 0;
+}
+
+.js .hero.is-intro .hero__foot [data-hero-text] {
+  opacity: 0;
+  transform: translate3d(0, 1rem, 0);
 }
 
 .lineup__figure img {

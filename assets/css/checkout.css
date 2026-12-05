@@ -594,10 +594,28 @@
   outline-offset: 3px;
 }
 
+/* card and wallet marks, pushed to the row's end */
+.pay-marks {
+  display: flex;
+  gap: var(--s-2);
+  margin-left: auto;
+}
+
+.pay-mark {
+  display: block;
+  width: 2.375rem;
+  height: 1.5rem;
+  color: var(--c-ink);
+}
+
 .choice__panel {
   padding: var(--s-2) var(--s-5) var(--s-5);
   background: var(--c-floor);
   animation: panel-open var(--dur-slow) var(--ease-out);
+}
+
+.choice__panel > .form-section__note + .form-grid {
+  margin-top: var(--s-4);
 }
 
 .choice__panel .field {

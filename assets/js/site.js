@@ -11,6 +11,20 @@
     location.replace(new URL("search/" + location.search, document.baseURI).href);
     return;
   }
+  /* a reload starts at the top; back and forward return to where you were */
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+    const spot = "yltf-scroll:" + location.pathname + location.search;
+    const nav = performance.getEntriesByType?.("navigation")[0];
+    if (nav?.type === "back_forward") {
+      const y = Number(sessionStorage.getItem(spot)) || 0;
+      if (y) window.addEventListener("load", () => window.scrollTo(0, y), { once: true });
+    } else if (!location.hash) {
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("pagehide", () => sessionStorage.setItem(spot, String(Math.round(window.scrollY))));
+  }
+
   const root = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const header = document.querySelector("[data-header]");
@@ -39,6 +53,187 @@
     const images = [...hero.querySelectorAll("img")];
     const decoded = images.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()));
     Promise.race([Promise.all(decoded), new Promise((r) => setTimeout(r, 2500))]).then(start);
+  }
+
+  /* Hero introduction: the five looks arrive one by one. Each walk plays in
+     the middle of the hero and freezes on the moment that matches the product
+     photo. The photo appears exactly over the frozen model while the film
+     fades away (the runway turns into the grey floor, the model into the
+     cut-out), holds, then slides to its place in the line-up, filling the
+     places from the outside in. About fifteen
+     seconds, once per visit; then the line-up rests and is fully interactive.
+     Reduced motion and repeat visits see it finished.
+     The hero clips are cut so the freeze frame is at 1.8 s with the model
+     centred, her head at 8% and her feet at 94% of the frame height. */
+  const lineup = hero && hero.querySelector(".lineup");
+  const walkers = lineup ? [...lineup.querySelectorAll(".lineup__item")] : [];
+  const clipOf = (li) => li.querySelector("[data-hero-clip]")?.dataset.heroClip;
+  let introSeen = false;
+  try { introSeen = sessionStorage.getItem("yltf-intro") === "1"; } catch (err) { /* storage unavailable */ }
+  /* a reload always plays it again; coming back from another page does not */
+  if (performance.getEntriesByType?.("navigation")[0]?.type === "reload") introSeen = false;
+  if (hero && walkers.length && walkers.every(clipOf) && !reduceMotion && !introSeen) {
+    hero.classList.add("is-intro");
+    const START = 0.7;
+    const FREEZE = 1.8;
+    const HEAD = 0.08;
+    const FEET = 0.94;
+    const ease = "cubic-bezier(0.65, 0, 0.35, 1)";
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    /* one video per look, all loading at once (about 1 MB together) */
+    const stages = walkers.map((li) => {
+      const v = document.createElement("video");
+      v.className = "hero__stage";
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = "auto";
+      v.setAttribute("aria-hidden", "true");
+      v.src = clipOf(li);
+      hero.appendChild(v);
+      return v;
+    });
+
+    /* where the model stands inside each cut-out photo: top and bottom of the
+       opaque pixels, and the middle of the head (capes and trains swing wide,
+       the head is where she is) */
+    const silhouette = (img) => {
+      const fallback = { top: 0.03, bottom: 0.99, cx: 0.5 };
+      try {
+        const w = 90;
+        const h = Math.round((w * img.naturalHeight) / img.naturalWidth) || 112;
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        const g = c.getContext("2d", { willReadFrequently: true });
+        g.drawImage(img, 0, 0, w, h);
+        const px = g.getImageData(0, 0, w, h).data;
+        const solid = (x, y) => px[(y * w + x) * 4 + 3] > 60;
+        let top = -1;
+        let bottom = -1;
+        for (let y = 0; y < h && top < 0; y += 1) for (let x = 0; x < w; x += 1) if (solid(x, y)) { top = y; break; }
+        for (let y = h - 1; y >= 0 && bottom < 0; y -= 1) for (let x = 0; x < w; x += 1) if (solid(x, y)) { bottom = y; break; }
+        if (top < 0 || bottom <= top) return fallback;
+        let sum = 0;
+        let n = 0;
+        const headEnd = top + Math.max(2, Math.round((bottom - top) * 0.1));
+        for (let y = top; y <= headEnd; y += 1) for (let x = 0; x < w; x += 1) if (solid(x, y)) { sum += x; n += 1; }
+        return { top: top / h, bottom: (bottom + 1) / h, cx: n ? (sum / n + 0.5) / w : 0.5 };
+      } catch (err) {
+        return fallback;
+      }
+    };
+
+    /* the transform that puts the line-up photo exactly over the frozen model */
+    const overModel = (v, fig, img, sil) => {
+      const s = v.getBoundingClientRect();
+      const d = fig.getBoundingClientRect();
+      const k = Math.min(d.width / img.naturalWidth, d.height / img.naturalHeight);
+      const iw = img.naturalWidth * k;
+      const ih = img.naturalHeight * k;
+      const il = d.left + (d.width - iw) / 2;
+      const it = d.bottom - ih;
+      const pTop = it + sil.top * ih;
+      const pBottom = it + sil.bottom * ih;
+      const pCx = il + sil.cx * iw;
+      const vTop = s.top + HEAD * s.height;
+      const vBottom = s.top + FEET * s.height;
+      const vCx = s.left + s.width / 2;
+      const sc = (vBottom - vTop) / (pBottom - pTop);
+      const ox = d.left + d.width / 2;   /* the figure scales from its bottom centre */
+      const dx = vCx - (ox + (pCx - ox) * sc);
+      const dy = vBottom - (d.bottom + (pBottom - d.bottom) * sc);
+      return `translate3d(${dx}px, ${dy}px, 0) scale(${sc})`;
+    };
+
+    /* play to the freeze frame; a slow or hidden tab never holds it up */
+    const playToFreeze = (v) => new Promise((resolve) => {
+      let done = false;
+      const stop = () => {
+        if (done) return;
+        done = true;
+        v.pause();
+        const settle = () => resolve();
+        v.addEventListener("seeked", settle, { once: true });
+        try { v.currentTime = FREEZE; } catch (err) { settle(); }
+        setTimeout(settle, 350);
+      };
+      const tick = () => {
+        if (done) return;
+        if (v.currentTime >= FREEZE - 0.04) stop();
+        else requestAnimationFrame(tick);
+      };
+      try { v.currentTime = START; } catch (err) { /* not loaded yet */ }
+      v.play().catch(() => {});
+      requestAnimationFrame(tick);
+      setTimeout(stop, (FREEZE - START) * 1000 + 1600);
+    });
+
+    const finish = () => {
+      walkers.forEach((li) => {
+        li.classList.add("is-landed", "is-settled");
+        li.querySelector(".lineup__figure").getAnimations().forEach((a) => a.finish());
+      });
+      stages.forEach((v) => v.remove());
+      hero.classList.remove("is-intro");
+      if (lineup.scrollLeft) lineup.scrollTo({ left: 0, behavior: "smooth" });
+      try { sessionStorage.setItem("yltf-intro", "1"); } catch (err) { /* storage unavailable */ }
+    };
+
+    const run = async () => {
+      await wait(250);
+      let landing = Promise.resolve();
+      /* the places fill from the outside in, the middle one (under the film)
+         last; on a phone the row scrolls, so it simply fills left to right */
+      const scrolls = lineup.scrollWidth > lineup.clientWidth + 2;
+      const order = [];
+      if (scrolls) walkers.forEach((li, i) => order.push(i));
+      else {
+        for (let lo = 0, hi = walkers.length - 1; lo <= hi; lo += 1, hi -= 1) {
+          order.push(lo);
+          if (hi !== lo) order.push(hi);
+        }
+      }
+      for (const k of order) {
+        const li = walkers[k];
+        const v = stages[k];
+        const fig = li.querySelector(".lineup__figure");
+        const img = fig.querySelector("img");
+        /* on a phone the line-up scrolls: keep the place being filled in view */
+        if (lineup.scrollWidth > lineup.clientWidth + 2) {
+          lineup.scrollLeft = li.offsetLeft - (lineup.clientWidth - li.offsetWidth) / 2;
+        }
+        /* 1. the walk plays in the middle and stops on the matching moment */
+        v.classList.add("is-on");
+        await playToFreeze(v);
+        await wait(150);
+
+        /* 2. the photo appears over the model while the film fades to the floor */
+        const at = overModel(v, fig, img, silhouette(img));
+        li.classList.add("is-landed");
+        const dissolve = 750;
+        fig.animate([{ transform: at, opacity: 0 }, { transform: at, opacity: 1 }],
+          { duration: dissolve, easing: "linear", fill: "both" });
+        await v.animate([{ opacity: 1 }, { opacity: 0 }],
+          { duration: dissolve, delay: 100, easing: "ease-in", fill: "forwards" }).finished.catch(() => {});
+        v.remove();
+        await wait(180);
+
+        /* 3. it slides to its place; the next walk starts as it leaves */
+        fig.getAnimations().forEach((a) => a.cancel());
+        landing = fig.animate([{ transform: at, opacity: 1 }, { transform: "none", opacity: 1 }],
+          { duration: scrolls ? 650 : 1000, easing: ease }).finished
+          .then(() => li.classList.add("is-settled")).catch(() => {});
+        if (scrolls) await landing;   /* a phone shows one place at a time */
+        else await wait(450);
+      }
+      await landing;
+      await wait(500);
+      finish();
+    };
+    /* start once the page's images are ready, like the plain entrance */
+    if (hero.classList.contains("is-ready")) run();
+    else new MutationObserver((m, obs) => { if (hero.classList.contains("is-ready")) { obs.disconnect(); run(); } })
+      .observe(hero, { attributes: true, attributeFilter: ["class"] });
   }
 
   /* Scroll reveal: elements inside sections rise in as they arrive ------ */
@@ -562,7 +757,9 @@
 
       /* the photos first, the walk last; up to five sit in one row */
       const tiles = p.images.length + (p.clip ? 1 : 0);
-      ui.thumbs.style.setProperty("--tiles", String(tiles <= 5 ? Math.max(tiles, 4) : 4));
+      const cols = tiles <= 5 ? tiles : 4;
+      ui.thumbs.style.setProperty("--tiles", String(cols));            /* columns in use */
+      ui.thumbs.style.setProperty("--slots", String(Math.max(cols, 4))); /* tile size: never bigger than a quarter */
       const walkTile = p.clip ? `
         <li class="is-walk"><button class="lookview__thumb lookview__thumb--walk" type="button" aria-pressed="false" data-walk>
           <img src="${esc(p.clip.poster)}" width="700" height="875" alt="">

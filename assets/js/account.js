@@ -159,7 +159,7 @@
     </a></li>`).join("")}</ul>`;
   const facts = (o) => `<dl class="order-facts">
       ${o.ship ? `<div><dt>Ship to</dt><dd>${addressLines(o.ship)}</dd></div>` : ""}
-      <div><dt>Payment</dt><dd>${esc(o.payment || "Credit or debit card")}</dd></div>
+      <div><dt>Payment</dt><dd>${esc(o.payment || "Credit Card Payment")}</dd></div>
       ${o.tracking ? `<div><dt>Tracking</dt><dd>${esc(o.carrier || "")} ${esc(o.tracking)}</dd></div>` : ""}
       <div><dt>Total</dt><dd class="order-facts__total">${money(o.total)}</dd></div>
     </dl>`;

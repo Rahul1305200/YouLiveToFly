@@ -438,9 +438,14 @@
             <label class="choice">
               <input type="radio" name="payment" value="card" checked data-pay>
               <span class="choice__dot" aria-hidden="true"></span>
-              <span class="choice__title">Credit or debit card</span>
+              <span class="choice__title">Credit Card Payment</span>
+              <span class="pay-marks" role="img" aria-label="Visa, Mastercard">
+                <svg class="pay-mark" viewBox="0 0 38 24" aria-hidden="true"><rect x=".5" y=".5" width="37" height="23" rx="3" fill="#fff" stroke="currentColor" stroke-opacity=".2"/><text x="19" y="16" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" font-style="italic" fill="#1a1f71" letter-spacing=".3">VISA</text></svg>
+                <svg class="pay-mark" viewBox="0 0 38 24" aria-hidden="true"><rect x=".5" y=".5" width="37" height="23" rx="3" fill="#fff" stroke="currentColor" stroke-opacity=".2"/><circle cx="15" cy="12" r="6.5" fill="#eb001b"/><circle cx="23" cy="12" r="6.5" fill="#f79e1b"/><path d="M19 6.9a6.5 6.5 0 0 1 0 10.2 6.5 6.5 0 0 1 0-10.2z" fill="#ff5f00"/></svg>
+              </span>
             </label>
             <div class="choice__panel" data-pay-panel="card">
+              <p class="form-section__note">Pay using your Visa, Mastercard, or Debit Card</p>
               <div class="form-grid">
             <div class="form-field">
               <label class="form-field__label" for="card-number">Card number</label>
@@ -463,9 +468,12 @@
               <input type="radio" name="payment" value="paypal" data-pay>
               <span class="choice__dot" aria-hidden="true"></span>
               <span class="choice__title">PayPal</span>
+              <span class="pay-marks">
+                <svg class="pay-mark" viewBox="0 0 38 24" aria-hidden="true"><rect x=".5" y=".5" width="37" height="23" rx="3" fill="#fff" stroke="currentColor" stroke-opacity=".2"/><text x="19" y="15.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="700" font-style="italic"><tspan fill="#003087">Pay</tspan><tspan fill="#009cde">Pal</tspan></text></svg>
+              </span>
             </label>
             <div class="choice__panel" data-pay-panel="paypal" hidden>
-              <p class="form-section__note">You will complete your payment on PayPal.</p>
+              <p class="form-section__note">Pay via PayPal.</p>
             </div>
           </div>
         </fieldset>
