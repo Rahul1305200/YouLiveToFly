@@ -514,6 +514,45 @@
       ui.img.classList.toggle("is-opaque", !img.alpha);
     };
 
+    /* The runway walk: pieces that were in the show play their walk as the
+       look opens; the photos are a tap away in the strip below */
+    const walk = lv.querySelector("[data-lv-walk]");
+    let walkFor = null;
+    const pressThumb = (sel) => ui.thumbs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.matches(sel))));
+    const stopWalk = () => {
+      walkFor = null;
+      ui.stage.classList.remove("is-walking");
+      walk.pause();
+    };
+    walk.addEventListener("ended", () => {
+      ui.stage.classList.remove("is-walking");
+      walkFor = null;
+      pressThumb('[data-i="0"]');
+      const bar = ui.thumbs.querySelector("[data-walk-progress]");
+      if (bar) bar.style.transform = "scaleX(0)";
+      const current = bySlug(set[index]);
+      if (current) showImage(current.images[0]);
+    });
+    walk.addEventListener("timeupdate", () => {
+      const bar = ui.thumbs.querySelector("[data-walk-progress]");
+      if (bar && walk.duration) bar.style.transform = `scaleX(${walk.currentTime / walk.duration})`;
+    });
+    const startWalk = (p) => {
+      if (!p || !p.clip || reduceMotion || !lv.open) return;
+      walkFor = p.slug;
+      if (walk.getAttribute("src") !== p.clip.src) {
+        walk.poster = p.clip.poster;
+        walk.src = p.clip.src;
+      }
+      try { walk.currentTime = 0; } catch (err) { /* not loaded yet */ }
+      walk.play().then(() => {
+        if (walkFor !== p.slug || !lv.open) { walk.pause(); return; }
+        figure.classList.remove("is-zooming");
+        ui.stage.classList.add("is-walking");
+        pressThumb("[data-walk]");
+      }).catch(() => {});
+    };
+
     const fill = (p) => {
       ui.title.textContent = p.title;
       ui.price.textContent = money(p.price);
@@ -521,11 +560,20 @@
       ui.details.href = p.url;
       showImage(p.images[0]);
 
-      ui.thumbs.innerHTML = p.images.length > 1 ? p.images.map((img, i) => `
+      /* the photos first, the walk last; up to five sit in one row */
+      const tiles = p.images.length + (p.clip ? 1 : 0);
+      ui.thumbs.style.setProperty("--tiles", String(tiles <= 5 ? Math.max(tiles, 4) : 4));
+      const walkTile = p.clip ? `
+        <li class="is-walk"><button class="lookview__thumb lookview__thumb--walk" type="button" aria-pressed="false" data-walk>
+          <img src="${esc(p.clip.poster)}" width="700" height="875" alt="">
+          <span class="lookview__thumb-progress" aria-hidden="true"><span data-walk-progress></span></span>
+          <span class="visually-hidden">The runway walk</span>
+        </button></li>` : "";
+      ui.thumbs.innerHTML = p.images.length > 1 || p.clip ? p.images.map((img, i) => `
         <li><button class="lookview__thumb" type="button" aria-pressed="${i === 0}" data-i="${i}">
           <img${img.alpha ? "" : ' class="is-opaque"'} src="${esc(img.thumb)}" width="700" height="875" alt="">
           <span class="visually-hidden">Photo ${i + 1} of ${p.images.length}</span>
-        </button></li>`).join("") : "";
+        </button></li>`).join("") + walkTile : "";
 
       const sizes = p.sizes || [];
       ui.sizesWrap.hidden = sizes.length === 0;
@@ -604,11 +652,13 @@
       await flight;
       ui.title.focus({ preventScroll: true });
       busy = false;
+      startWalk(p);
     };
 
     const close = async ({ fromHistory = false } = {}) => {
       if (busy || !lv.open) return;
       busy = true;
+      stopWalk();
       figure.classList.remove("is-zooming");
       lv.classList.add("is-leaving");
       const target = source && document.contains(source) ? source : null;
@@ -642,6 +692,7 @@
       }
       index = set.indexOf(slug);
       const dir = step < 0 ? -1 : 1;
+      stopWalk();
       figure.classList.remove("is-zooming");
       if (source) source.style.visibility = "";
       source = document.querySelector(`[data-look="${CSS.escape(slug)}"] img`);
@@ -664,6 +715,7 @@
       }
       if (source) source.style.visibility = "hidden";
       busy = false;
+      startWalk(bySlug(slug));
     };
 
     /* Open from any look on the page; modified clicks still open the product page */
@@ -700,14 +752,14 @@
     };
     if (finePointer) {
       figure.addEventListener("pointerenter", (e) => {
-        if (busy || lv.classList.contains("is-flying")) return;
+        if (busy || lv.classList.contains("is-flying") || ui.stage.classList.contains("is-walking")) return;
         aim(e);
         figure.classList.add("is-zooming");
       });
       figure.addEventListener("pointermove", (e) => {
         if (busy) return;
         aim(e);
-        if (!figure.classList.contains("is-zooming") && !lv.classList.contains("is-flying")) figure.classList.add("is-zooming");
+        if (!figure.classList.contains("is-zooming") && !lv.classList.contains("is-flying") && !ui.stage.classList.contains("is-walking")) figure.classList.add("is-zooming");
       });
       figure.addEventListener("pointerleave", () => figure.classList.remove("is-zooming"));
     }
@@ -723,8 +775,10 @@
     });
 
     ui.thumbs.addEventListener("click", (e) => {
+      if (e.target.closest("[data-walk]")) { startWalk(bySlug(set[index])); return; }
       const btn = e.target.closest("[data-i]");
       if (!btn) return;
+      stopWalk();
       const p = bySlug(set[index]);
       ui.thumbs.querySelectorAll("[data-i]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       const img = p.images[Number(btn.dataset.i)];

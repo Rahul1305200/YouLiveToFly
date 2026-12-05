@@ -57,7 +57,7 @@
             </div>
           </li>
           <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/runway/">Runway</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/blog/">Blog</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/exhibition/">Exhibition</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/about/">About</a></li>
         </ul>
       </nav>
@@ -139,6 +139,8 @@
   <dialog class="lookview" id="lookview" aria-labelledby="lv-title">
     <div class="lookview__stage" data-lv-stage>
       <div class="lookview__figure"><img data-lv-img src="data:," width="1400" height="1750" alt=""></div>
+      <!-- the runway walk of this piece, when it was in the show: plays once over the whole stage -->
+      <video class="lookview__walk" muted playsinline preload="none" aria-hidden="true" data-lv-walk></video>
       <div class="lookview__nav">
         <button class="icon-btn" type="button" data-lv-prev>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
@@ -178,8 +180,8 @@
         </form>
 
         <div class="lookview__custom" data-lv-custom hidden>
-          <p>This piece was made for the runway in one size. We can make it to your measurements.</p>
-          <a class="btn btn--ghost" href="/YouLiveToFly/custom-order-terms/">Made to measure</a>
+          <p>Please contact us for customizations (such as special size requests or different color stones).</p>
+          <a class="btn btn--ghost" href="/YouLiveToFly/contact/?subject=Customization">Contact us</a>
         </div>
 
         <section class="lookview__more" aria-labelledby="lv-more-title">
@@ -252,24 +254,38 @@
       </button>
     </div>
     <nav class="drawer__body" aria-label="Mobile">
-      <div class="drawer__group">
-        <p class="drawer__label">Shop</p>
-        <ul class="drawer__primary" role="list">
-          <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
-          <li><a href="/YouLiveToFly/product-category/street-collection/">YLTF Street Collection</a></li>
-          <li><a href="/YouLiveToFly/shop/">All</a></li>
-        </ul>
-      </div>
       <ul class="drawer__primary" role="list">
+        <li>
+          <details class="drawer__shop">
+            <summary>Shop<span class="drawer__plus" aria-hidden="true"></span></summary>
+            <ul class="drawer__sub" role="list">
+              <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
+              <li><a href="/YouLiveToFly/product-category/street-collection/">YLTF Street Collection</a></li>
+              <li><a href="/YouLiveToFly/shop/">All products</a></li>
+            </ul>
+          </details>
+        </li>
         <li><a href="/YouLiveToFly/runway/">Runway</a></li>
-        <li><a href="/YouLiveToFly/blog/">Blog</a></li>
+        <li><a href="/YouLiveToFly/exhibition/">Exhibition</a></li>
         <li><a href="/YouLiveToFly/about/">About</a></li>
       </ul>
       <ul class="drawer__secondary" role="list">
         <li><a href="/YouLiveToFly/my-account-2/">Account</a></li>
         <li><a href="/YouLiveToFly/wishlist-2/">Wishlist</a></li>
+        <li><a href="/YouLiveToFly/blog/">Blog</a></li>
         <li><a href="/YouLiveToFly/contact/">Contact</a></li>
       </ul>
+      <ul class="socials" role="list" aria-label="Follow You Live to Fly on social media">
+          <li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" target="_blank" rel="noopener" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
+            <span class="visually-hidden">Instagram</span></a></li>
+          <li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" target="_blank" rel="noopener" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.7V11H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.2c0-.5.3-.7.7-.7z"/></svg>
+            <span class="visually-hidden">Facebook</span></a></li>
+          <li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" target="_blank" rel="noopener" title="Pinterest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.2 9.4 20.5M11 13.5c.6 1 1.4 1.5 2.4 1.5 2.1 0 3.4-1.9 3.4-4.3 0-2.6-2-4.5-4.8-4.5-3 0-5 2.1-5 4.6 0 1 .4 2 1.1 2.4"/></svg>
+            <span class="visually-hidden">Pinterest</span></a></li>
+        </ul>
     </nav>
   </dialog>
 
@@ -287,28 +303,28 @@
       <div class="blog-layout">
         <div class="blog-main">
           <div class="post__body">
-A well-curated <strong>wardrobe</strong> is a canvas for self-expression, allowing you to effortlessly create stylish looks for any occasion. Whether you're a fashion enthusiast or just getting started, having a selection of essential <strong>pieces</strong> is key to building a versatile and timeless <strong>wardrobe</strong>. In this guide, we'll explore the top 10 must-have items that every <a href="/YouLiveToFly/product-category/women/">girl</a> should consider having in her closet. From versatile basics to statement pieces, these essentials will help you create a range of stylish outfits that reflect your individuality.
-1. Little Black <a href="https://mms.instructure.com/courses/24461/pages/chic-dresses">Dress</a>
-A true classic, the Little Black <a href="https://northshore.instructure.com/courses/27445/pages/chic-dresses">Dress</a> is a <strong>wardrobe</strong> essential that can take you from casual to formal with a change of accessories. Look for a timeless silhouette that flatters your body type and can be dressed up or down for various occasions.
-2. Well-Fitting Jeans
-Invest in a pair of comfy, well-fitting jeans that will give you a sense of confidence. A versatile medium wash is a great choice as it pairs well with both casual and dressier tops.
-3. Classic White Shirt
-A crisp white shirt is a versatile piece that can be dressed up with slacks for work or paired with jeans for a relaxed yet polished look.
-4. Tailored <a href="https://www2.hm.com/en_us/women/products/blazers-vests.html">Blazer</a>
-A tailored blazer adds instant sophistication to any outfit. Choose a neutral color like black, navy, or gray that can be layered over dresses, tops, or even graphic tees.
-5. Comfortable Flats or Loafers
-For days when comfort is a priority, a pair of comfortable flats or loafers can be both practical and stylish. Opt for a versatile color that complements your wardrobe.
-6. Versatile Skirt
-A skirt in a versatile length and fabric can be dressed up or down. Consider a pencil skirt for a more polished look or a flowy midi skirt for a bohemian vibe.
-7. Timeless Accessories
-Invest in a few timeless accessories like a quality handbag, a versatile belt, and classic jewelry pieces that can elevate any outfit.
-8. Basic Tees and Tanks
-Stock up on basic tees and tanks in neutral colors that can be layered or worn on their own. These necessities form the basis of several ensembles.
-9. Stylish Sneakers or Casual Shoes
-A pair of stylish sneakers or casual shoes can add a trendy touch to your outfits while keeping you comfortable on the go.
-10. Outerwear for All Seasons
-Depending on your climate, have a range of outerwear options, including a cozy sweater, a lightweight jacket, and a versatile coat that can transition through different seasons.
-As you curate your wardrobe, remember that these 10 essential pieces provide a strong foundation for creating a variety of stylish looks. Mixing and matching these items will help you effortlessly transition from day to night, from casual outings to formal events. By incorporating these timeless staples, you're not just building a wardrobe—you're building a platform for expressing your unique style and embracing fashion with confidence.
+<p>A well-curated <strong>wardrobe</strong> is a canvas for self-expression, allowing you to effortlessly create stylish looks for any occasion. Whether you're a fashion enthusiast or just getting started, having a selection of essential <strong>pieces</strong> is key to building a versatile and timeless <strong>wardrobe</strong>. In this guide, we'll explore the top 10 must-have items that every <a href="/YouLiveToFly/product-category/women/">girl</a> should consider having in her closet. From versatile basics to statement pieces, these essentials will help you create a range of stylish outfits that reflect your individuality.</p>
+<h3>1. Little Black Dress</h3>
+<p>A true classic, the Little Black Dress is a <strong>wardrobe</strong> essential that can take you from casual to formal with a change of accessories. Look for a timeless silhouette that flatters your body type and can be dressed up or down for various occasions.</p>
+<h3>2. Well-Fitting Jeans</h3>
+<p>Invest in a pair of comfy, well-fitting jeans that will give you a sense of confidence. A versatile medium wash is a great choice as it pairs well with both casual and dressier tops.</p>
+<h3>3. Classic White Shirt</h3>
+<p>A crisp white shirt is a versatile piece that can be dressed up with slacks for work or paired with jeans for a relaxed yet polished look.</p>
+<h3>4. Tailored Blazer</h3>
+<p>A tailored blazer adds instant sophistication to any outfit. Choose a neutral color like black, navy, or gray that can be layered over dresses, tops, or even graphic tees.</p>
+<h3>5. Comfortable Flats or Loafers</h3>
+<p>For days when comfort is a priority, a pair of comfortable flats or loafers can be both practical and stylish. Opt for a versatile color that complements your wardrobe.</p>
+<h3>6. Versatile Skirt</h3>
+<p>A skirt in a versatile length and fabric can be dressed up or down. Consider a pencil skirt for a more polished look or a flowy midi skirt for a bohemian vibe.</p>
+<h3>7. Timeless Accessories</h3>
+<p>Invest in a few timeless accessories like a quality handbag, a versatile belt, and classic jewelry pieces that can elevate any outfit.</p>
+<h3>8. Basic Tees and Tanks</h3>
+<p>Stock up on basic tees and tanks in neutral colors that can be layered or worn on their own. These necessities form the basis of several ensembles.</p>
+<h3>9. Stylish Sneakers or Casual Shoes</h3>
+<p>A pair of stylish sneakers or casual shoes can add a trendy touch to your outfits while keeping you comfortable on the go.</p>
+<h3>10. Outerwear for All Seasons</h3>
+<p>Depending on your climate, have a range of outerwear options, including a cozy sweater, a lightweight jacket, and a versatile coat that can transition through different seasons.</p>
+<p>As you curate your wardrobe, remember that these 10 essential pieces provide a strong foundation for creating a variety of stylish looks. Mixing and matching these items will help you effortlessly transition from day to night, from casual outings to formal events. By incorporating these timeless staples, you're not just building a wardrobe—you're building a platform for expressing your unique style and embracing fashion with confidence.</p>
           </div>
           <footer class="post__foot">
             <div class="post__foot-row"><span class="post__foot-label">Tags</span><div class="chips"><a class="chip" href="/YouLiveToFly/tag/wardrobe/">Wardrobe</a><a class="chip" href="/YouLiveToFly/tag/essentials/">Essentials</a><a class="chip" href="/YouLiveToFly/tag/dresses/">Dresses</a><a class="chip" href="/YouLiveToFly/tag/items/">Items</a></div></div>
@@ -342,7 +358,7 @@ As you curate your wardrobe, remember that these 10 essential pieces provide a s
         </section>
         <section class="side-block">
           <h2 class="side-block__title">Tags</h2>
-          <div class="chips"><a class="chip" href="/YouLiveToFly/tag/boys/">boys <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/dresses/">Dresses <span class="chip__count">4</span></a><a class="chip" href="/YouLiveToFly/tag/essentials/">Essentials <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/fashion/">fashion <span class="chip__count">6</span></a><a class="chip" href="/YouLiveToFly/tag/fashion-trends/">fashion trends <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/identity/">identity <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/items/">Items <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/makeup/">makeup <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/men/">men <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/selena-gomez/">Selena Gomez <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/style/">Style <span class="chip__count">6</span></a><a class="chip" href="/YouLiveToFly/tag/unique-style/">unique style <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/unique-style-dressing-up-fashion-trends/">unique style; Dressing up; Fashion trends <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/wardrobe/">Wardrobe <span class="chip__count">7</span></a><a class="chip" href="/YouLiveToFly/tag/women/">women <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/zendaya/">Zendaya <span class="chip__count">1</span></a></div>
+          <ul class="tag-list" role="list"><li><a href="/YouLiveToFly/tag/boys/">boys<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/dresses/">Dresses<span class="tag-list__count">4</span></a></li><li><a href="/YouLiveToFly/tag/essentials/">Essentials<span class="tag-list__count">2</span></a></li><li><a href="/YouLiveToFly/tag/fashion/">fashion<span class="tag-list__count">6</span></a></li><li><a href="/YouLiveToFly/tag/fashion-trends/">fashion trends<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/identity/">identity<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/items/">Items<span class="tag-list__count">2</span></a></li><li><a href="/YouLiveToFly/tag/makeup/">makeup<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/men/">men<span class="tag-list__count">2</span></a></li><li><a href="/YouLiveToFly/tag/selena-gomez/">Selena Gomez<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/style/">Style<span class="tag-list__count">6</span></a></li><li><a href="/YouLiveToFly/tag/unique-style/">unique style<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/unique-style-dressing-up-fashion-trends/">unique style; Dressing up; Fashion trends<span class="tag-list__count">2</span></a></li><li><a href="/YouLiveToFly/tag/wardrobe/">Wardrobe<span class="tag-list__count">7</span></a></li><li><a href="/YouLiveToFly/tag/women/">women<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/zendaya/">Zendaya<span class="tag-list__count">1</span></a></li></ul>
         </section>
         <section class="side-block">
           <h2 class="side-block__title">Recent Posts</h2>
@@ -363,7 +379,7 @@ As you curate your wardrobe, remember that these 10 essential pieces provide a s
         </section>
         <section class="side-block">
           <h2 class="side-block__title">Follow us</h2>
-          <div class="chips"><a class="chip" href="https://www.instagram.com/youlivetofly3" rel="noopener" target="_blank">Instagram</a><a class="chip" href="https://www.facebook.com/profile.php?id=100076401091868" rel="noopener" target="_blank">Facebook</a><a class="chip" href="https://www.pinterest.com/youlivetofly/" rel="noopener" target="_blank">Pinterest</a></div>
+          <ul class="socials" role="list"><li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" rel="noopener" target="_blank" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg><span class="visually-hidden">Instagram</span></a></li><li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" rel="noopener" target="_blank" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.7V11H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.2c0-.5.3-.7.7-.7z"/></svg><span class="visually-hidden">Facebook</span></a></li><li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" rel="noopener" target="_blank" title="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.2 9.4 20.5M11 13.5c.6 1 1.4 1.5 2.4 1.5 2.1 0 3.4-1.9 3.4-4.3 0-2.6-2-4.5-4.8-4.5-3 0-5 2.1-5 4.6 0 1 .4 2 1.1 2.4"/></svg><span class="visually-hidden">Pinterest</span></a></li></ul>
         </section>
       </aside>
       </div>
@@ -425,7 +441,7 @@ As you curate your wardrobe, remember that these 10 essential pieces provide a s
         </form>
 
         <nav data-reveal class="footer-nav" aria-label="Footer">
-          <div>
+          <div class="footer-nav__group">
             <h2 class="footer-nav__title">Shop</h2>
             <ul role="list">
               <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
@@ -433,16 +449,17 @@ As you curate your wardrobe, remember that these 10 essential pieces provide a s
               <li><a href="/YouLiveToFly/wishlist-2/">Wishlist</a></li>
             </ul>
           </div>
-          <div>
+          <div class="footer-nav__group">
             <h2 class="footer-nav__title">Discover</h2>
             <ul role="list">
               <li><a href="/YouLiveToFly/about/">Our Mission</a></li>
               <li><a href="/YouLiveToFly/runway/">Runway</a></li>
+              <li><a href="/YouLiveToFly/exhibition/">Exhibition</a></li>
               <li><a href="/YouLiveToFly/blog/">Blog</a></li>
               <li><a href="/YouLiveToFly/order-tracking/">Track and Trace</a></li>
             </ul>
           </div>
-          <div>
+          <div class="footer-nav__group">
             <h2 class="footer-nav__title">Help &amp; Information</h2>
             <ul role="list">
               <li><a href="/YouLiveToFly/custom-order-terms/">Custom Order Terms</a></li>
@@ -459,15 +476,15 @@ As you curate your wardrobe, remember that these 10 essential pieces provide a s
           <img class="brand__logo" src="assets/img/brand/logo-yltf.png" width="2259" height="277" alt="" loading="lazy">
         </a>
         <ul class="socials" role="list" aria-label="Follow You Live to Fly">
-          <li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" target="_blank" rel="noopener">
+          <li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" target="_blank" rel="noopener" title="Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
-            <span>Instagram</span></a></li>
-          <li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" target="_blank" rel="noopener">
+            <span class="visually-hidden">Instagram</span></a></li>
+          <li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" target="_blank" rel="noopener" title="Facebook">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.7V11H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.2c0-.5.3-.7.7-.7z"/></svg>
-            <span>Facebook</span></a></li>
-          <li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" target="_blank" rel="noopener">
+            <span class="visually-hidden">Facebook</span></a></li>
+          <li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" target="_blank" rel="noopener" title="Pinterest">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.2 9.4 20.5M11 13.5c.6 1 1.4 1.5 2.4 1.5 2.1 0 3.4-1.9 3.4-4.3 0-2.6-2-4.5-4.8-4.5-3 0-5 2.1-5 4.6 0 1 .4 2 1.1 2.4"/></svg>
-            <span>Pinterest</span></a></li>
+            <span class="visually-hidden">Pinterest</span></a></li>
         </ul>
         <p>&copy; 2026 You Live to Fly</p>
       </div>

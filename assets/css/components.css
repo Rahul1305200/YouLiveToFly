@@ -55,6 +55,30 @@
   background: transparent;
 }
 
+/* over a dark film (the Runway page): white words, icons and logo until the
+   header turns solid */
+.site-header--on-dark:not(.is-solid) {
+  color: var(--c-inverse);
+}
+
+.site-header--on-dark:not(.is-solid) .brand__logo {
+  filter: invert(1) brightness(1.4);
+}
+
+.site-header--on-dark:not(.is-solid) .icon-btn {
+  color: inherit;
+}
+
+.site-header--on-dark:has(.site-nav__item--has-menu:not(.is-closed):hover),
+.site-header--on-dark:has(.site-nav__item--has-menu:not(.is-closed):focus-within) {
+  color: var(--c-ink);
+}
+
+.site-header--on-dark:has(.site-nav__item--has-menu:not(.is-closed):hover) .brand__logo,
+.site-header--on-dark:has(.site-nav__item--has-menu:not(.is-closed):focus-within) .brand__logo {
+  filter: none;
+}
+
 .site-header.is-solid {
   box-shadow: 0 1px 0 var(--c-line);
 }
@@ -456,36 +480,99 @@
 }
 
 .drawer__head {
+  position: sticky;   /* the logo and close stay put while the menu scrolls */
+  top: 0;
+  z-index: var(--z-raise);
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: var(--header-h);
   padding-inline: var(--gutter) calc(var(--gutter) - var(--s-3));
+  background: var(--c-page);
+  box-shadow: 0 1px 0 var(--c-line);
 }
 
 .drawer__body {
   display: grid;
   gap: var(--s-7);
+  align-content: start;
   padding: var(--s-5) var(--gutter) var(--s-8);
 }
 
-.drawer__group {
-  display: grid;
-  gap: var(--s-2);
-}
-
-.drawer__label {
-  font-size: var(--fs-meta);
-  color: var(--c-ink-muted);
-}
-
-.drawer__primary a {
+/* the main pages: one size, one rhythm */
+.drawer__primary > li > a,
+.drawer__shop > summary {
   display: flex;
   align-items: center;
-  min-height: 3.25rem;
+  justify-content: space-between;
+  min-height: 3.5rem;
   font-size: var(--fs-drawer);
   line-height: var(--lh-title);
   letter-spacing: var(--tr-heading);
+  cursor: pointer;
+  list-style: none;
+}
+
+.drawer__shop > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* plus that turns into a minus */
+.drawer__plus,
+.footer-nav__plus {
+  position: relative;
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+}
+
+.drawer__plus::before,
+.drawer__plus::after,
+.footer-nav__plus::before,
+.footer-nav__plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.25px;
+  background: currentColor;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.drawer__plus::after,
+.footer-nav__plus::after {
+  transform: rotate(90deg);
+}
+
+.drawer__shop[open] .drawer__plus::after,
+.footer-nav__group[open] .footer-nav__plus::after {
+  transform: rotate(0deg);
+}
+
+/* the collections, one step quieter, under Shop */
+.drawer__sub {
+  display: grid;
+  padding: 0 0 var(--s-3) var(--s-4);
+}
+
+.drawer__sub a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: var(--fs-lv-sub);
+  color: var(--c-ink-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.drawer__sub a:hover {
+  color: var(--c-ink);
+}
+
+.drawer__secondary {
+  display: grid;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--c-line);
 }
 
 .drawer__secondary a {
@@ -493,6 +580,12 @@
   align-items: center;
   min-height: var(--tap);
   font-size: var(--fs-body);
+  color: var(--c-ink-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.drawer__secondary a:hover {
+  color: var(--c-ink);
 }
 
 /* 5. Buttons -------------------------------------------------------------- */
@@ -832,6 +925,71 @@
   mix-blend-mode: multiply;
 }
 
+/* the runway walk: it covers the whole stage, plays once, then the photo returns */
+.lookview__walk {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0c0c0c;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 800ms var(--ease-out), visibility 0s linear 800ms;
+}
+
+.lookview__stage.is-walking .lookview__walk {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 800ms var(--ease-out), visibility 0s;
+}
+
+.lookview__stage.is-walking .lookview__figure {
+  cursor: default;
+}
+
+/* the arrows and count stay readable over the film */
+.lookview__stage.is-walking .lookview__nav {
+  color: var(--c-inverse);
+}
+
+.lookview__stage.is-walking .lookview__nav .icon-btn,
+.lookview__stage.is-walking .lookview__count {
+  color: var(--c-inverse);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
+}
+
+/* the walk's tile: the still, and a hairline that fills as the walk plays */
+.lookview__thumb--walk {
+  position: relative;
+  overflow: hidden;
+}
+
+.lookview__thumb--walk img {
+  object-fit: cover !important;
+  object-position: 50% 40% !important;
+}
+
+.lookview__thumb-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+.lookview__thumb-progress span {
+  display: block;
+  height: 100%;
+  background: var(--c-inverse);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+
+
 .lookview__nav {
   position: absolute;
   inset-inline: var(--gutter);
@@ -921,7 +1079,7 @@
 
 .lookview__thumbs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--tiles, 4), minmax(0, 1fr));
   gap: var(--s-3);
   padding: var(--s-4) var(--s-4) var(--s-3);
   background: var(--c-floor);
@@ -1206,7 +1364,16 @@
   padding-bottom: var(--section-gap);
 }
 
+/* a page that ends on the grey floor (collections, products, Redbubble,
+   search, wishlist, 404) or a full-bleed wall runs straight into the call to
+   action, with no white strip between */
 .site-main:has(> .reel:last-child),
+.site-main:has(> .floor:last-child),
+.site-main:has(> .product__more:last-child),
+.site-main:has(> .rb:last-child),
+.site-main:has(> .search-page:last-child),
+.site-main:has(> .wish:last-child),
+.site-main:has(> .wall),
 body[data-no-popup] .site-main,
 body[data-no-cta] .site-main {
   padding-bottom: 0;
@@ -1268,10 +1435,65 @@ body[data-no-cta] .site-main {
 }
 
 .footer-nav__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: var(--s-3);
   font-size: var(--fs-meta);
   font-weight: var(--fw-medium);
   letter-spacing: var(--tr-ui);
+  list-style: none;
+}
+
+.footer-nav__title::-webkit-details-marker {
+  display: none;
+}
+
+.footer-nav__title h2 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* on a phone each group is a row that opens; above, plain columns */
+@media (max-width: 47.99rem) {
+  .footer-nav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .footer-nav__group {
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .footer-nav__group:last-child {
+    border-bottom: 0;   /* the line above the logo row closes the list */
+  }
+
+  .footer-nav__title {
+    min-height: 3.5rem;
+    margin: 0;
+    font-size: var(--fs-body);
+  }
+
+  .footer-nav__group ul {
+    padding-bottom: var(--s-4);
+  }
+
+  .site-footer__base {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-5);
+  }
+}
+
+/* the groups are always open: the headings are labels, not buttons */
+.footer-nav__title {
+  pointer-events: none;
+}
+
+.footer-nav__plus {
+  display: none;
 }
 
 .footer-nav a {
@@ -1310,13 +1532,12 @@ body[data-no-cta] .site-main {
 }
 
 .socials__link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  min-height: var(--tap);
-  padding: 0 var(--s-4);
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
   border: 1px solid var(--c-line);
-  font-size: var(--fs-meta);
+  border-radius: 50%;
   color: var(--c-ink);
   transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
@@ -1801,6 +2022,49 @@ body[data-no-cta] .site-main {
   font-variant-numeric: tabular-nums;
 }
 
+/* phones: less air on top, the collection row scrolls out to the screen
+   edge, the count and sort share one line */
+@media (max-width: 47.99rem) {
+  .archive-head {
+    gap: var(--s-3);
+    padding: var(--s-7) var(--gutter) var(--s-5);
+  }
+
+  .archive-bar {
+    display: grid;
+    gap: var(--s-4);
+    padding-inline: 0;
+  }
+
+  .archive-tabs {
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .archive-tabs::after {
+    content: "";
+    flex: 0 0 1px;   /* room after the last button when the row is scrolled to its end */
+  }
+
+  .archive-tabs .btn {
+    flex: none;
+    min-height: 2.75rem;
+    padding-inline: var(--s-4);
+    font-size: var(--fs-meta);
+    white-space: nowrap;
+  }
+
+  .archive-tools {
+    justify-content: space-between;
+    padding-inline: var(--gutter);
+  }
+
+  .archive-tools .dropdown__button {
+    min-width: 0;
+    min-height: 2.75rem;
+  }
+}
+
 /* Dropdown: the site's own select (sort and any future choice list) */
 .dropdown {
   position: relative;
@@ -1965,6 +2229,35 @@ body[data-no-cta] .site-main {
   flex-wrap: wrap;
   gap: var(--s-3);
   margin-top: var(--s-2);
+}
+
+@media (max-width: 47.99rem) {
+  .runway-film {
+    aspect-ratio: 3 / 4;
+  }
+
+  /* the words sit at the foot of the film, clear of the face */
+  .runway-film .runway-film__text {
+    position: absolute;
+    inset: auto 0 0;
+    max-width: none;
+    padding: var(--s-9) var(--gutter) var(--s-6);
+    background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.35) 60%, rgb(0 0 0 / 0));
+  }
+
+  .runway-film__title {
+    font-size: var(--fs-title);
+  }
+
+  .runway-film__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .runway-film__actions .btn {
+    padding-inline: var(--s-3);
+  }
 }
 
 .btn--light {
@@ -2168,7 +2461,6 @@ body[data-no-cta] .site-main {
 
 .film-look[aria-current="true"] {
   background: var(--c-floor);
-  box-shadow: inset 2px 0 0 var(--c-ink);
 }
 
 .film-look__img {

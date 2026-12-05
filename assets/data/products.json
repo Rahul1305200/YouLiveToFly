@@ -203,7 +203,13 @@
    "XXL"
   ],
   "pairs": [],
-  "description": []
+  "description": [],
+  "clip": {
+   "look": 1,
+   "src": "assets/video/looks/look-01.mp4",
+   "poster": "assets/img/runway/look-01.webp",
+   "time": 14
+  }
  },
  {
   "id": 6275,
@@ -307,7 +313,13 @@
    "M"
   ],
   "pairs": [],
-  "description": []
+  "description": [],
+  "clip": {
+   "look": 17,
+   "src": "assets/video/looks/look-17.mp4",
+   "poster": "assets/img/runway/look-17.webp",
+   "time": 474
+  }
  },
  {
   "id": 6497,
@@ -339,7 +351,13 @@
   "pairs": [],
   "description": [
    "There is nothing better than slipping into something as extravagant as the Midnight Elegance Metallic Silver Tulle Sleeveless Gown. Dainty shoulder straps are embellished with rhinestones and fall to a striped polyester knit bust construction. A sheer panel is spotted just underneath with boning to cinch in the fit. The attached skirt is crafted from luxe textured velvet and falls to the floor as it is adorned with a metallic silver tulle overskirt that steals the spotlight. The sparkly silver belt along the waist is the perfect finishing touch."
-  ]
+  ],
+  "clip": {
+   "look": 18,
+   "src": "assets/video/looks/look-18.mp4",
+   "poster": "assets/img/runway/look-18.webp",
+   "time": 494
+  }
  },
  {
   "id": 6524,
@@ -390,7 +408,13 @@
   "pairs": [],
   "description": [
    "You’ll be the one to lookout for, all thanks to the Ready To Conquer Metallic Brocade 4-Piece Matching Pants Set. This ultimate powerhouse outfit is crafted from metallic brocade fabric and features a sparkly look throughout. The sleeveless vest has a cropped silhouette with a buttoned bodice. The alluring jacket on top comes with a turn down collar, long sleeves and a button closure. A satin waistband is spotted along the high-waist pants that form a relaxed silhouette, completed with a silver buckle along the front. The organza train along the back completes the look. A rhinestone sparkly trim is seen along the jacket and pants."
-  ]
+  ],
+  "clip": {
+   "look": 19,
+   "src": "assets/video/looks/look-19.mp4",
+   "poster": "assets/img/runway/look-19.webp",
+   "time": 524
+  }
  },
  {
   "id": 6527,
@@ -582,7 +606,13 @@
   "pairs": [],
   "description": [
    "The Confidence Boost Striped Metallic 3-Piece Matching Set is bound to make you feel your best, no matter what occasion. Crafted from chocolate coloured silk organza, the top is decorated with a striped pattern all over and shapes an asymmetrical bodice with an embellished button and a crop silhouette from the front and a cascading floor-length silhouette along the back. The matching pants are completely sheer and have a flared cut, completed with a striped organza panel along the hem. The inner pants are made from crinkled taffeta and provide some additional coverage."
-  ]
+  ],
+  "clip": {
+   "look": 13,
+   "src": "assets/video/looks/look-13.mp4",
+   "poster": "assets/img/runway/look-13.webp",
+   "time": 334
+  }
  },
  {
   "id": 6565,
@@ -641,7 +671,13 @@
   "pairs": [],
   "description": [
    "This little black dress is a great choice when you want to walk in the room and steal the spotlight. Crafted from viscose satin, this dress gives off feminine vibes with a bit of chicness. The bodice is designed to mimic the look of a tuxedo, thanks to the cinched in waist and buttoned bodice. The dress features a V-neckline with long sleeves and embellished flap pockets. The attached skirt is crafted from printed tulle and ends in a flirty mini hem."
-  ]
+  ],
+  "clip": {
+   "look": 15,
+   "src": "assets/video/looks/look-15.mp4",
+   "poster": "assets/img/runway/look-15.webp",
+   "time": 394
+  }
  },
  {
   "id": 6571,
@@ -681,7 +717,13 @@
   "pairs": [],
   "description": [
    "You’re sure to gather compliments for your amazing style whenever you’re out wearing the Street Chic Geometric Pattern Oversized Denim Jacket. The turn-down collar leads to a button-front bodice with long sleeves. The jacket features an oversized silhouette and is decorated with top-stitch like geometric pattern all over. Dual chest pockets are adorned with a flap closure."
-  ]
+  ],
+  "clip": {
+   "look": 8,
+   "src": "assets/video/looks/look-08.mp4",
+   "poster": "assets/img/runway/look-08.webp",
+   "time": 194
+  }
  },
  {
   "id": 6573,
@@ -738,7 +780,13 @@
   "pairs": [],
   "description": [
    "You’ll own the night as soon as you step out wearing the Forever Charming Side Cutout Organza Gown. Designed to keep you in the spotlight, this dress features a silk organza bodice that is decorated with neoprene cutout detailing all along the sides. The strapless neckline is adorned with an organza ruffled trim as the dress offers a hip-hugging fit. The dress offers a mermaid silhouette and features a sheer organza panel along the hemline."
-  ]
+  ],
+  "clip": {
+   "look": 20,
+   "src": "assets/video/looks/look-20.mp4",
+   "poster": "assets/img/runway/look-20.webp",
+   "time": 554
+  }
  },
  {
   "id": 6580,
@@ -797,7 +845,13 @@
   "pairs": [],
   "description": [
    "The cocktail party invites are coming in, which means it’s time to pull out the Perfected Glamour Silver Waist Trim Black Organza Mini Dress. This little black dress feature a black silk organza bodice that is slightly sheer and offers a fitted silhouette. The boat neckline leads to three-quarter sleeves, accented with a ruffle trim and organza panel along the hem. The waist is adorned with a sparkly silver trim that steals the spotlight. A patterned tulle skirt is attached below that is double layered and flares out beautifully before ending in a flirty mini hem."
-  ]
+  ],
+  "clip": {
+   "look": 16,
+   "src": "assets/video/looks/look-16.mp4",
+   "poster": "assets/img/runway/look-16.webp",
+   "time": 454
+  }
  },
  {
   "id": 6585,
@@ -847,7 +901,13 @@
   "pairs": [],
   "description": [
    "You’ll be the one setting an example in the fashion industry whenever you’re spotted wearing this matching set. Crafted from black wash cotton denim, the jacket features a turn-down collar design with a button front bodice, dual chest pockets and long sleeves. The matching pants offer a high-rise waist that falls into a trendy wide-leg silhouette. White topstitch detailing is spotted along the entire set, giving it a unique appeal."
-  ]
+  ],
+  "clip": {
+   "look": 3,
+   "src": "assets/video/looks/look-03.mp4",
+   "poster": "assets/img/runway/look-03.webp",
+   "time": 64
+  }
  },
  {
   "id": 6589,
@@ -906,7 +966,13 @@
   "pairs": [],
   "description": [
    "This 3-piece set will have you setting standards no matter where you go. Designed to empower women to conquer their dreams, this set features a blue wash cotton denim jacket that comes with a front open design, lapel collar and long sleeves. The front pockets along the hem add a touch of functionality to this piece. The matching denim shorts offer a banded waist and feature an overlapping silhouette and mini hem. To finish off the look, this set comes with a feminine white camisole that has 3D embellishments all over. The flirty camisole helps balance out this masculine set perfectly."
-  ]
+  ],
+  "clip": {
+   "look": 9,
+   "src": "assets/video/looks/look-09.mp4",
+   "poster": "assets/img/runway/look-09.webp",
+   "time": 224
+  }
  },
  {
   "id": 6594,
@@ -965,7 +1031,13 @@
   "pairs": [],
   "description": [
    "All your special day time events call for a gown as glamorous as this one. Decorated with a tie-dye pattern all over, this luxe piece shapes a plunging neckline held together with a halter neck straps that are secured along the back and dangle along the backless cut. Featuring a light wash design and a cotton denim design, this dress is perfect for formal summer parties. The dress cinches in along the waist before falling into a flowy maxi silhouette, completed with a high-low hemline."
-  ]
+  ],
+  "clip": {
+   "look": 7,
+   "src": "assets/video/looks/look-07.mp4",
+   "poster": "assets/img/runway/look-07.webp",
+   "time": 175
+  }
  },
  {
   "id": 6599,
@@ -1015,7 +1087,13 @@
   "pairs": [],
   "description": [
    "You are surely going to gather some extra attention thanks to this unique looking matching set. The blouse shapes a strapless neckline and is crafted from black stretch knit fabric. The silk organza hem helps to create that peplum silhouette that flares out beautifully. The sexy cutout below the bust adds another element of chicness to this piece. The printed leggings are made from a blend of polyester and elastance to offer that form-fitting but stretchy silhouette. Decorated with the You Live To Fly rose pattern, these leggings offer a high-rise waist and an ankle length hem."
-  ]
+  ],
+  "clip": {
+   "look": 10,
+   "src": "assets/video/looks/look-10.mp4",
+   "poster": "assets/img/runway/look-10.webp",
+   "time": 254
+  }
  },
  {
   "id": 6603,
@@ -1073,7 +1151,13 @@
   "pairs": [],
   "description": [
    "Stealing the spotlight will be easy when you arrive wearing the Definite Allure Gold Pom Pom Mini Dress. The sparkly gold metallic rope holds the dress in place as it falls to the loosely constructed organza bodice. The attached silk jersey skirt offers a sparkly touch as it forms a flowy silhouette, completed with pom pom detailing along the hem. The bodice is adorned with an embellished motif that adds a bit more opulence to the dress. Turn around to reveal cutouts along the back as the gold rope loops through and forms dangling tassels."
-  ]
+  ],
+  "clip": {
+   "look": 14,
+   "src": "assets/video/looks/look-14.mp4",
+   "poster": "assets/img/runway/look-14.webp",
+   "time": 364
+  }
  },
  {
   "id": 6609,
@@ -1183,7 +1267,13 @@
    "XXXL"
   ],
   "pairs": [],
-  "description": []
+  "description": [],
+  "clip": {
+   "look": 4,
+   "src": "assets/video/looks/look-04.mp4",
+   "poster": "assets/img/runway/look-04.webp",
+   "time": 94
+  }
  },
  {
   "id": 6620,
@@ -1237,7 +1327,13 @@
    "XXXL"
   ],
   "pairs": [],
-  "description": []
+  "description": [],
+  "clip": {
+   "look": 11,
+   "src": "assets/video/looks/look-11.mp4",
+   "poster": "assets/img/runway/look-11.webp",
+   "time": 284
+  }
  },
  {
   "id": 6627,
@@ -1491,7 +1587,13 @@
   "pairs": [],
   "description": [
    "You will be looking super cool and trendy in the In the Cloud Hoodie. It showcases the “You Live To Fly” in a raised font across the front of the hood and the logo wing in back which adds to its appeal to make it an absolute must-have in your wardrobe. The clean look also features a kangaroo pocket which is perfect to keep your hands warm on those cold days or nights. Pair with the In the Cloud Joggers – Khaki, for a matching set and flaunt your bold fashion choices."
-  ]
+  ],
+  "clip": {
+   "look": 2,
+   "src": "assets/video/looks/look-02.mp4",
+   "poster": "assets/img/runway/look-02.webp",
+   "time": 44
+  }
  },
  {
   "id": 6650,
@@ -1547,7 +1649,13 @@
   "pairs": [],
   "description": [
    "In the Cloud Hoodie – Black. You will be looking super cool and trendy in the In the Cloud Hoodie. It showcases the “You Live To Fly” in a raised font across the front of the hood and the logo wing in back which adds to its appeal to make it an absolute must-have in your wardrobe. The clean look also features a kangaroo pocket which is perfect to keep your hands warm on those cold days or nights. Pair with the In the Cloud Joggers – Black, for a matching set and flaunt your bold fashion choices."
-  ]
+  ],
+  "clip": {
+   "look": 5,
+   "src": "assets/video/looks/look-05.mp4",
+   "poster": "assets/img/runway/look-05.webp",
+   "time": 114
+  }
  },
  {
   "id": 6656,
@@ -1603,7 +1711,13 @@
   "pairs": [],
   "description": [
    "YLF Just a Vibe Hoodie – Cream. You will be looking super cool and trendy in the Just a Vibe Hoodie. It showcases the “You Live To Fly” in a raised font across the front of the hood and the logo wing in back which adds to its appeal to make it an absolute must-have in your wardrobe. The clean look also features a kangaroo pocket which is perfect to keep your hands warm on those cold days or nights. Pair with the YLF Just a Vibe Joggers – Cream, for a matching set and flaunt your bold fashion choices."
-  ]
+  ],
+  "clip": {
+   "look": 6,
+   "src": "assets/video/looks/look-06.mp4",
+   "poster": "assets/img/runway/look-06.webp",
+   "time": 144
+  }
  },
  {
   "id": 6662,
@@ -1715,7 +1829,13 @@
   "pairs": [],
   "description": [
    "That special someone will instantly fall head over heels for you in this Alluring Black & White 3-Piece set. The top showcases a high neck, a bust cut-out for some sultry appeal and long puffed sleeves. The open back includes a waist closure with bow ties which can be in front or back. The easy fit shorts features a skirt front and is topped with our signature Saya skirt with a full front opening and a buckled elasticized waist. Wear this to your next big event and gather some compliments!"
-  ]
+  ],
+  "clip": {
+   "look": 12,
+   "src": "assets/video/looks/look-12.mp4",
+   "poster": "assets/img/runway/look-12.webp",
+   "time": 314
+  }
  },
  {
   "id": 6676,
@@ -2087,6 +2207,56 @@
   "pairs": [],
   "description": [
    "Jogger pants feature YLF logo branding tape down the sides. Made from ultra-soft comfort cotton fleece with side slash pockets, back right pocket. Also feature a gusseted crutch for ultimate comfort and style and rib-knit ankle cuffs. Classic elasticized waistband and drawstring."
+  ]
+ },
+ {
+  "id": 1069,
+  "slug": "elegant-jeweled-top",
+  "title": "Elegant Jeweled Top",
+  "price": 60.0,
+  "collection": "be-bold",
+  "home_feature": false,
+  "url": "/YouLiveToFly/product/elegant-jeweled-top/",
+  "images": [
+   {
+    "file": "assets/img/products/elegant-jeweled-top-1.webp",
+    "w": 492,
+    "h": 1100,
+    "alpha": true,
+    "src": "2021/12/NikonDSC_2156blackeveningtopfront.png",
+    "thumb": "assets/img/products/elegant-jeweled-top-1-700.webp"
+   },
+   {
+    "file": "assets/img/products/elegant-jeweled-top-2.webp",
+    "w": 600,
+    "h": 965,
+    "alpha": true,
+    "src": "2021/12/IphoneIMG_07351blackeveningtopcloseupback.png",
+    "thumb": "assets/img/products/elegant-jeweled-top-2-700.webp"
+   },
+   {
+    "file": "assets/img/products/elegant-jeweled-top-3.webp",
+    "w": 1430,
+    "h": 1100,
+    "alpha": true,
+    "src": "2021/12/IphoneIMG_06721blackeveningtopchristmasflat-1.png",
+    "thumb": "assets/img/products/elegant-jeweled-top-3-700.webp"
+   },
+   {
+    "file": "assets/img/products/elegant-jeweled-top-4.webp",
+    "w": 600,
+    "h": 900,
+    "alpha": true,
+    "src": "2021/12/NikonDSC_2158blackeveningtopback.png",
+    "thumb": "assets/img/products/elegant-jeweled-top-4-700.webp"
+   }
+  ],
+  "sizes": [
+   "S"
+  ],
+  "pairs": [],
+  "description": [
+   "Elegant black jeweled neck knit top."
   ]
  }
 ]

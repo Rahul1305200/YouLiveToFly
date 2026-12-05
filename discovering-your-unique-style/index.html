@@ -57,7 +57,7 @@
             </div>
           </li>
           <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/runway/">Runway</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/blog/">Blog</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/exhibition/">Exhibition</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/about/">About</a></li>
         </ul>
       </nav>
@@ -139,6 +139,8 @@
   <dialog class="lookview" id="lookview" aria-labelledby="lv-title">
     <div class="lookview__stage" data-lv-stage>
       <div class="lookview__figure"><img data-lv-img src="data:," width="1400" height="1750" alt=""></div>
+      <!-- the runway walk of this piece, when it was in the show: plays once over the whole stage -->
+      <video class="lookview__walk" muted playsinline preload="none" aria-hidden="true" data-lv-walk></video>
       <div class="lookview__nav">
         <button class="icon-btn" type="button" data-lv-prev>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
@@ -178,8 +180,8 @@
         </form>
 
         <div class="lookview__custom" data-lv-custom hidden>
-          <p>This piece was made for the runway in one size. We can make it to your measurements.</p>
-          <a class="btn btn--ghost" href="/YouLiveToFly/custom-order-terms/">Made to measure</a>
+          <p>Please contact us for customizations (such as special size requests or different color stones).</p>
+          <a class="btn btn--ghost" href="/YouLiveToFly/contact/?subject=Customization">Contact us</a>
         </div>
 
         <section class="lookview__more" aria-labelledby="lv-more-title">
@@ -252,24 +254,38 @@
       </button>
     </div>
     <nav class="drawer__body" aria-label="Mobile">
-      <div class="drawer__group">
-        <p class="drawer__label">Shop</p>
-        <ul class="drawer__primary" role="list">
-          <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
-          <li><a href="/YouLiveToFly/product-category/street-collection/">YLTF Street Collection</a></li>
-          <li><a href="/YouLiveToFly/shop/">All</a></li>
-        </ul>
-      </div>
       <ul class="drawer__primary" role="list">
+        <li>
+          <details class="drawer__shop">
+            <summary>Shop<span class="drawer__plus" aria-hidden="true"></span></summary>
+            <ul class="drawer__sub" role="list">
+              <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
+              <li><a href="/YouLiveToFly/product-category/street-collection/">YLTF Street Collection</a></li>
+              <li><a href="/YouLiveToFly/shop/">All products</a></li>
+            </ul>
+          </details>
+        </li>
         <li><a href="/YouLiveToFly/runway/">Runway</a></li>
-        <li><a href="/YouLiveToFly/blog/">Blog</a></li>
+        <li><a href="/YouLiveToFly/exhibition/">Exhibition</a></li>
         <li><a href="/YouLiveToFly/about/">About</a></li>
       </ul>
       <ul class="drawer__secondary" role="list">
         <li><a href="/YouLiveToFly/my-account-2/">Account</a></li>
         <li><a href="/YouLiveToFly/wishlist-2/">Wishlist</a></li>
+        <li><a href="/YouLiveToFly/blog/">Blog</a></li>
         <li><a href="/YouLiveToFly/contact/">Contact</a></li>
       </ul>
+      <ul class="socials" role="list" aria-label="Follow You Live to Fly on social media">
+          <li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" target="_blank" rel="noopener" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
+            <span class="visually-hidden">Instagram</span></a></li>
+          <li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" target="_blank" rel="noopener" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.7V11H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.2c0-.5.3-.7.7-.7z"/></svg>
+            <span class="visually-hidden">Facebook</span></a></li>
+          <li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" target="_blank" rel="noopener" title="Pinterest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.2 9.4 20.5M11 13.5c.6 1 1.4 1.5 2.4 1.5 2.1 0 3.4-1.9 3.4-4.3 0-2.6-2-4.5-4.8-4.5-3 0-5 2.1-5 4.6 0 1 .4 2 1.1 2.4"/></svg>
+            <span class="visually-hidden">Pinterest</span></a></li>
+        </ul>
     </nav>
   </dialog>
 
@@ -287,40 +303,24 @@
       <div class="blog-layout">
         <div class="blog-main">
           <div class="post__body">
-In a world where fashion trends come and go, finding your <strong>unique style</strong> can be a liberating journey towards self-expression. Your clothing choices reflect your personality, interests, and how you wish to present yourself to the world. Whether you're a fashion enthusiast or someone looking to revamp their wardrobe, this guide will walk you through the process of discovering and embracing your own signature <strong>style</strong>.
-<ul>
- <li>Self-Reflection: Unveiling Your Preferences</li>
-</ul>
-The first step in developing your <strong>unique style</strong> is self-reflection. Take some time to explore your personality traits, interests, and lifestyle. Are you drawn to minimalistic designs or bold and vibrant patterns? Do you lean towards a classic and timeless look, or are you more experimental and edgy? Analyzing these aspects will help you narrow down the styles that resonate with you.
-<ul>
- <li>Inspiration Hunting: Building Your Style Vocabulary</li>
-</ul>
-Start by creating a mood board or digital collection of images that inspire you. Platforms like Pinterest and Instagram are great for curating visuals that appeal to your taste. Look beyond fashion magazines and explore art, nature, architecture, and even movies for ideas. This process will help you identify recurring themes and elements that you can incorporate into your wardrobe.
-<ul>
- <li>Closet Audit: Assessing Your Current Wardrobe</li>
-</ul>
-Before you start shopping, it's essential to evaluate your existing wardrobe. Identify pieces that you genuinely love and feel confident in. These items will provide the foundation for your new style. Donate or sell items that no longer align with your evolving aesthetic. This step will also prevent you from purchasing similar pieces you already own.
-<ul>
- <li>Experimentation: Trying New Styles</li>
-</ul>
-Finding your unique style often involves experimentation. Don't be afraid to try on different looks, even if they seem out of your comfort zone. Visit thrift stores, <a href="https://www.vogue.com/fashion">boutiques</a>, and <a href="/YouLiveToFly/">online shops</a> to explore various styles, fabrics, and cuts. Mixing and matching unexpected pieces can lead to exciting outfit combinations you might not have considered otherwise.
-<ul>
- <li>Signature Elements: Defining Your Style Staples</li>
-</ul>
-As you experiment, you'll notice certain elements that consistently appeal to you. These can be specific colors, patterns, textures, or accessory choices. These signature elements will become the pillars of your unique style. For instance, if you're drawn to earthy tones and bohemian accessories, that could be your distinctive aesthetic.
-<ul>
- <li>Confidence Matters: Rocking Your Style with Conviction</li>
-</ul>
-Regardless of your fashion choices, confidence is key. When you feel good in what you're wearing, it radiates positivity and allure. Embrace your unique style with confidence, and don't be deterred by others' opinions. Remember that fashion is a form of self-expression, and staying true to yourself is the ultimate goal.
-<ul>
- <li>Evolving Gracefully: Adapting to Change</li>
-</ul>
-Just as you grow and evolve, so can your <strong>style</strong>. Your unique fashion journey is not set in stone; it's a fluid and dynamic process. Keep an eye on emerging trends and allow yourself to incorporate new elements into your wardrobe as your tastes shift over time.
-<ul>
- <li>Building a Cohesive Wardrobe: Quality over Quantity</li>
-</ul>
-Instead of chasing every trend, focus on building a cohesive wardrobe filled with high-quality pieces. Versatile items that can be mixed and matched will make getting dressed a breeze. Invest in staple pieces like well-fitted jeans, a tailored blazer, comfortable shoes, and versatile accessories that align with your style.
-Discovering your unique style is an empowering adventure that celebrates your individuality. It's a journey of self-discovery, experimentation, and embracing authenticity. By combining self-reflection, inspiration hunting, and confidence, you'll curate a wardrobe that reflects your personality and sets you apart in the world of fashion. Remember, the most stylish individuals are those who confidently showcase their true selves through their clothing choices.
+<p>In a world where fashion trends come and go, finding your <strong>unique style</strong> can be a liberating journey towards self-expression. Your clothing choices reflect your personality, interests, and how you wish to present yourself to the world. Whether you're a fashion enthusiast or someone looking to revamp their wardrobe, this guide will walk you through the process of discovering and embracing your own signature <strong>style</strong>.</p>
+<h3>Self-Reflection: Unveiling Your Preferences</h3>
+<p>The first step in developing your <strong>unique style</strong> is self-reflection. Take some time to explore your personality traits, interests, and lifestyle. Are you drawn to minimalistic designs or bold and vibrant patterns? Do you lean towards a classic and timeless look, or are you more experimental and edgy? Analyzing these aspects will help you narrow down the styles that resonate with you.</p>
+<h3>Inspiration Hunting: Building Your Style Vocabulary</h3>
+<p>Start by creating a mood board or digital collection of images that inspire you. Platforms like Pinterest and Instagram are great for curating visuals that appeal to your taste. Look beyond fashion magazines and explore art, nature, architecture, and even movies for ideas. This process will help you identify recurring themes and elements that you can incorporate into your wardrobe.</p>
+<h3>Closet Audit: Assessing Your Current Wardrobe</h3>
+<p>Before you start shopping, it's essential to evaluate your existing wardrobe. Identify pieces that you genuinely love and feel confident in. These items will provide the foundation for your new style. Donate or sell items that no longer align with your evolving aesthetic. This step will also prevent you from purchasing similar pieces you already own.</p>
+<h3>Experimentation: Trying New Styles</h3>
+<p>Finding your unique style often involves experimentation. Don't be afraid to try on different looks, even if they seem out of your comfort zone. Visit thrift stores, boutiques, and <a href="/YouLiveToFly/">online shops</a> to explore various styles, fabrics, and cuts. Mixing and matching unexpected pieces can lead to exciting outfit combinations you might not have considered otherwise.</p>
+<h3>Signature Elements: Defining Your Style Staples</h3>
+<p>As you experiment, you'll notice certain elements that consistently appeal to you. These can be specific colors, patterns, textures, or accessory choices. These signature elements will become the pillars of your unique style. For instance, if you're drawn to earthy tones and bohemian accessories, that could be your distinctive aesthetic.</p>
+<h3>Confidence Matters: Rocking Your Style with Conviction</h3>
+<p>Regardless of your fashion choices, confidence is key. When you feel good in what you're wearing, it radiates positivity and allure. Embrace your unique style with confidence, and don't be deterred by others' opinions. Remember that fashion is a form of self-expression, and staying true to yourself is the ultimate goal.</p>
+<h3>Evolving Gracefully: Adapting to Change</h3>
+<p>Just as you grow and evolve, so can your <strong>style</strong>. Your unique fashion journey is not set in stone; it's a fluid and dynamic process. Keep an eye on emerging trends and allow yourself to incorporate new elements into your wardrobe as your tastes shift over time.</p>
+<h3>Building a Cohesive Wardrobe: Quality over Quantity</h3>
+<p>Instead of chasing every trend, focus on building a cohesive wardrobe filled with high-quality pieces. Versatile items that can be mixed and matched will make getting dressed a breeze. Invest in staple pieces like well-fitted jeans, a tailored blazer, comfortable shoes, and versatile accessories that align with your style.</p>
+<p>Discovering your unique style is an empowering adventure that celebrates your individuality. It's a journey of self-discovery, experimentation, and embracing authenticity. By combining self-reflection, inspiration hunting, and confidence, you'll curate a wardrobe that reflects your personality and sets you apart in the world of fashion. Remember, the most stylish individuals are those who confidently showcase their true selves through their clothing choices.</p>
           </div>
           <footer class="post__foot">
             <div class="post__foot-row"><span class="post__foot-label">Tags</span><div class="chips"><a class="chip" href="/YouLiveToFly/tag/unique-style-dressing-up-fashion-trends/">unique style; Dressing up; Fashion trends</a><a class="chip" href="/YouLiveToFly/tag/wardrobe/">Wardrobe</a></div></div>
@@ -351,7 +351,7 @@ Discovering your unique style is an empowering adventure that celebrates your in
         </section>
         <section class="side-block">
           <h2 class="side-block__title">Tags</h2>
-          <div class="chips"><a class="chip" href="/YouLiveToFly/tag/boys/">boys <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/dresses/">Dresses <span class="chip__count">4</span></a><a class="chip" href="/YouLiveToFly/tag/essentials/">Essentials <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/fashion/">fashion <span class="chip__count">6</span></a><a class="chip" href="/YouLiveToFly/tag/fashion-trends/">fashion trends <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/identity/">identity <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/items/">Items <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/makeup/">makeup <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/men/">men <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/selena-gomez/">Selena Gomez <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/style/">Style <span class="chip__count">6</span></a><a class="chip" href="/YouLiveToFly/tag/unique-style/">unique style <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/unique-style-dressing-up-fashion-trends/">unique style; Dressing up; Fashion trends <span class="chip__count">2</span></a><a class="chip" href="/YouLiveToFly/tag/wardrobe/">Wardrobe <span class="chip__count">7</span></a><a class="chip" href="/YouLiveToFly/tag/women/">women <span class="chip__count">1</span></a><a class="chip" href="/YouLiveToFly/tag/zendaya/">Zendaya <span class="chip__count">1</span></a></div>
+          <ul class="tag-list" role="list"><li><a href="/YouLiveToFly/tag/boys/">boys<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/dresses/">Dresses<span class="tag-list__count">4</span></a></li><li><a href="/YouLiveToFly/tag/essentials/">Essentials<span class="tag-list__count">2</span></a></li><li><a href="/YouLiveToFly/tag/fashion/">fashion<span class="tag-list__count">6</span></a></li><li><a href="/YouLiveToFly/tag/fashion-trends/">fashion trends<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/identity/">identity<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/items/">Items<span class="tag-list__count">2</span></a></li><li><a href="/YouLiveToFly/tag/makeup/">makeup<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/men/">men<span class="tag-list__count">2</span></a></li><li><a href="/YouLiveToFly/tag/selena-gomez/">Selena Gomez<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/style/">Style<span class="tag-list__count">6</span></a></li><li><a href="/YouLiveToFly/tag/unique-style/">unique style<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/unique-style-dressing-up-fashion-trends/">unique style; Dressing up; Fashion trends<span class="tag-list__count">2</span></a></li><li><a href="/YouLiveToFly/tag/wardrobe/">Wardrobe<span class="tag-list__count">7</span></a></li><li><a href="/YouLiveToFly/tag/women/">women<span class="tag-list__count">1</span></a></li><li><a href="/YouLiveToFly/tag/zendaya/">Zendaya<span class="tag-list__count">1</span></a></li></ul>
         </section>
         <section class="side-block">
           <h2 class="side-block__title">Recent Posts</h2>
@@ -372,7 +372,7 @@ Discovering your unique style is an empowering adventure that celebrates your in
         </section>
         <section class="side-block">
           <h2 class="side-block__title">Follow us</h2>
-          <div class="chips"><a class="chip" href="https://www.instagram.com/youlivetofly3" rel="noopener" target="_blank">Instagram</a><a class="chip" href="https://www.facebook.com/profile.php?id=100076401091868" rel="noopener" target="_blank">Facebook</a><a class="chip" href="https://www.pinterest.com/youlivetofly/" rel="noopener" target="_blank">Pinterest</a></div>
+          <ul class="socials" role="list"><li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" rel="noopener" target="_blank" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg><span class="visually-hidden">Instagram</span></a></li><li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" rel="noopener" target="_blank" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.7V11H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.2c0-.5.3-.7.7-.7z"/></svg><span class="visually-hidden">Facebook</span></a></li><li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" rel="noopener" target="_blank" title="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.2 9.4 20.5M11 13.5c.6 1 1.4 1.5 2.4 1.5 2.1 0 3.4-1.9 3.4-4.3 0-2.6-2-4.5-4.8-4.5-3 0-5 2.1-5 4.6 0 1 .4 2 1.1 2.4"/></svg><span class="visually-hidden">Pinterest</span></a></li></ul>
         </section>
       </aside>
       </div>
@@ -434,7 +434,7 @@ Discovering your unique style is an empowering adventure that celebrates your in
         </form>
 
         <nav data-reveal class="footer-nav" aria-label="Footer">
-          <div>
+          <div class="footer-nav__group">
             <h2 class="footer-nav__title">Shop</h2>
             <ul role="list">
               <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
@@ -442,16 +442,17 @@ Discovering your unique style is an empowering adventure that celebrates your in
               <li><a href="/YouLiveToFly/wishlist-2/">Wishlist</a></li>
             </ul>
           </div>
-          <div>
+          <div class="footer-nav__group">
             <h2 class="footer-nav__title">Discover</h2>
             <ul role="list">
               <li><a href="/YouLiveToFly/about/">Our Mission</a></li>
               <li><a href="/YouLiveToFly/runway/">Runway</a></li>
+              <li><a href="/YouLiveToFly/exhibition/">Exhibition</a></li>
               <li><a href="/YouLiveToFly/blog/">Blog</a></li>
               <li><a href="/YouLiveToFly/order-tracking/">Track and Trace</a></li>
             </ul>
           </div>
-          <div>
+          <div class="footer-nav__group">
             <h2 class="footer-nav__title">Help &amp; Information</h2>
             <ul role="list">
               <li><a href="/YouLiveToFly/custom-order-terms/">Custom Order Terms</a></li>
@@ -468,15 +469,15 @@ Discovering your unique style is an empowering adventure that celebrates your in
           <img class="brand__logo" src="assets/img/brand/logo-yltf.png" width="2259" height="277" alt="" loading="lazy">
         </a>
         <ul class="socials" role="list" aria-label="Follow You Live to Fly">
-          <li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" target="_blank" rel="noopener">
+          <li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" target="_blank" rel="noopener" title="Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
-            <span>Instagram</span></a></li>
-          <li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" target="_blank" rel="noopener">
+            <span class="visually-hidden">Instagram</span></a></li>
+          <li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" target="_blank" rel="noopener" title="Facebook">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.7V11H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.2c0-.5.3-.7.7-.7z"/></svg>
-            <span>Facebook</span></a></li>
-          <li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" target="_blank" rel="noopener">
+            <span class="visually-hidden">Facebook</span></a></li>
+          <li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" target="_blank" rel="noopener" title="Pinterest">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.2 9.4 20.5M11 13.5c.6 1 1.4 1.5 2.4 1.5 2.1 0 3.4-1.9 3.4-4.3 0-2.6-2-4.5-4.8-4.5-3 0-5 2.1-5 4.6 0 1 .4 2 1.1 2.4"/></svg>
-            <span>Pinterest</span></a></li>
+            <span class="visually-hidden">Pinterest</span></a></li>
         </ul>
         <p>&copy; 2026 You Live to Fly</p>
       </div>

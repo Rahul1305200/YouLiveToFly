@@ -245,6 +245,60 @@
     sortSel.addEventListener("change", draw);
   }
 
+  /* Exhibition: the full-screen viewer ---------------------------------------- */
+  const viewer = $("[data-viewer]");
+  if (viewer && typeof viewer.showModal === "function") {
+    const list = JSON.parse($("[data-viewer-photos]").textContent);
+    const img = $("[data-viewer-img]");
+    const count = $("[data-viewer-count]");
+    const tiles = [...document.querySelectorAll("[data-wall]")];
+    let at = 0;
+    const show = (k) => {
+      at = (k + list.length) % list.length;
+      const src = list[at];
+      img.classList.remove("is-in");
+      const next = new Image();
+      next.src = src;
+      (next.decode ? next.decode() : Promise.resolve()).catch(() => {}).then(() => {
+        if (list[at] !== src) return;   /* moved on before it loaded */
+        img.src = src;
+        requestAnimationFrame(() => img.classList.add("is-in"));
+      });
+      count.textContent = `${String(at + 1).padStart(3, "0")} / ${list.length}`;
+      [1, -1].forEach((d) => { new Image().src = list[(at + d + list.length) % list.length]; });   /* the neighbours, ready */
+    };
+    document.addEventListener("click", (e) => {
+      const tile = e.target.closest("[data-wall]");
+      if (!tile) return;
+      show(Number(tile.dataset.wall));
+      viewer.showModal();
+      document.body.classList.add("is-locked");
+    });
+    viewer.addEventListener("click", (e) => {
+      const step = e.target.closest("[data-viewer-step]");
+      if (step) { show(at + Number(step.dataset.viewerStep)); return; }
+      if (e.target.closest("[data-viewer-close]") || e.target === viewer || e.target.classList.contains("viewer__stage")) viewer.close();
+    });
+    viewer.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
+    });
+    let startX = null;   /* swipe on touch screens */
+    viewer.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+    viewer.addEventListener("pointerup", (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 50 && e.pointerType !== "mouse") show(at + (dx < 0 ? 1 : -1));
+    });
+    viewer.addEventListener("close", () => {
+      document.body.classList.remove("is-locked");
+      const tile = tiles[at];   /* back on the wall where the visitor stopped */
+      tile?.scrollIntoView({ block: "center" });
+      tile?.focus({ preventScroll: true });
+    });
+  }
+
   /* 404: open the store search ------------------------------------------------ */
   $("[data-search-trigger]")?.addEventListener("click", () => $("[data-search-open]")?.click());
 

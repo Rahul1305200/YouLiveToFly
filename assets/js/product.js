@@ -21,6 +21,13 @@
     });
   }
 
+  /* The runway walk plays only while it is on screen ---------------------- */
+  page.querySelectorAll("video[data-walk]").forEach((v) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); return; }
+    if (!("IntersectionObserver" in window)) return;
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.25 }).observe(v);
+  });
+
   /* Phone gallery counter ----------------------------------------------- */
   const track = page.querySelector("[data-gallery-track]");
   const count = page.querySelector("[data-gallery-count]");

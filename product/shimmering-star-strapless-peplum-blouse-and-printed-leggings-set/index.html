@@ -59,7 +59,7 @@
             </div>
           </li>
           <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/runway/">Runway</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/blog/">Blog</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/exhibition/">Exhibition</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="/YouLiveToFly/about/">About</a></li>
         </ul>
       </nav>
@@ -141,6 +141,8 @@
   <dialog class="lookview" id="lookview" aria-labelledby="lv-title">
     <div class="lookview__stage" data-lv-stage>
       <div class="lookview__figure"><img data-lv-img src="data:," width="1400" height="1750" alt=""></div>
+      <!-- the runway walk of this piece, when it was in the show: plays once over the whole stage -->
+      <video class="lookview__walk" muted playsinline preload="none" aria-hidden="true" data-lv-walk></video>
       <div class="lookview__nav">
         <button class="icon-btn" type="button" data-lv-prev>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
@@ -180,8 +182,8 @@
         </form>
 
         <div class="lookview__custom" data-lv-custom hidden>
-          <p>This piece was made for the runway in one size. We can make it to your measurements.</p>
-          <a class="btn btn--ghost" href="/YouLiveToFly/custom-order-terms/">Made to measure</a>
+          <p>Please contact us for customizations (such as special size requests or different color stones).</p>
+          <a class="btn btn--ghost" href="/YouLiveToFly/contact/?subject=Customization">Contact us</a>
         </div>
 
         <section class="lookview__more" aria-labelledby="lv-more-title">
@@ -254,24 +256,38 @@
       </button>
     </div>
     <nav class="drawer__body" aria-label="Mobile">
-      <div class="drawer__group">
-        <p class="drawer__label">Shop</p>
-        <ul class="drawer__primary" role="list">
-          <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
-          <li><a href="/YouLiveToFly/product-category/street-collection/">YLTF Street Collection</a></li>
-          <li><a href="/YouLiveToFly/shop/">All</a></li>
-        </ul>
-      </div>
       <ul class="drawer__primary" role="list">
+        <li>
+          <details class="drawer__shop">
+            <summary>Shop<span class="drawer__plus" aria-hidden="true"></span></summary>
+            <ul class="drawer__sub" role="list">
+              <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
+              <li><a href="/YouLiveToFly/product-category/street-collection/">YLTF Street Collection</a></li>
+              <li><a href="/YouLiveToFly/shop/">All products</a></li>
+            </ul>
+          </details>
+        </li>
         <li><a href="/YouLiveToFly/runway/">Runway</a></li>
-        <li><a href="/YouLiveToFly/blog/">Blog</a></li>
+        <li><a href="/YouLiveToFly/exhibition/">Exhibition</a></li>
         <li><a href="/YouLiveToFly/about/">About</a></li>
       </ul>
       <ul class="drawer__secondary" role="list">
         <li><a href="/YouLiveToFly/my-account-2/">Account</a></li>
         <li><a href="/YouLiveToFly/wishlist-2/">Wishlist</a></li>
+        <li><a href="/YouLiveToFly/blog/">Blog</a></li>
         <li><a href="/YouLiveToFly/contact/">Contact</a></li>
       </ul>
+      <ul class="socials" role="list" aria-label="Follow You Live to Fly on social media">
+          <li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" target="_blank" rel="noopener" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
+            <span class="visually-hidden">Instagram</span></a></li>
+          <li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" target="_blank" rel="noopener" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.7V11H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.2c0-.5.3-.7.7-.7z"/></svg>
+            <span class="visually-hidden">Facebook</span></a></li>
+          <li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" target="_blank" rel="noopener" title="Pinterest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.2 9.4 20.5M11 13.5c.6 1 1.4 1.5 2.4 1.5 2.1 0 3.4-1.9 3.4-4.3 0-2.6-2-4.5-4.8-4.5-3 0-5 2.1-5 4.6 0 1 .4 2 1.1 2.4"/></svg>
+            <span class="visually-hidden">Pinterest</span></a></li>
+        </ul>
     </nav>
   </dialog>
 
@@ -281,6 +297,13 @@
       <!-- Gallery: every photo on one continuous floor; hover to zoom -->
       <div class="product__gallery" data-gallery>
         <ol class="product__shots" role="list" data-gallery-track>
+          <li class="product__shot product__shot--walk">
+            <div class="product__frame product__frame--walk">
+              <video src="assets/video/looks/look-10.mp4" poster="assets/img/runway/look-10.webp" autoplay muted loop playsinline preload="auto" aria-label="Shimmering Star Strapless Peplum Blouse and Printed Leggings Set on the runway, look 10" data-walk></video>
+              <p class="product__walk-label" aria-hidden="true">On the runway, look 10</p>
+              <button class="btn btn--light product__walk-film" type="button" data-film-open data-time="254">Watch in the show</button>
+            </div>
+          </li>
           <li class="product__shot">
             <div class="product__frame" data-zoom>
               <img src="assets/img/products/shimmering-star-strapless-peplum-blouse-and-printed-leggings-set-1.webp" srcset="assets/img/products/shimmering-star-strapless-peplum-blouse-and-printed-leggings-set-1-700.webp 700w, assets/img/products/shimmering-star-strapless-peplum-blouse-and-printed-leggings-set-1.webp 1400w" sizes="(min-width: 64rem) 55vw, 100vw" width="1400" height="1750" alt="Shimmering Star Strapless Peplum Blouse and Printed Leggings Set, photo 1" fetchpriority="high">
@@ -297,7 +320,7 @@
             </div>
           </li>
         </ol>
-        <p class="product__shot-count" aria-hidden="true" data-gallery-count>1 / 3</p>
+        <p class="product__shot-count" aria-hidden="true" data-gallery-count>1 / 4</p>
       </div>
 
       <!-- Information and the buying decision -->
@@ -471,7 +494,7 @@
         </form>
 
         <nav data-reveal class="footer-nav" aria-label="Footer">
-          <div>
+          <div class="footer-nav__group">
             <h2 class="footer-nav__title">Shop</h2>
             <ul role="list">
               <li><a href="/YouLiveToFly/product-category/be-bold-collection/">Be Bold Collection</a></li>
@@ -479,16 +502,17 @@
               <li><a href="/YouLiveToFly/wishlist-2/">Wishlist</a></li>
             </ul>
           </div>
-          <div>
+          <div class="footer-nav__group">
             <h2 class="footer-nav__title">Discover</h2>
             <ul role="list">
               <li><a href="/YouLiveToFly/about/">Our Mission</a></li>
               <li><a href="/YouLiveToFly/runway/">Runway</a></li>
+              <li><a href="/YouLiveToFly/exhibition/">Exhibition</a></li>
               <li><a href="/YouLiveToFly/blog/">Blog</a></li>
               <li><a href="/YouLiveToFly/order-tracking/">Track and Trace</a></li>
             </ul>
           </div>
-          <div>
+          <div class="footer-nav__group">
             <h2 class="footer-nav__title">Help &amp; Information</h2>
             <ul role="list">
               <li><a href="/YouLiveToFly/custom-order-terms/">Custom Order Terms</a></li>
@@ -505,15 +529,15 @@
           <img class="brand__logo" src="assets/img/brand/logo-yltf.png" width="2259" height="277" alt="" loading="lazy">
         </a>
         <ul class="socials" role="list" aria-label="Follow You Live to Fly">
-          <li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" target="_blank" rel="noopener">
+          <li><a class="socials__link" href="https://www.instagram.com/youlivetofly3" target="_blank" rel="noopener" title="Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>
-            <span>Instagram</span></a></li>
-          <li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" target="_blank" rel="noopener">
+            <span class="visually-hidden">Instagram</span></a></li>
+          <li><a class="socials__link" href="https://www.facebook.com/profile.php?id=100076401091868" target="_blank" rel="noopener" title="Facebook">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.7V11H8v3.5h2.5V21H14v-6.5h2.6l.4-3.5h-3V9.2c0-.5.3-.7.7-.7z"/></svg>
-            <span>Facebook</span></a></li>
-          <li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" target="_blank" rel="noopener">
+            <span class="visually-hidden">Facebook</span></a></li>
+          <li><a class="socials__link" href="https://www.pinterest.com/youlivetofly/" target="_blank" rel="noopener" title="Pinterest">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M11.2 9.2 9.4 20.5M11 13.5c.6 1 1.4 1.5 2.4 1.5 2.1 0 3.4-1.9 3.4-4.3 0-2.6-2-4.5-4.8-4.5-3 0-5 2.1-5 4.6 0 1 .4 2 1.1 2.4"/></svg>
-            <span>Pinterest</span></a></li>
+            <span class="visually-hidden">Pinterest</span></a></li>
         </ul>
         <p>&copy; 2026 You Live to Fly</p>
       </div>
