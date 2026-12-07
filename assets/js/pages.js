@@ -245,6 +245,12 @@
     sortSel.addEventListener("change", draw);
   }
 
+  /* Exhibition: wall photos load as they come near and fade in when ready ----- */
+  document.querySelectorAll(".wall__btn img").forEach((im) => {
+    const done = () => im.classList.add("is-loaded");
+    if (im.complete && im.naturalWidth) done(); else { im.addEventListener("load", done, { once: true }); im.addEventListener("error", done, { once: true }); }
+  });
+
   /* Exhibition: the full-screen viewer ---------------------------------------- */
   const viewer = $("[data-viewer]");
   if (viewer && typeof viewer.showModal === "function") {
@@ -253,16 +259,24 @@
     const count = $("[data-viewer-count]");
     const tiles = [...document.querySelectorAll("[data-wall]")];
     let at = 0;
+    /* the wall shows the light 640px photo; the viewer opens on it at once
+       (already loaded) and sharpens into the full one when that arrives */
+    const lowOf = (src) => src.replace(/\.webp$/, "-640.webp");
     const show = (k) => {
       at = (k + list.length) % list.length;
       const src = list[at];
-      img.classList.remove("is-in");
+      const tile = tiles[at];
+      const ratio = tile ? parseFloat(getComputedStyle(tile.closest(".wall__item")).getPropertyValue("--r")) : 0;
+      if (ratio) img.style.setProperty("--ar", ratio);
+      img.classList.remove("is-sharp");
+      img.src = lowOf(src);
+      img.classList.add("is-in");
       const next = new Image();
       next.src = src;
       (next.decode ? next.decode() : Promise.resolve()).catch(() => {}).then(() => {
         if (list[at] !== src) return;   /* moved on before it loaded */
         img.src = src;
-        requestAnimationFrame(() => img.classList.add("is-in"));
+        img.classList.add("is-sharp");
       });
       count.textContent = `${String(at + 1).padStart(3, "0")} / ${list.length}`;
       [1, -1].forEach((d) => { new Image().src = list[(at + d + list.length) % list.length]; });   /* the neighbours, ready */

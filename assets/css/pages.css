@@ -1563,6 +1563,11 @@
   transition: transform 1200ms var(--ease-out), opacity var(--dur-slow) var(--ease-out);
 }
 
+/* lazy photos fade in once they have arrived */
+.js .wall__btn img:not(.is-loaded) {
+  opacity: 0;
+}
+
 @media (hover: hover) {
   .wall__btn:hover img {
     transform: scale(1.03);
@@ -1605,12 +1610,20 @@
 }
 
 .viewer__img {
-  max-width: 100%;
+  /* sized from the photo's shape, so the light and full versions sit in the same frame */
+  width: min(100%, calc((100dvh - var(--s-8) * 2) * var(--ar, 1.5)));
+  height: auto;
   max-height: calc(100dvh - var(--s-8) * 2);
+  aspect-ratio: var(--ar, 1.5);
   object-fit: contain;
   opacity: 0;
+  filter: blur(6px);
   transform: scale(0.985);
-  transition: opacity 500ms var(--ease-out), transform 700ms var(--ease-out);
+  transition: opacity 400ms var(--ease-out), transform 700ms var(--ease-out), filter 500ms var(--ease-out);
+}
+
+.viewer__img.is-sharp {
+  filter: none;
 }
 
 .viewer__img.is-in {

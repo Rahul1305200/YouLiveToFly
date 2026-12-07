@@ -168,6 +168,17 @@
   color: var(--c-ink-muted);
 }
 
+/* Custom Design Order: what is paid now, and the balance after it */
+.totals__due {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-line);
+}
+
+.totals__due + div {
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+}
+
 .totals__total {
   padding-top: var(--s-4);
   border-top: 1px solid var(--c-line);

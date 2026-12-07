@@ -153,7 +153,7 @@
       <span class="order-piece__figure"><img src="${esc(i.image)}" width="700" height="875" alt="" loading="lazy"></span>
       <span class="order-piece__text">
         <span class="order-piece__name">${esc(i.title)}</span>
-        <span class="order-piece__meta">${i.size ? `Size ${esc(i.size)}, ` : ""}qty ${i.qty}</span>
+        <span class="order-piece__meta">${i.custom ? `Custom Design Order, profile ${esc(i.custom.name || "")}, ` : i.size ? `Size ${esc(i.size)}, ` : ""}qty ${i.qty}</span>
         <span class="order-piece__price">${money(i.price * i.qty)}</span>
       </span>
     </a></li>`).join("")}</ul>`;
@@ -162,6 +162,7 @@
       <div><dt>Payment</dt><dd>${esc(o.payment || "Credit Card Payment")}</dd></div>
       ${o.tracking ? `<div><dt>Tracking</dt><dd>${esc(o.carrier || "")} ${esc(o.tracking)}</dd></div>` : ""}
       <div><dt>Total</dt><dd class="order-facts__total">${money(o.total)}</dd></div>
+      ${o.balance ? `<div><dt>Paid, incl. 50% deposit</dt><dd>${money(o.paid)}</dd></div><div><dt>Balance on Custom Design Order</dt><dd>${money(o.balance)}</dd></div>` : ""}
     </dl>`;
   const buyAgain = (o) => `<button class="btn" type="button" data-buy-again="${esc(o.number)}">Buy again</button>`;
   const head = (o) => `
@@ -186,7 +187,7 @@
     const b = e.target.closest("[data-buy-again]");
     if (!b) return;
     const o = orders.find((x) => x.number === b.dataset.buyAgain);
-    o?.items.forEach((i) => { for (let n = 0; n < i.qty; n += 1) window.yltfCart?.add({ slug: i.slug, title: i.title, price: i.price, size: i.size, image: i.image, url: i.url }, b); });
+    o?.items.filter((i) => !i.custom).forEach((i) => { for (let n = 0; n < i.qty; n += 1) window.yltfCart?.add({ slug: i.slug, title: i.title, price: i.price, size: i.size, image: i.image, url: i.url }, b); });
   });
 
   /* Dashboard */
@@ -319,15 +320,12 @@
     });
   }
 
-  /* My Measurements: profiles for made-to-measure orders */
+  /* My Measurements: profiles for Custom Design Orders. Adding or editing
+     opens the same body profile as the product page (custom-order.js). */
   if (section === "my-measurements") {
     const list = $("[data-m-list]");
     const empty = $("[data-m-empty]");
-    const dialog = document.getElementById("m-editor");
-    const form = $("[data-m-form]");
-    const numberFields = [...form.querySelectorAll("input[type=number]")];
-    let editing = null;
-    let unit = "cm";
+    const cutName = { women: "Women", men: "Men", unisex: "Unisex" };
 
     const render = () => {
       const profiles = store.get("yltf-measurements", []);
@@ -339,7 +337,7 @@
           <div>
             <h3 class="m-profile__name">${esc(p.name)}</h3>
             <dl class="m-profile__facts">
-              <div><dt>Cut</dt><dd>${esc({ women: "Women", men: "Men", unisex: "Unisex" }[p.fit] || "")}</dd></div>
+              <div><dt>Cut</dt><dd>${esc(cutName[p.fit] || "")}</dd></div>
               ${fact("Height", p.height)}${fact("Chest", p.chest)}${fact("Waist", p.waist)}${fact("Hip", p.hip)}
             </dl>
           </div>
@@ -351,76 +349,15 @@
       }).join("");
     };
 
-    const setUnit = (next, convert) => {
-      if (convert && next !== unit) {
-        const f = next === "in" ? 1 / 2.54 : 2.54;
-        numberFields.forEach((i) => {
-          if (i.name === "weight" || !i.value) return;
-          i.value = Math.round(Number(i.value) * f * 2) / 2;
-        });
-        const w = form.querySelector("[name=weight]");
-        if (w.value) w.value = Math.round(Number(w.value) * (next === "in" ? 2.2046 : 1 / 2.2046));
-      }
-      unit = next;
-      form.querySelectorAll("[data-unit-label]").forEach((s) => { s.textContent = unit; });
-      form.querySelector("[data-weight-label]").textContent = unit === "in" ? "lb" : "kg";
-    };
-    form.querySelectorAll("[data-unit]").forEach((r) => r.addEventListener("change", () => setUnit(r.value, true)));
-
-    const openEditor = (profile) => {
-      editing = profile ? profile.id : null;
-      form.reset();
-      numberFields.forEach((i) => setError(i, ""));
-      setError($("#m-name"), "");
-      $("[data-m-msg]").textContent = "";
-      if (profile) {
-        Object.entries(profile).forEach(([k, v]) => {
-          const el = form.elements[k];
-          if (!el) return;
-          if (el instanceof RadioNodeList) { [...el].forEach((r) => { r.checked = r.value === v; }); } else { el.value = v; }
-        });
-      }
-      setUnit(profile?.unit || "cm", false);
-      dialog.showModal();
-      document.body.classList.add("is-locked");
-    };
-    $("[data-m-new]").addEventListener("click", () => openEditor(null));
-    $("[data-m-close]").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener("close", () => document.body.classList.remove("is-locked"));
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const f = unit === "in" ? 1 / 2.54 : 1;
-      let ok = required($("#m-name"), "Please give this profile a name.");
-      ok = required($("#m-height"), "Please enter your height.") && ok;
-      numberFields.forEach((i) => {
-        if (!i.value || !i.dataset.min) return;
-        const lo = Math.round(Number(i.dataset.min) * f), hi = Math.round(Number(i.dataset.max) * f);
-        const v = Number(i.value);
-        if (v < lo || v > hi) ok = setError(i, `Usually between ${lo} and ${hi} ${unit}. Please check this measurement.`) && false;
-        else setError(i, "");
-      });
-      if (!ok) { $("[data-m-msg]").textContent = "Please check the highlighted measurements."; return focusFirstError(form); }
-      const data = Object.fromEntries(new FormData(form).entries());
-      const profiles = store.get("yltf-measurements", []);
-      if (editing) {
-        const i = profiles.findIndex((p) => p.id === editing);
-        profiles[i] = { ...data, id: editing };
-      } else {
-        profiles.push({ ...data, id: String(Date.now()) });
-      }
-      store.set("yltf-measurements", profiles);
-      dialog.close();
-      render();
-    });
+    const edit = (profile, from) => window.yltfMTO?.open({ mode: "profile", profile, opener: from, onComplete: render });
+    $("[data-m-new]").addEventListener("click", (e) => edit(null, e.currentTarget));
 
     list.addEventListener("click", (e) => {
       const row = e.target.closest("[data-id]");
       if (!row) return;
       const profiles = store.get("yltf-measurements", []);
       const p = profiles.find((x) => x.id === row.dataset.id);
-      if (e.target.closest("[data-m-edit]")) openEditor(p);
+      if (e.target.closest("[data-m-edit]")) edit(p, e.target.closest("[data-m-edit]"));
       const del = e.target.closest("[data-m-delete]");
       if (del) {
         if (del.dataset.confirm) {

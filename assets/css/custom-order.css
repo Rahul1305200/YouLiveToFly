@@ -1,0 +1,792 @@
+/* You Live to Fly — Custom Design Order: the choice on a product page and
+   the body profile popup (custom-order.js, body3d.js).
+   Desktop: a centred popup, the 3D figure at the left, the step at the right.
+   Phone: the popup fills the screen, the figure across the top. */
+
+/* ==========================================================================
+   The popup
+   ========================================================================== */
+.mto {
+  width: min(70rem, calc(100vw - 4rem));
+  max-width: none;
+  height: min(46rem, calc(100dvh - 4rem));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--c-page);
+  color: var(--c-ink);
+  overflow: hidden;
+}
+
+.mto[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  animation: mto-in 360ms var(--ease-out);
+}
+
+@keyframes mto-in {
+  from { opacity: 0; transform: translate3d(0, 0.75rem, 0); }
+}
+
+.mto::backdrop {
+  background: rgb(20 20 20 / 0.45);
+}
+
+/* --- the figure ---------------------------------------------------------- */
+.mto__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 42%, #f8f7f4 0%, var(--c-floor) 70%);
+  overflow: hidden;
+}
+
+.mto__canvas {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: block;
+  outline: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.mto__canvas:active {
+  cursor: grabbing;
+}
+
+.mto__canvas:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: -6px;
+}
+
+/* the number beside the tape */
+.mto__val {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 0.3rem 0.65rem;
+  background: var(--c-ink);
+  color: var(--c-inverse);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.mto__val.is-on {
+  opacity: 1;
+}
+
+/* zoom in and out of the figure */
+.mto__zoom {
+  position: absolute;
+  top: var(--s-4);
+  left: var(--s-4);
+  z-index: 2;
+  display: grid;
+  gap: 1px;
+  background: var(--c-line);
+}
+
+.mto__zoom-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: rgb(255 255 255 / 0.9);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mto__zoom-btn:hover {
+  background: var(--c-page);
+}
+
+.mto__tip {
+  flex: none;
+  padding: var(--s-4) var(--s-5) var(--s-5);
+}
+
+.mto__tip-title {
+  font-size: var(--fs-meta);
+  font-style: normal;
+}
+
+.mto__tip-text {
+  margin-top: 0.15rem;
+  font-size: var(--fs-small);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--c-ink-muted);
+}
+
+/* no WebGL: the tip carries the guidance on its own */
+.mto--flat .mto__canvas {
+  display: none;
+}
+
+.mto--flat .mto__tip {
+  margin-block: auto;
+}
+
+/* --- the steps ----------------------------------------------------------- */
+.mto__panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.mto__head {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-5) var(--s-6) var(--s-2);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mto__title {
+  font-size: var(--fs-lv-sub);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.mto__close {
+  margin-right: calc(var(--s-3) * -1);
+}
+
+/* "2 of 5" and five small dots: where you are, nothing more */
+.mto__steps {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.mto__count {
+  font-size: var(--fs-small);
+  font-style: normal;
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mto__dots {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.mto__dot {
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 1px solid var(--c-ink-muted);
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color var(--dur-fast) var(--ease-out), width var(--dur-base) var(--ease-out), border-radius var(--dur-base) var(--ease-out);
+}
+
+.mto__dot.is-done {
+  background: var(--c-ink-muted);
+}
+
+.mto__dot[aria-current] {
+  width: 1.5rem;
+  border-color: var(--c-ink);
+  border-radius: 0.25rem;
+  background: var(--c-ink);
+}
+
+.mto__dot:disabled {
+  border-color: var(--c-line);
+  cursor: default;
+}
+
+.mto__dot:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 2px;
+}
+
+.mto__body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--s-6) var(--s-6) var(--s-7);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* the step fades out as it scrolls under the header, never overlaps it */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--s-5));
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--s-5));
+}
+
+.mto__step-title {
+  font-size: var(--fs-title);
+  font-weight: 400;
+  line-height: 1.15;
+  outline: none;
+}
+
+.mto__step-sub {
+  margin: var(--s-2) 0 var(--s-6);
+  font-size: var(--fs-small);
+  font-style: italic;
+  color: var(--c-ink-muted);
+}
+
+.mto__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-6);
+  border-top: 1px solid var(--c-line);
+}
+
+.mto__saved {
+  flex: 1;
+  font-size: var(--fs-small);
+  font-style: italic;
+  color: var(--c-ink-muted);
+  text-align: right;
+}
+
+.mto__back[hidden] + .mto__saved {
+  text-align: left;
+}
+
+.mto__next {
+  min-width: 10rem;
+}
+
+/* ==========================================================================
+   Fields
+   ========================================================================== */
+.mto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5) var(--s-4);
+  margin-bottom: var(--s-6);
+}
+
+.mto-field {
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+}
+
+.mto-label {
+  font-size: var(--fs-meta);
+  font-weight: 400;
+}
+
+.mto-opt {
+  font-size: var(--fs-small);
+  font-style: italic;
+  color: var(--c-ink-muted);
+}
+
+.mto-input {
+  position: relative;
+}
+
+.mto-input input,
+.mto-field textarea {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--c-line);
+  border-radius: 0;
+  background: var(--c-page);
+  font: inherit;
+  font-size: var(--fs-body);
+  color: var(--c-ink);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  -moz-appearance: textfield;
+}
+
+.mto-input input::-webkit-outer-spin-button,
+.mto-input input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.mto-input input[type="number"] {
+  padding-right: 3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mto-field textarea {
+  min-height: 5.5rem;
+  padding: var(--s-3) var(--s-4);
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.mto-input input:hover,
+.mto-field textarea:hover {
+  border-color: #a9a9a5;
+}
+
+.mto-input input:focus-visible,
+.mto-field textarea:focus-visible {
+  border-color: var(--c-ink);
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--c-ink);
+}
+
+.mto-input__unit {
+  position: absolute;
+  top: 50%;
+  right: var(--s-4);
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.mto-field.is-bad input,
+.mto-field.is-bad textarea {
+  border-color: var(--c-ink);
+  box-shadow: inset 0 0 0 1px var(--c-ink);
+}
+
+.mto-msg {
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.mto-msg:empty {
+  display: none;
+}
+
+.mto-msg--err {
+  display: flex;
+  gap: var(--s-2);
+  align-items: baseline;
+}
+
+.mto-msg--err::before {
+  content: "";
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  transform: translateY(0.12rem);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v6M12 16.5v.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.mto-msg--note {
+  font-style: italic;
+  color: var(--c-ink-muted);
+}
+
+/* choices: quiet boxes, the chosen one in ink */
+.mto-chips {
+  margin: 0 0 var(--s-6);
+  padding: 0;
+  border: 0;
+}
+
+.mto-chips .mto-label {
+  display: block;
+  margin-bottom: var(--s-3);
+}
+
+.mto-chips__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.mto-chip {
+  position: relative;
+  cursor: pointer;
+  user-select: none;   /* quick clicks never select the label's text */
+  -webkit-user-select: none;
+}
+
+.mto-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mto-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--c-line);
+  font-size: var(--fs-meta);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.mto-chip:hover span {
+  border-color: var(--c-ink);
+}
+
+.mto-chip input:checked + span {
+  border-color: var(--c-ink);
+  background: var(--c-ink);
+  color: var(--c-inverse);
+}
+
+.mto-chip input:focus-visible + span {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 2px;
+}
+
+.mto-chips--units {
+  margin-bottom: 0;
+}
+
+/* saved profiles to start from */
+.mto-saved {
+  margin-bottom: var(--s-6);
+}
+
+.mto-saved .mto-label {
+  margin-bottom: var(--s-3);
+}
+
+.mto-saved__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: var(--s-2);
+}
+
+.mto-saved__item {
+  display: grid;
+  gap: 0.15rem;
+  padding: var(--s-3) var(--s-4);
+  border: 0;
+  background: var(--c-floor);
+  text-align: left;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.mto-saved__item:hover {
+  background: #e0e0dd;
+}
+
+.mto-saved__name {
+  font-size: var(--fs-meta);
+}
+
+.mto-saved__meta {
+  font-size: var(--fs-small);
+  font-style: italic;
+  color: var(--c-ink-muted);
+}
+
+.mto-check {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.mto-check input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.15rem;
+  accent-color: var(--c-ink);
+}
+
+.mto-check a {
+  font-style: italic;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.mto-check a:hover {
+  color: var(--c-ink-muted);
+}
+
+/* ==========================================================================
+   The last step: a folded review, then one line to pay and agree
+   ========================================================================== */
+.mto-review {
+  margin-top: var(--s-6);
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.mto-review__summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  font-size: var(--fs-meta);
+  cursor: pointer;
+  list-style: none;
+}
+
+.mto-review__summary::-webkit-details-marker {
+  display: none;
+}
+
+.mto-review__summary::after {
+  content: "+";
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.mto-review[open] .mto-review__summary::after {
+  content: "−";
+}
+
+.mto-review__id {
+  margin-left: auto;
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mto-review__flags {
+  margin-bottom: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-floor);
+  font-size: var(--fs-small);
+}
+
+.mto-review__group {
+  margin-bottom: var(--s-5);
+}
+
+.mto-review__group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--s-2);
+}
+
+.mto-review__group-head h5 {
+  font-size: var(--fs-meta);
+  font-weight: 400;
+}
+
+.mto-review__edit {
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.mto-review__edit:hover {
+  color: var(--c-ink);
+}
+
+.mto-review dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s-5);
+}
+
+.mto-review__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid #e6e6e3;
+  font-size: var(--fs-small);
+}
+
+.mto-review__row dt {
+  color: var(--c-ink-muted);
+}
+
+.mto-review__row dd {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.mto-review__row.is-empty dd {
+  color: #9a9a97;
+}
+
+.mto-pay {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+}
+
+.mto-pay__due {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  font-size: var(--fs-meta);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Tablet and phone: the popup fills the screen, figure on top
+   ========================================================================== */
+@media (max-width: 63.99rem) {
+  .mto {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
+
+  .mto[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mto__stage {
+    flex: none;
+    height: clamp(12rem, 34dvh, 21rem);
+  }
+
+  .mto__tip {
+    padding: var(--s-2) var(--s-4) var(--s-3);
+  }
+
+  .mto__tip-text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .mto__panel {
+    flex: 1;
+  }
+
+  .mto__head {
+    padding: var(--s-4) var(--gutter) 0;
+  }
+
+  .mto__title {
+    display: none;
+  }
+
+  .mto__steps {
+    grid-column: 1;
+  }
+
+  .mto__body {
+    padding: var(--s-5) var(--gutter) var(--s-7);
+  }
+
+  .mto__step-title {
+    font-size: var(--fs-lv-sub);
+  }
+
+  .mto__step-sub {
+    margin-bottom: var(--s-5);
+  }
+
+  .mto__foot {
+    padding: var(--s-3) var(--gutter) max(var(--s-3), env(safe-area-inset-bottom));
+  }
+
+  .mto__next {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mto__saved {
+    display: none;
+  }
+
+  /* the close button sits on the figure */
+  .mto__close {
+    position: absolute;
+    top: var(--s-2);
+    right: var(--s-2);
+    z-index: 2;
+    margin: 0;
+    background: rgb(255 255 255 / 0.86);
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .mto-grid {
+    gap: var(--s-4) var(--s-3);
+  }
+
+  .mto-grid--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .mto-review dl {
+    grid-template-columns: 1fr;
+  }
+
+  .make__options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* short phones: the tip keeps its title only, the figure gets the room */
+@media (max-width: 63.99rem) and (max-height: 45rem) {
+  .mto__tip-text {
+    display: none;
+  }
+
+  .mto__stage {
+    height: clamp(11rem, 33dvh, 17rem);
+  }
+}
+
+/* phone on its side (or keyboard up in landscape): figure left, step right */
+@media (max-width: 63.99rem) and (orientation: landscape) and (max-height: 32rem) {
+  .mto[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .mto__stage {
+    height: auto;
+  }
+
+  .mto__tip {
+    padding: var(--s-2) var(--s-3);
+  }
+
+  .mto__head {
+    padding-top: var(--s-2);
+  }
+
+  .mto__body {
+    padding-top: var(--s-3);
+  }
+
+  .mto__step-sub {
+    display: none;
+  }
+
+  .mto__foot {
+    padding-block: var(--s-2);
+  }
+
+  .mto__close {
+    left: var(--s-2);
+    right: auto;
+  }
+
+  /* the close button takes the figure's top left, so zoom moves to its top right */
+  .mto__zoom {
+    top: var(--s-2);
+    left: auto;
+    right: var(--s-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mto[open],
+  .make-custom {
+    animation: none;
+  }
+}

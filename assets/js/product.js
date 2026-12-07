@@ -82,9 +82,51 @@
     first?.closest(".sizes")?.scrollIntoView({ behavior: "smooth", block: "center" });
     first?.focus({ preventScroll: true });
   };
+  /* Standard size or Custom Design Order (products that offer both) ------
+     Custom hides the sizes (a custom piece never carries a stock size) and
+     the button opens the body profile; when it is finished the piece goes
+     into the bag with the whole profile. */
+  const make = page.querySelector("[data-make]");
+  const isCustom = () => !!make && make.querySelector("input:checked")?.value === "custom";
+  const addBtn = page.querySelector("[data-add]");
+  const barAdd = document.querySelector("[data-buy-bar-add]");
+  const openProfile = (from) => {
+    const d = page.dataset;
+    window.yltfMTO.open({
+      mode: "order",
+      opener: from,
+      product: { slug: d.product, title: d.title, price: Number(d.price), image: d.image, url: d.url },
+      onComplete: (profile) => {
+        window.yltfCart?.add({ slug: d.product, title: d.title, price: Number(d.price), size: "", image: d.image, url: d.url,
+          custom: { id: profile.profile_id, name: profile.profile_name, unit: profile.unit, profile } }, addBtn);
+        syncMake();
+      },
+    });
+  };
+  const syncMake = () => {
+    if (!make) return;
+    const custom = isCustom();
+    form.classList.toggle("is-custom", custom);
+    page.querySelector("[data-make-custom]").hidden = !custom;
+    form.querySelectorAll("input[name=size]").forEach((i) => { i.disabled = custom; });
+    const text = custom ? "Proceed with Custom Order" : "Add to bag";
+    addBtn.textContent = text;
+    if (barAdd) barAdd.textContent = text;
+    page.querySelector("[data-make-draft]").hidden = !(custom && window.yltfMTO?.hasDraft());
+    if (custom && msg.textContent === "Please choose a size.") msg.textContent = "";
+  };
+  if (make && window.yltfMTO) {
+    make.addEventListener("change", syncMake);
+    page.querySelector("[data-make-resume]").addEventListener("click", (e) => openProfile(e.currentTarget));
+    syncMake();
+  } else if (make) {
+    make.hidden = true;   /* the wizard did not load: standard sizes only */
+  }
+
   if (form) {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (isCustom() && window.yltfMTO) return openProfile(addBtn);
       const hasSizes = !!form.querySelector("input[name=size]");
       const chosen = form.querySelector("input[name=size]:checked");
       if (hasSizes && !chosen) return askForSize();

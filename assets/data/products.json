@@ -414,7 +414,8 @@
    "src": "assets/video/looks/look-19.mp4",
    "poster": "assets/img/runway/look-19.webp",
    "time": 524
-  }
+  },
+  "custom": true
  },
  {
   "id": 6527,

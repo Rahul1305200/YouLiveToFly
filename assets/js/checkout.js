@@ -8,12 +8,26 @@
   const money = (n) => "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sum = (items) => items.reduce((s, i) => s + i.price * i.qty, 0);
+  /* Custom Design Orders: a 50% deposit is due now, the balance later */
+  const balance = (items) => items.reduce((s, i) => s + (i.custom ? i.price * i.qty - Math.round((i.price * i.qty) / 2) : 0), 0);
+  const dueToday = (items) => sum(items) - balance(items);
+  const meta = (i, cls) => (i.custom
+    ? `<span class="${cls}">Custom Design Order</span><span class="${cls}">Profile: ${esc(i.custom.name || "")}</span>`
+    : i.size ? `<span class="${cls}">Size ${esc(i.size)}</span>` : "");
+  const showDeposit = (items, prefix) => {
+    const bal = balance(items);
+    document.querySelectorAll(`[data-${prefix}-deposit]`).forEach((row) => { row.hidden = bal === 0; });
+    const due = document.querySelector(`[data-${prefix}-due]`);
+    const rest = document.querySelector(`[data-${prefix}-balance]`);
+    if (due) due.textContent = money(dueToday(items));
+    if (rest) rest.textContent = money(bal);
+  };
   const count = (items) => items.reduce((n, i) => n + i.qty, 0);
 
   const summaryItem = (i) => `
     <li class="summary-item">
       <span class="summary-item__figure"><img src="${esc(i.image)}" width="700" height="875" alt=""><span class="summary-item__qty" aria-label="Quantity ${i.qty}">${i.qty}</span></span>
-      <span>${esc(i.title)}${i.size ? `<span class="summary-item__meta">Size ${esc(i.size)}</span>` : ""}</span>
+      <span>${esc(i.title)}${meta(i, "summary-item__meta")}</span>
       <span class="summary-item__price">${money(i.price * i.qty)}</span>
     </li>`;
 
@@ -29,18 +43,19 @@
       empty.hidden = n > 0;
       document.querySelector("[data-bag-subtotal]").textContent = money(sum(items));
       document.querySelector("[data-bag-total]").textContent = money(sum(items));
+      showDeposit(items, "bag");
       list.innerHTML = items.map((i) => `
         <li class="bag-item" data-key="${esc(i.key)}">
           <a class="bag-item__figure" href="${esc(i.url)}"><img src="${esc(i.image)}" width="700" height="875" alt=""></a>
           <div class="bag-item__info">
             <a class="bag-item__name" href="${esc(i.url)}">${esc(i.title)}</a>
-            ${i.size ? `<span class="bag-item__meta">Size ${esc(i.size)}</span>` : ""}
-            <span class="bag-item__meta">${money(i.price)} each</span>
+            ${meta(i, "bag-item__meta")}
+            ${i.custom ? "" : `<span class="bag-item__meta">${money(i.price)} each</span>
             <div class="qty" role="group" aria-label="Quantity for ${esc(i.title)}">
               <button type="button" data-step="-1" aria-label="One less">&minus;</button>
               <output aria-live="polite">${i.qty}</output>
               <button type="button" data-step="1" aria-label="One more">+</button>
-            </div>
+            </div>`}
           </div>
           <div class="bag-item__side">
             <span>${money(i.price * i.qty)}</span>
@@ -76,7 +91,7 @@
     };
 
     cart.on((items) => {
-      total = items.length ? money(sum(items)) : "";
+      total = items.length ? money(dueToday(items)) : "";   /* what is paid now */
       document.querySelector("[data-co-list]").innerHTML = items.length
         ? items.map(summaryItem).join("")
         : `<li class="summary-item"><span></span><span>Your bag is empty.</span><span></span></li>`;
@@ -84,6 +99,7 @@
       document.querySelector("[data-co-subtotal]").textContent = shown;
       document.querySelector("[data-co-total]").textContent = shown;
       document.querySelector("[data-co-total-top]").textContent = shown;
+      showDeposit(items, "co");
       label();
     });
 
@@ -186,6 +202,8 @@
         payment: usesCard() ? "Credit Card Payment" : "PayPal",
         items,
         total: sum(items),
+        paid: dueToday(items),
+        balance: balance(items),
       };
       try {
         sessionStorage.setItem("yltf-order", JSON.stringify(order));
@@ -221,6 +239,11 @@
     set("[data-r-total]", money(order.total));
     set("[data-r-total-2]", money(order.total));
     set("[data-r-payment]", order.payment);
+    if (order.balance) {
+      document.querySelectorAll("[data-r-deposit]").forEach((row) => { row.hidden = false; });
+      set("[data-r-due]", money(order.paid));
+      set("[data-r-balance]", money(order.balance));
+    }
     document.querySelector("[data-r-list]").innerHTML = order.items.map(summaryItem).join("");
   }
 })();

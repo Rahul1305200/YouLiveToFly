@@ -55,187 +55,6 @@
     Promise.race([Promise.all(decoded), new Promise((r) => setTimeout(r, 2500))]).then(start);
   }
 
-  /* Hero introduction: the five looks arrive one by one. Each walk plays in
-     the middle of the hero and freezes on the moment that matches the product
-     photo. The photo appears exactly over the frozen model while the film
-     fades away (the runway turns into the grey floor, the model into the
-     cut-out), holds, then slides to its place in the line-up, filling the
-     places from the outside in. About fifteen
-     seconds, once per visit; then the line-up rests and is fully interactive.
-     Reduced motion and repeat visits see it finished.
-     The hero clips are cut so the freeze frame is at 1.8 s with the model
-     centred, her head at 8% and her feet at 94% of the frame height. */
-  const lineup = hero && hero.querySelector(".lineup");
-  const walkers = lineup ? [...lineup.querySelectorAll(".lineup__item")] : [];
-  const clipOf = (li) => li.querySelector("[data-hero-clip]")?.dataset.heroClip;
-  let introSeen = false;
-  try { introSeen = sessionStorage.getItem("yltf-intro") === "1"; } catch (err) { /* storage unavailable */ }
-  /* a reload always plays it again; coming back from another page does not */
-  if (performance.getEntriesByType?.("navigation")[0]?.type === "reload") introSeen = false;
-  if (hero && walkers.length && walkers.every(clipOf) && !reduceMotion && !introSeen) {
-    hero.classList.add("is-intro");
-    const START = 0.7;
-    const FREEZE = 1.8;
-    const HEAD = 0.08;
-    const FEET = 0.94;
-    const ease = "cubic-bezier(0.65, 0, 0.35, 1)";
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    /* one video per look, all loading at once (about 1 MB together) */
-    const stages = walkers.map((li) => {
-      const v = document.createElement("video");
-      v.className = "hero__stage";
-      v.muted = true;
-      v.playsInline = true;
-      v.preload = "auto";
-      v.setAttribute("aria-hidden", "true");
-      v.src = clipOf(li);
-      hero.appendChild(v);
-      return v;
-    });
-
-    /* where the model stands inside each cut-out photo: top and bottom of the
-       opaque pixels, and the middle of the head (capes and trains swing wide,
-       the head is where she is) */
-    const silhouette = (img) => {
-      const fallback = { top: 0.03, bottom: 0.99, cx: 0.5 };
-      try {
-        const w = 90;
-        const h = Math.round((w * img.naturalHeight) / img.naturalWidth) || 112;
-        const c = document.createElement("canvas");
-        c.width = w;
-        c.height = h;
-        const g = c.getContext("2d", { willReadFrequently: true });
-        g.drawImage(img, 0, 0, w, h);
-        const px = g.getImageData(0, 0, w, h).data;
-        const solid = (x, y) => px[(y * w + x) * 4 + 3] > 60;
-        let top = -1;
-        let bottom = -1;
-        for (let y = 0; y < h && top < 0; y += 1) for (let x = 0; x < w; x += 1) if (solid(x, y)) { top = y; break; }
-        for (let y = h - 1; y >= 0 && bottom < 0; y -= 1) for (let x = 0; x < w; x += 1) if (solid(x, y)) { bottom = y; break; }
-        if (top < 0 || bottom <= top) return fallback;
-        let sum = 0;
-        let n = 0;
-        const headEnd = top + Math.max(2, Math.round((bottom - top) * 0.1));
-        for (let y = top; y <= headEnd; y += 1) for (let x = 0; x < w; x += 1) if (solid(x, y)) { sum += x; n += 1; }
-        return { top: top / h, bottom: (bottom + 1) / h, cx: n ? (sum / n + 0.5) / w : 0.5 };
-      } catch (err) {
-        return fallback;
-      }
-    };
-
-    /* the transform that puts the line-up photo exactly over the frozen model */
-    const overModel = (v, fig, img, sil) => {
-      const s = v.getBoundingClientRect();
-      const d = fig.getBoundingClientRect();
-      const k = Math.min(d.width / img.naturalWidth, d.height / img.naturalHeight);
-      const iw = img.naturalWidth * k;
-      const ih = img.naturalHeight * k;
-      const il = d.left + (d.width - iw) / 2;
-      const it = d.bottom - ih;
-      const pTop = it + sil.top * ih;
-      const pBottom = it + sil.bottom * ih;
-      const pCx = il + sil.cx * iw;
-      const vTop = s.top + HEAD * s.height;
-      const vBottom = s.top + FEET * s.height;
-      const vCx = s.left + s.width / 2;
-      const sc = (vBottom - vTop) / (pBottom - pTop);
-      const ox = d.left + d.width / 2;   /* the figure scales from its bottom centre */
-      const dx = vCx - (ox + (pCx - ox) * sc);
-      const dy = vBottom - (d.bottom + (pBottom - d.bottom) * sc);
-      return `translate3d(${dx}px, ${dy}px, 0) scale(${sc})`;
-    };
-
-    /* play to the freeze frame; a slow or hidden tab never holds it up */
-    const playToFreeze = (v) => new Promise((resolve) => {
-      let done = false;
-      const stop = () => {
-        if (done) return;
-        done = true;
-        v.pause();
-        const settle = () => resolve();
-        v.addEventListener("seeked", settle, { once: true });
-        try { v.currentTime = FREEZE; } catch (err) { settle(); }
-        setTimeout(settle, 350);
-      };
-      const tick = () => {
-        if (done) return;
-        if (v.currentTime >= FREEZE - 0.04) stop();
-        else requestAnimationFrame(tick);
-      };
-      try { v.currentTime = START; } catch (err) { /* not loaded yet */ }
-      v.play().catch(() => {});
-      requestAnimationFrame(tick);
-      setTimeout(stop, (FREEZE - START) * 1000 + 1600);
-    });
-
-    const finish = () => {
-      walkers.forEach((li) => {
-        li.classList.add("is-landed", "is-settled");
-        li.querySelector(".lineup__figure").getAnimations().forEach((a) => a.finish());
-      });
-      stages.forEach((v) => v.remove());
-      hero.classList.remove("is-intro");
-      if (lineup.scrollLeft) lineup.scrollTo({ left: 0, behavior: "smooth" });
-      try { sessionStorage.setItem("yltf-intro", "1"); } catch (err) { /* storage unavailable */ }
-    };
-
-    const run = async () => {
-      await wait(250);
-      let landing = Promise.resolve();
-      /* the places fill from the outside in, the middle one (under the film)
-         last; on a phone the row scrolls, so it simply fills left to right */
-      const scrolls = lineup.scrollWidth > lineup.clientWidth + 2;
-      const order = [];
-      if (scrolls) walkers.forEach((li, i) => order.push(i));
-      else {
-        for (let lo = 0, hi = walkers.length - 1; lo <= hi; lo += 1, hi -= 1) {
-          order.push(lo);
-          if (hi !== lo) order.push(hi);
-        }
-      }
-      for (const k of order) {
-        const li = walkers[k];
-        const v = stages[k];
-        const fig = li.querySelector(".lineup__figure");
-        const img = fig.querySelector("img");
-        /* on a phone the line-up scrolls: keep the place being filled in view */
-        if (lineup.scrollWidth > lineup.clientWidth + 2) {
-          lineup.scrollLeft = li.offsetLeft - (lineup.clientWidth - li.offsetWidth) / 2;
-        }
-        /* 1. the walk plays in the middle and stops on the matching moment */
-        v.classList.add("is-on");
-        await playToFreeze(v);
-        await wait(150);
-
-        /* 2. the photo appears over the model while the film fades to the floor */
-        const at = overModel(v, fig, img, silhouette(img));
-        li.classList.add("is-landed");
-        const dissolve = 750;
-        fig.animate([{ transform: at, opacity: 0 }, { transform: at, opacity: 1 }],
-          { duration: dissolve, easing: "linear", fill: "both" });
-        await v.animate([{ opacity: 1 }, { opacity: 0 }],
-          { duration: dissolve, delay: 100, easing: "ease-in", fill: "forwards" }).finished.catch(() => {});
-        v.remove();
-        await wait(180);
-
-        /* 3. it slides to its place; the next walk starts as it leaves */
-        fig.getAnimations().forEach((a) => a.cancel());
-        landing = fig.animate([{ transform: at, opacity: 1 }, { transform: "none", opacity: 1 }],
-          { duration: scrolls ? 650 : 1000, easing: ease }).finished
-          .then(() => li.classList.add("is-settled")).catch(() => {});
-        if (scrolls) await landing;   /* a phone shows one place at a time */
-        else await wait(450);
-      }
-      await landing;
-      await wait(500);
-      finish();
-    };
-    /* start once the page's images are ready, like the plain entrance */
-    if (hero.classList.contains("is-ready")) run();
-    else new MutationObserver((m, obs) => { if (hero.classList.contains("is-ready")) { obs.disconnect(); run(); } })
-      .observe(hero, { attributes: true, attributeFilter: ["class"] });
-  }
-
   /* Scroll reveal: elements inside sections rise in as they arrive ------ */
   const revealables = [...document.querySelectorAll("[data-reveal]")];
   if (revealables.length) {
@@ -409,6 +228,31 @@
     });
   });
 
+  /* The body profile (Custom Design Order): its styles, the 3D figure and the
+     steps load only when a customer chooses a custom order ------------------ */
+  let profileLoading = null;
+  const loadBodyProfile = () => {
+    if (window.yltfMTO) return Promise.resolve();
+    if (profileLoading) return profileLoading;
+    const at = (path) => new URL(path, document.baseURI).href;
+    const css = new Promise((done) => {
+      if (document.querySelector('link[href$="custom-order.css"]')) return done();
+      const l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = at("assets/css/custom-order.css");
+      l.onload = done; l.onerror = done;
+      document.head.appendChild(l);
+    });
+    const script = (path) => new Promise((done, fail) => {
+      const el = document.createElement("script");
+      el.src = at(path); el.onload = done; el.onerror = fail;
+      document.head.appendChild(el);
+    });
+    profileLoading = Promise.all([css, script("assets/js/body3d.js").then(() => script("assets/js/custom-order.js"))])
+      .catch((err) => { profileLoading = null; throw err; });
+    return profileLoading;
+  };
+  window.yltfLoadBodyProfile = loadBodyProfile;
+
   /* Side cart --------------------------------------------------------------
      Prototype: the bag lives in this browser (localStorage). In the theme the
      same panel is filled from the WooCommerce Store API. */
@@ -447,12 +291,13 @@
           <a class="cart-item__figure" href="${esc(i.url)}"><img src="${esc(i.image)}" width="700" height="875" alt=""></a>
           <div class="cart-item__info">
             <a class="cart-item__name" href="${esc(i.url)}">${esc(i.title)}</a>
-            ${i.size ? `<span class="cart-item__meta">Size ${esc(i.size)}</span>` : ""}
-            <div class="qty" role="group" aria-label="Quantity">
+            ${i.custom ? `<span class="cart-item__meta">Custom Design Order</span><span class="cart-item__meta">Profile: ${esc(i.custom.name || "")}</span>`
+              : i.size ? `<span class="cart-item__meta">Size ${esc(i.size)}</span>` : ""}
+            ${i.custom ? "" : `<div class="qty" role="group" aria-label="Quantity">
               <button type="button" data-qty="-1" aria-label="One less">&minus;</button>
               <output aria-live="polite">${i.qty}</output>
               <button type="button" data-qty="1" aria-label="One more">+</button>
-            </div>
+            </div>`}
           </div>
           <div class="cart-item__side">
             <span>${money(i.price * i.qty)}</span>
@@ -472,15 +317,16 @@
     };
 
     const add = (item, from) => {
-      const key = `${item.slug}|${item.size || ""}`;
-      const found = items.find((i) => i.key === key);
+      /* a custom piece is its own line: one profile, one piece */
+      const key = item.custom ? `${item.slug}|custom|${Date.now()}` : `${item.slug}|${item.size || ""}`;
+      const found = item.custom ? null : items.find((i) => i.key === key);
       if (found) found.qty += 1; else items.push({ ...item, key, qty: 1 });
       save();
       render(key);
       const added = cartEl?.querySelector("[data-cart-added]");
       if (added) {
         added.hidden = false;
-        added.querySelector("[data-cart-added-text]").textContent = `Added to your bag: ${item.title}${item.size ? ", size " + item.size : ""}`;
+        added.querySelector("[data-cart-added-text]").textContent = `Added to your bag: ${item.title}${item.custom ? ", Custom Design Order" : item.size ? ", size " + item.size : ""}`;
         added.style.animation = "none"; void added.offsetWidth; added.style.animation = "";
       }
       open(from);
@@ -663,7 +509,8 @@
       content: $("[data-lv-content]"), title: $("[data-lv-title]"), price: $("[data-lv-price]"),
       collection: $("[data-lv-collection]"), thumbs: $("[data-lv-thumbs]"), form: $("[data-lv-form]"),
       sizesWrap: $("[data-lv-sizes-wrap]"), sizes: $("[data-lv-sizes]"), add: $("[data-lv-add]"),
-      details: $("[data-lv-details]"), msg: $("[data-lv-msg]"), custom: $("[data-lv-custom]"),
+      details: $("[data-lv-details]"), msg: $("[data-lv-msg]"),
+      make: $("[data-lv-make]"), makeCustom: $("[data-lv-make-custom]"), span: $("[data-lv-span]"),
       moreTitle: $("[data-lv-more-title]"), more: $("[data-lv-more]"),
     };
     const COLLECTION = { "be-bold": "Be Bold Collection", street: "YLTF Street Collection" };
@@ -777,7 +624,10 @@
       ui.sizes.innerHTML = sizes.map((s) => `
         <label class="size"><input type="radio" name="size" value="${esc(s)}"${sizes.length === 1 ? " checked" : ""}><span>${esc(s)}</span></label>`).join("");
       ui.msg.textContent = "";
-      ui.custom.hidden = !(p.collection === "be-bold" && sizes.length === 1);
+      /* every piece: a standard size, or a Custom Design Order made to measure */
+      ui.span.textContent = sizes.length > 1 ? `${sizes[0]} to ${sizes[sizes.length - 1]}` : sizes[0] || "One size";
+      ui.make.querySelector("input[value=standard]").checked = true;
+      syncMake();
 
       const rel = related(p);
       ui.moreTitle.textContent = rel.title;
@@ -992,10 +842,33 @@
       if (btn) go(1, btn.dataset.slug);
     });
 
+    /* Standard size or Custom Design Order */
+    const lvCustom = () => ui.make.querySelector("input:checked")?.value === "custom";
+    function syncMake() {
+      const custom = lvCustom();
+      ui.makeCustom.hidden = !custom;
+      ui.sizesWrap.hidden = custom || !(bySlug(set[index])?.sizes || []).length;
+      ui.add.textContent = custom ? "Proceed with Custom Order" : "Add to bag";
+      if (custom) ui.msg.textContent = "";
+    }
+    ui.make.addEventListener("change", syncMake);
+
     /* Add to bag: into the side cart, which opens over the look */
     ui.form.addEventListener("submit", (e) => {
       e.preventDefault();
       const p = bySlug(set[index]);
+      if (lvCustom()) {
+        const from = ui.add;
+        from.disabled = true;
+        loadBodyProfile().then(() => {
+          from.disabled = false;
+          const product = { slug: p.slug, title: p.title, price: p.price, image: p.images[0].thumb, url: p.url };
+          window.yltfMTO.open({ mode: "order", opener: from, product, onComplete: (profile) => {
+            window.yltfCart?.add({ ...product, size: "", custom: { id: profile.profile_id, name: profile.profile_name, unit: profile.unit, profile } }, from);
+          } });
+        }).catch(() => { from.disabled = false; ui.msg.textContent = "The body profile could not load. Please try again."; });
+        return;
+      }
       const chosen = ui.form.querySelector("input[name=size]:checked");
       if (p.sizes && p.sizes.length && !chosen) {
         ui.msg.textContent = "Please choose a size.";
@@ -1242,20 +1115,110 @@
       return vimeo.then(() => {
         if (!player) {
           const frame = document.createElement("iframe");
-          frame.src = `https://player.vimeo.com/video/${screen.dataset.vimeo}?autopause=0&app_id=58479&dnt=1`;
+          /* Vimeo's own interface off (title, byline, avatar, controls): ours sits over it */
+          frame.src = `https://player.vimeo.com/video/${screen.dataset.vimeo}?autopause=0&app_id=58479&dnt=1&controls=0&title=0&byline=0&portrait=0&muted=1&playsinline=1&keyboard=0&pip=0`;
           frame.allow = "autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share";
           frame.referrerPolicy = "strict-origin-when-cross-origin";
           frame.title = screen.dataset.vimeoTitle;
-          screen.appendChild(frame);
+          screen.prepend(frame);
           player = new window.Vimeo.Player(frame);
-          player.on("timeupdate", (d) => { if (show) renderPiece(lookAt(d.seconds)); });
+          player.on("timeupdate", (d) => {
+            if (show) renderPiece(lookAt(d.seconds));
+            paintTime(d.seconds, d.duration);
+          });
+          player.on("play", () => paintPlaying(true));
+          player.on("pause", () => paintPlaying(false));
+          player.on("ended", () => paintPlaying(false));
+          player.on("volumechange", () => player.getMuted().then(paintMuted).catch(() => {}));
+          player.getDuration().then((d) => { duration = d; paintTime(0, d); }).catch(() => {});
         }
         return player;
       });
     };
+    /* opening a look, or choosing another, plays from there; it starts muted
+       (so it may autoplay) and keeps the sound as the visitor last set it */
+    let wantMuted = true;
     const seek = (t) => {
-      getPlayer().then((p) => p.setCurrentTime(t).catch(() => {}).then(() => p.play())).catch(() => {});
+      getPlayer().then((p) => p.ready()
+        .then(() => p.setMuted(wantMuted)).catch(() => {})
+        .then(() => p.setCurrentTime(t)).catch(() => {})
+        .then(() => p.play()).catch(() => {})
+        /* Vimeo can drop a play sent while it is still jumping: keep asking
+           (every half second, for up to six) until it is really playing */
+        .then(() => new Promise((done) => {
+          let tries = 0;
+          const check = () => p.getPaused().then((paused) => {
+            if (!paused || !film.open || tries++ > 12) return done();
+            p.play().catch(() => {});
+            setTimeout(check, 500);
+          }).catch(done);
+          setTimeout(check, 500);
+        }))
+        .catch(() => {})).catch(() => {});
     };
+
+    /* our controls */
+    const controls = film.querySelector("[data-film-controls]");
+    const playBtn = film.querySelector("[data-film-play]");
+    const muteBtn = film.querySelector("[data-film-mute]");
+    const bar = film.querySelector("[data-film-bar]");
+    const fill = film.querySelector("[data-film-fill]");
+    const timeEl = film.querySelector("[data-film-time]");
+    let duration = 0;
+    const clock = (s) => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+    function paintTime(now, total) {
+      if (total) duration = total;
+      const f = duration ? now / duration : 0;
+      fill.style.transform = `scaleX(${Math.min(1, Math.max(0, f))})`;
+      bar.setAttribute("aria-valuenow", String(Math.round(f * 100)));
+      bar.setAttribute("aria-valuetext", `${clock(now)} of ${clock(duration)}`);
+      timeEl.textContent = duration ? `${clock(now)} / ${clock(duration)}` : clock(now);
+    }
+    function paintPlaying(on) {
+      film.classList.toggle("is-playing", on);
+      film.querySelector("[data-film-play-label]").textContent = on ? "Pause" : "Play";
+      wake();
+    }
+    function paintMuted(muted) {
+      film.classList.toggle("is-muted", muted);
+      film.querySelector("[data-film-mute-label]").textContent = muted ? "Turn the sound on" : "Turn the sound off";
+    }
+    paintMuted(true);
+    const toggle = () => player && player.getPaused().then((paused) => (paused ? player.play() : player.pause())).catch(() => {});
+    playBtn.addEventListener("click", toggle);
+    film.querySelector("[data-film-toggle]").addEventListener("click", toggle);
+    muteBtn.addEventListener("click", () => {
+      if (!player) return;
+      player.getMuted().then((m) => { wantMuted = !m; return player.setMuted(!m).then(() => (m ? player.setVolume(1) : null)); }).then(() => paintMuted(wantMuted)).catch(() => {});
+    });
+    const seekTo = (clientX) => {
+      const r = bar.getBoundingClientRect();
+      const f = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+      if (player && duration) { player.setCurrentTime(f * duration).catch(() => {}); paintTime(f * duration); }
+    };
+    let scrubbing = false;
+    bar.addEventListener("pointerdown", (e) => { scrubbing = true; bar.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+    bar.addEventListener("pointermove", (e) => { if (scrubbing) seekTo(e.clientX); });
+    bar.addEventListener("pointerup", () => { scrubbing = false; });
+    bar.addEventListener("keydown", (e) => {
+      if (!player || !duration || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      e.preventDefault();
+      player.getCurrentTime().then((t) => player.setCurrentTime(Math.min(duration, Math.max(0, t + (e.key === "ArrowRight" ? 10 : -10))))).catch(() => {});
+    });
+    film.querySelector("[data-film-full]").addEventListener("click", () => {
+      const el = film.querySelector(".film__screen");
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      else (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
+    });
+    /* the controls rest out of sight while the film plays, and return on any move */
+    let idleTimer = 0;
+    function wake() {
+      film.classList.add("is-awake");
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => { if (film.classList.contains("is-playing") && !controls.matches(":hover, :focus-within")) film.classList.remove("is-awake"); }, 2600);
+    }
+    film.querySelector(".film__screen").addEventListener("pointermove", wake);
+    controls.addEventListener("focusin", wake);
 
     document.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-film-open]");

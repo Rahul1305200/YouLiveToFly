@@ -18,8 +18,11 @@
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/checkout.css">
   <link rel="stylesheet" href="assets/css/account.css">
+  <link rel="stylesheet" href="assets/css/custom-order.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/body3d.js" defer></script>
+  <script src="assets/js/custom-order.js" defer></script>
   <script src="assets/js/account.js" defer></script>
 </head>
 <body data-no-popup data-page="account">
@@ -171,6 +174,17 @@
         <ul class="lookview__thumbs" role="list" data-lv-thumbs></ul>
 
         <form class="lookview__buy" data-lv-form>
+          <fieldset class="make" data-lv-make>
+            <legend class="visually-hidden">Order type</legend>
+            <div class="make__options">
+              <label class="make__option"><input type="radio" name="make" value="standard" checked><span class="make__name">Standard size</span><span class="make__note" data-lv-span></span></label>
+              <label class="make__option"><input type="radio" name="make" value="custom"><span class="make__name">Custom Design Order</span><span class="make__note">Made to your measurements</span></label>
+            </div>
+          </fieldset>
+          <div class="make-custom" data-lv-make-custom hidden>
+            <p class="make-custom__line">A 50% deposit is required before work begins.</p>
+            <a class="btn btn--ghost make-custom__terms" href="/YouLiveToFly/custom-order-terms/">Custom Design Order Terms</a>
+          </div>
           <fieldset class="sizes" data-lv-sizes-wrap>
             <legend class="sizes__legend">Size</legend>
             <div class="sizes__list" data-lv-sizes></div>
@@ -179,11 +193,6 @@
           <a class="btn btn--ghost btn--block" href="#" data-lv-details>View full details</a>
           <p class="lookview__msg" aria-live="polite" data-lv-msg></p>
         </form>
-
-        <div class="lookview__custom" data-lv-custom hidden>
-          <p>Please contact us for customizations (such as special size requests or different color stones).</p>
-          <a class="btn btn--ghost" href="/YouLiveToFly/contact/?subject=Customization">Contact us</a>
-        </div>
 
         <section class="lookview__more" aria-labelledby="lv-more-title">
           <h3 class="lookview__more-title" id="lv-more-title" data-lv-more-title></h3>
@@ -225,7 +234,30 @@
   <!-- The full show, with sound, only when asked for; the piece on the runway sits beside it -->
   <dialog class="film" id="film" aria-label="Los Angeles Fashion Week, the show">
     <div class="film__screen">
-      <div class="film__video film__vimeo" data-film data-vimeo="1252679003" data-vimeo-title="LA Fashion Week, You Live To Fly"></div>
+      <div class="film__video film__vimeo" data-film data-vimeo="1252679003" data-vimeo-title="LA Fashion Week, You Live To Fly">
+        <!-- our own player controls over the film (Vimeo's interface is hidden) -->
+        <button class="film__hit" type="button" tabindex="-1" aria-hidden="true" data-film-toggle></button>
+        <div class="film__controls" data-film-controls>
+          <button class="film__ctl" type="button" data-film-play>
+            <svg class="film__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="film__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+            <span class="visually-hidden" data-film-play-label>Pause</span>
+          </button>
+          <div class="film__bar" role="slider" tabindex="0" aria-label="Position in the show" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-film-bar>
+            <span class="film__bar-fill" data-film-fill></span>
+          </div>
+          <span class="film__time" data-film-time>0:00</span>
+          <button class="film__ctl" type="button" data-film-mute>
+            <svg class="film__icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5"/></svg>
+            <svg class="film__icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+            <span class="visually-hidden" data-film-mute-label>Turn the sound on</span>
+          </button>
+          <button class="film__ctl" type="button" data-film-full>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+            <span class="visually-hidden">Full screen</span>
+          </button>
+        </div>
+      </div>
     </div>
     <aside class="film__side" aria-label="On the runway now">
       <div class="film__side-head">
@@ -378,213 +410,6 @@
             <a class="btn btn--ghost" href="/YouLiveToFly/custom-order-terms/">Custom order terms</a>
           </div>
 
-          <!-- Measurement profile editor -->
-          <dialog class="sheet sheet--wide" id="m-editor" aria-labelledby="m-editor-title">
-            <div class="sheet__head">
-              <h2 class="sheet__title" id="m-editor-title" tabindex="-1" autofocus>Measurement profile</h2>
-              <button class="icon-btn" type="button" data-m-close>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
-                <span class="visually-hidden">Close</span>
-              </button>
-            </div>
-            <form class="sheet__body m-form" novalidate data-m-form>
-              <fieldset class="form-section form-section--tight">
-                <legend class="form-section__title">Whose profile is this?</legend>
-                <p class="form-section__note">Give it a name so we can cut your order to these exact numbers.</p>
-                <div class="form-grid">
-            <div class="form-field">
-              <label class="form-field__label" for="m-name">Profile name</label>
-              <input class="field" id="m-name" name="name" type="text" autocomplete="off" required aria-describedby="m-name-error">
-              <p class="form-field__error" id="m-name-error" hidden></p>
-            </div>
-                </div>
-                <div class="segmented" role="radiogroup" aria-label="Cut">
-                  <label><input type="radio" name="fit" value="women" checked><span>Women</span></label>
-                  <label><input type="radio" name="fit" value="men"><span>Men</span></label>
-                  <label><input type="radio" name="fit" value="unisex"><span>Unisex</span></label>
-                </div>
-                <div class="segmented" role="radiogroup" aria-label="Units">
-                  <label><input type="radio" name="unit" value="cm" checked data-unit><span>Centimetres</span></label>
-                  <label><input type="radio" name="unit" value="in" data-unit><span>Inches</span></label>
-                </div>
-              </fieldset>
-              <fieldset class="form-section form-section--tight">
-                <legend class="form-section__title">Body basics</legend>
-                <p class="form-section__note">These set the block your pattern starts from.</p>
-                <div class="form-grid">
-                  <div class="form-field form-field--half">
-                    <label class="form-field__label" for="m-height">Height</label>
-                    <div class="unit-field"><input class="field" id="m-height" name="height" type="number" inputmode="decimal" step="0.5" data-min="120" data-max="220" aria-describedby="m-height-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                    <p class="form-field__error" id="m-height-error" hidden></p>
-                  </div>
-                  <div class="form-field form-field--half">
-                    <label class="form-field__label" for="m-weight">Weight <span class="form-field__optional">(optional)</span></label>
-                    <div class="unit-field"><input class="field" id="m-weight" name="weight" type="number" inputmode="decimal" step="0.5" aria-describedby="m-weight-error"><span class="unit-field__unit" data-weight-label>kg</span></div>
-                    <p class="form-field__error" id="m-weight-error" hidden></p>
-                  </div>
-                </div>
-              </fieldset>
-              <fieldset class="form-section form-section--tight">
-                <legend class="form-section__title">Upper body</legend>
-                <p class="form-section__note">Stand relaxed, arms down, breathing normally.</p>
-                <div class="form-grid">
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-neck">Neck</label>
-                <div class="unit-field"><input class="field" id="m-neck" name="neck" type="number" inputmode="decimal" step="0.5" data-min="25" data-max="60" aria-describedby="m-neck-tip m-neck-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-neck-tip">Around the base of your neck where a collar sits.</p>
-                <p class="form-field__error" id="m-neck-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-shoulder">Shoulder width</label>
-                <div class="unit-field"><input class="field" id="m-shoulder" name="shoulder" type="number" inputmode="decimal" step="0.5" data-min="30" data-max="60" aria-describedby="m-shoulder-tip m-shoulder-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-shoulder-tip">From shoulder point to shoulder point across the back.</p>
-                <p class="form-field__error" id="m-shoulder-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-chest">Chest / bust</label>
-                <div class="unit-field"><input class="field" id="m-chest" name="chest" type="number" inputmode="decimal" step="0.5" data-min="60" data-max="160" aria-describedby="m-chest-tip m-chest-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-chest-tip">Around the fullest part, level all the way round.</p>
-                <p class="form-field__error" id="m-chest-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-underbust">Under bust</label>
-                <div class="unit-field"><input class="field" id="m-underbust" name="underbust" type="number" inputmode="decimal" step="0.5" data-min="55" data-max="150" aria-describedby="m-underbust-tip m-underbust-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-underbust-tip">Directly under the bust, snug against the ribcage.</p>
-                <p class="form-field__error" id="m-underbust-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-waist">Natural waist</label>
-                <div class="unit-field"><input class="field" id="m-waist" name="waist" type="number" inputmode="decimal" step="0.5" data-min="50" data-max="160" aria-describedby="m-waist-tip m-waist-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-waist-tip">The narrowest part of your torso, just above the navel.</p>
-                <p class="form-field__error" id="m-waist-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-stomach">Stomach</label>
-                <div class="unit-field"><input class="field" id="m-stomach" name="stomach" type="number" inputmode="decimal" step="0.5" data-min="55" data-max="175" aria-describedby="m-stomach-tip m-stomach-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-stomach-tip">Around the fullest part of your stomach, ~8 cm below waist.</p>
-                <p class="form-field__error" id="m-stomach-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-hip">Hip / seat</label>
-                <div class="unit-field"><input class="field" id="m-hip" name="hip" type="number" inputmode="decimal" step="0.5" data-min="60" data-max="175" aria-describedby="m-hip-tip m-hip-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-hip-tip">Around the fullest part of the hips and seat, feet together.</p>
-                <p class="form-field__error" id="m-hip-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-backwidth">Back width</label>
-                <div class="unit-field"><input class="field" id="m-backwidth" name="backwidth" type="number" inputmode="decimal" step="0.5" data-min="25" data-max="60" aria-describedby="m-backwidth-tip m-backwidth-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-backwidth-tip">Across the back from armhole crease to armhole crease.</p>
-                <p class="form-field__error" id="m-backwidth-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-armhole">Armhole</label>
-                <div class="unit-field"><input class="field" id="m-armhole" name="armhole" type="number" inputmode="decimal" step="0.5" data-min="30" data-max="72" aria-describedby="m-armhole-tip m-armhole-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-armhole-tip">Around the top of the arm and through the armpit.</p>
-                <p class="form-field__error" id="m-armhole-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-sleeve">Sleeve length</label>
-                <div class="unit-field"><input class="field" id="m-sleeve" name="sleeve" type="number" inputmode="decimal" step="0.5" data-min="45" data-max="85" aria-describedby="m-sleeve-tip m-sleeve-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-sleeve-tip">Shoulder point to wrist bone, arm slightly bent.</p>
-                <p class="form-field__error" id="m-sleeve-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-bicep">Bicep</label>
-                <div class="unit-field"><input class="field" id="m-bicep" name="bicep" type="number" inputmode="decimal" step="0.5" data-min="20" data-max="60" aria-describedby="m-bicep-tip m-bicep-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-bicep-tip">Around the fullest part of the upper arm, arm relaxed.</p>
-                <p class="form-field__error" id="m-bicep-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-wrist">Wrist</label>
-                <div class="unit-field"><input class="field" id="m-wrist" name="wrist" type="number" inputmode="decimal" step="0.5" data-min="12" data-max="30" aria-describedby="m-wrist-tip m-wrist-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-wrist-tip">Around the wrist bone, tape flat.</p>
-                <p class="form-field__error" id="m-wrist-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-napewaist">Nape to waist</label>
-                <div class="unit-field"><input class="field" id="m-napewaist" name="napewaist" type="number" inputmode="decimal" step="0.5" data-min="30" data-max="60" aria-describedby="m-napewaist-tip m-napewaist-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-napewaist-tip">Base of neck straight down spine to natural waist.</p>
-                <p class="form-field__error" id="m-napewaist-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-length">Garment length</label>
-                <div class="unit-field"><input class="field" id="m-length" name="length" type="number" inputmode="decimal" step="0.5" data-min="40" data-max="170" aria-describedby="m-length-tip m-length-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-length-tip">Neck base down the back to where the hem should finish.</p>
-                <p class="form-field__error" id="m-length-error" hidden></p>
-              </div>
-                </div>
-              </fieldset>
-              <fieldset class="form-section form-section--tight">
-                <legend class="form-section__title">Lower body</legend>
-                <p class="form-section__note">Shoes off, feet together, thin trousers or none.</p>
-                <div class="form-grid">
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-tWaist">Trouser waist</label>
-                <div class="unit-field"><input class="field" id="m-tWaist" name="tWaist" type="number" inputmode="decimal" step="0.5" data-min="50" data-max="165" aria-describedby="m-tWaist-tip m-tWaist-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-tWaist-tip">Around where you want the waistband to sit.</p>
-                <p class="form-field__error" id="m-tWaist-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-lowhip">Low hip</label>
-                <div class="unit-field"><input class="field" id="m-lowhip" name="lowhip" type="number" inputmode="decimal" step="0.5" data-min="60" data-max="175" aria-describedby="m-lowhip-tip m-lowhip-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-lowhip-tip">About 20 cm below the waistband, fullest part of seat.</p>
-                <p class="form-field__error" id="m-lowhip-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-rise">Rise</label>
-                <div class="unit-field"><input class="field" id="m-rise" name="rise" type="number" inputmode="decimal" step="0.5" data-min="18" data-max="48" aria-describedby="m-rise-tip m-rise-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-rise-tip">Sit on a hard chair — waistband side down to the seat.</p>
-                <p class="form-field__error" id="m-rise-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-thigh">Thigh</label>
-                <div class="unit-field"><input class="field" id="m-thigh" name="thigh" type="number" inputmode="decimal" step="0.5" data-min="35" data-max="95" aria-describedby="m-thigh-tip m-thigh-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-thigh-tip">Around the fullest part of the upper thigh.</p>
-                <p class="form-field__error" id="m-thigh-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-knee">Knee</label>
-                <div class="unit-field"><input class="field" id="m-knee" name="knee" type="number" inputmode="decimal" step="0.5" data-min="25" data-max="68" aria-describedby="m-knee-tip m-knee-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-knee-tip">Around the knee cap, leg straight.</p>
-                <p class="form-field__error" id="m-knee-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-calf">Calf</label>
-                <div class="unit-field"><input class="field" id="m-calf" name="calf" type="number" inputmode="decimal" step="0.5" data-min="22" data-max="62" aria-describedby="m-calf-tip m-calf-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-calf-tip">Around the widest part of the calf.</p>
-                <p class="form-field__error" id="m-calf-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-ankle">Ankle</label>
-                <div class="unit-field"><input class="field" id="m-ankle" name="ankle" type="number" inputmode="decimal" step="0.5" data-min="15" data-max="42" aria-describedby="m-ankle-tip m-ankle-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-ankle-tip">Around the ankle bone.</p>
-                <p class="form-field__error" id="m-ankle-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-inseam">Inseam</label>
-                <div class="unit-field"><input class="field" id="m-inseam" name="inseam" type="number" inputmode="decimal" step="0.5" data-min="50" data-max="105" aria-describedby="m-inseam-tip m-inseam-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-inseam-tip">Crotch seam straight down the inside of the leg to the hem.</p>
-                <p class="form-field__error" id="m-inseam-error" hidden></p>
-              </div>
-              <div class="form-field form-field--half">
-                <label class="form-field__label" for="m-outseam">Outseam</label>
-                <div class="unit-field"><input class="field" id="m-outseam" name="outseam" type="number" inputmode="decimal" step="0.5" data-min="75" data-max="135" aria-describedby="m-outseam-tip m-outseam-error"><span class="unit-field__unit" data-unit-label>cm</span></div>
-                <p class="form-field__hint" id="m-outseam-tip">Waistband top, down the outside of the leg to the hem.</p>
-                <p class="form-field__error" id="m-outseam-error" hidden></p>
-              </div>
-                </div>
-              </fieldset>
-              <fieldset class="form-section form-section--tight">
-                <legend class="form-section__title">Notes <span class="form-field__optional">(optional)</span></legend>
-                <label class="visually-hidden" for="m-notes">Notes</label>
-                <textarea class="field field--area" id="m-notes" name="notes" rows="3" placeholder="Anything we should know about the fit"></textarea>
-              </fieldset>
-              <div class="m-form__actions">
-                <p class="account-msg" aria-live="polite" data-m-msg></p>
-                <button class="btn btn--block" type="submit">Save profile</button>
-              </div>
-            </form>
-          </dialog>
           </div>
         </div>
       </div>

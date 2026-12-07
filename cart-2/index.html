@@ -170,6 +170,17 @@
         <ul class="lookview__thumbs" role="list" data-lv-thumbs></ul>
 
         <form class="lookview__buy" data-lv-form>
+          <fieldset class="make" data-lv-make>
+            <legend class="visually-hidden">Order type</legend>
+            <div class="make__options">
+              <label class="make__option"><input type="radio" name="make" value="standard" checked><span class="make__name">Standard size</span><span class="make__note" data-lv-span></span></label>
+              <label class="make__option"><input type="radio" name="make" value="custom"><span class="make__name">Custom Design Order</span><span class="make__note">Made to your measurements</span></label>
+            </div>
+          </fieldset>
+          <div class="make-custom" data-lv-make-custom hidden>
+            <p class="make-custom__line">A 50% deposit is required before work begins.</p>
+            <a class="btn btn--ghost make-custom__terms" href="/YouLiveToFly/custom-order-terms/">Custom Design Order Terms</a>
+          </div>
           <fieldset class="sizes" data-lv-sizes-wrap>
             <legend class="sizes__legend">Size</legend>
             <div class="sizes__list" data-lv-sizes></div>
@@ -178,11 +189,6 @@
           <a class="btn btn--ghost btn--block" href="#" data-lv-details>View full details</a>
           <p class="lookview__msg" aria-live="polite" data-lv-msg></p>
         </form>
-
-        <div class="lookview__custom" data-lv-custom hidden>
-          <p>Please contact us for customizations (such as special size requests or different color stones).</p>
-          <a class="btn btn--ghost" href="/YouLiveToFly/contact/?subject=Customization">Contact us</a>
-        </div>
 
         <section class="lookview__more" aria-labelledby="lv-more-title">
           <h3 class="lookview__more-title" id="lv-more-title" data-lv-more-title></h3>
@@ -224,7 +230,30 @@
   <!-- The full show, with sound, only when asked for; the piece on the runway sits beside it -->
   <dialog class="film" id="film" aria-label="Los Angeles Fashion Week, the show">
     <div class="film__screen">
-      <div class="film__video film__vimeo" data-film data-vimeo="1252679003" data-vimeo-title="LA Fashion Week, You Live To Fly"></div>
+      <div class="film__video film__vimeo" data-film data-vimeo="1252679003" data-vimeo-title="LA Fashion Week, You Live To Fly">
+        <!-- our own player controls over the film (Vimeo's interface is hidden) -->
+        <button class="film__hit" type="button" tabindex="-1" aria-hidden="true" data-film-toggle></button>
+        <div class="film__controls" data-film-controls>
+          <button class="film__ctl" type="button" data-film-play>
+            <svg class="film__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="film__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+            <span class="visually-hidden" data-film-play-label>Pause</span>
+          </button>
+          <div class="film__bar" role="slider" tabindex="0" aria-label="Position in the show" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-film-bar>
+            <span class="film__bar-fill" data-film-fill></span>
+          </div>
+          <span class="film__time" data-film-time>0:00</span>
+          <button class="film__ctl" type="button" data-film-mute>
+            <svg class="film__icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5"/></svg>
+            <svg class="film__icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+            <span class="visually-hidden" data-film-mute-label>Turn the sound on</span>
+          </button>
+          <button class="film__ctl" type="button" data-film-full>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+            <span class="visually-hidden">Full screen</span>
+          </button>
+        </div>
+      </div>
     </div>
     <aside class="film__side" aria-label="On the runway now">
       <div class="film__side-head">
@@ -308,6 +337,8 @@
               <div><dt>Subtotal</dt><dd data-bag-subtotal></dd></div>
               <div><dt>Shipping</dt><dd class="totals__muted">Calculated at checkout</dd></div>
               <div class="totals__total"><dt>Estimated total</dt><dd data-bag-total></dd></div>
+              <div class="totals__due" data-bag-deposit hidden><dt>Due today, incl. 50% deposit</dt><dd data-bag-due></dd></div>
+              <div data-bag-deposit hidden><dt>Balance on Custom Design Order</dt><dd data-bag-balance></dd></div>
             </dl>
             <a class="btn btn--block" href="/YouLiveToFly/checkout-2/">Checkout</a>
             <a class="btn btn--ghost btn--block" href="/YouLiveToFly/shop/">Continue shopping</a>
