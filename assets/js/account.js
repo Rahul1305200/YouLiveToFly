@@ -62,7 +62,7 @@
   /* Prototype only: a signed-in customer with some history, built from the
      real catalogue, so the account reads like a lived-in one. WooCommerce
      supplies all of this in the theme. */
-  const seed = (u) => fetch("assets/data/products.json").then((r) => r.json()).then((cat) => {
+  const seed = (u) => fetch("assets/data/products.json?v=8740c359").then((r) => r.json()).then((cat) => {
     if (store.get("yltf-seeded", false)) {
       const a = store.get("yltf-address", null);
       if (a) store.set("yltf-address", { ...a, first_name: u.first, last_name: u.last || a.last_name });
@@ -229,7 +229,7 @@
     if (!wish.length) {
       box.outerHTML = `<p class="account-muted">Save pieces you love with the heart on any product page.</p>`;
     } else {
-      fetch("assets/data/products.json").then((r) => r.json()).then((cat) => {
+      fetch("assets/data/products.json?v=8740c359").then((r) => r.json()).then((cat) => {
         box.innerHTML = wish.map((slug) => cat.find((p) => p.slug === slug)).filter(Boolean).slice(0, 4).map((p) => `
           <li class="look">
             <a class="look__link" href="${esc(p.url)}" data-look="${esc(p.slug)}">

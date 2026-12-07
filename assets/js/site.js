@@ -155,7 +155,7 @@
 
     const load = () => {
       if (products) return Promise.resolve(products);
-      return fetch("assets/data/products.json")
+      return fetch("assets/data/products.json?v=8740c359")
         .then((r) => r.json())
         .then((data) => (products = data.filter((p) => p.images.length)))
         .catch(() => (products = []));
@@ -236,9 +236,9 @@
     if (profileLoading) return profileLoading;
     const at = (path) => new URL(path, document.baseURI).href;
     const css = new Promise((done) => {
-      if (document.querySelector('link[href$="custom-order.css"]')) return done();
+      if (document.querySelector('link[href*="custom-order.css"]')) return done();
       const l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = at("assets/css/custom-order.css");
+      l.rel = "stylesheet"; l.href = at("assets/css/custom-order.css?v=74a75185");
       l.onload = done; l.onerror = done;
       document.head.appendChild(l);
     });
@@ -247,7 +247,7 @@
       el.src = at(path); el.onload = done; el.onerror = fail;
       document.head.appendChild(el);
     });
-    profileLoading = Promise.all([css, script("assets/js/body3d.js").then(() => script("assets/js/custom-order.js"))])
+    profileLoading = Promise.all([css, script("assets/js/body3d.js?v=5a177b14").then(() => script("assets/js/custom-order.js?v=fc8e3c23"))])
       .catch((err) => { profileLoading = null; throw err; });
     return profileLoading;
   };
@@ -527,7 +527,7 @@
 
     const load = () => catalogue
       ? Promise.resolve(catalogue)
-      : fetch("assets/data/products.json").then((r) => r.json()).then((d) => (catalogue = d));
+      : fetch("assets/data/products.json?v=8740c359").then((r) => r.json()).then((d) => (catalogue = d));
     const bySlug = (slug) => catalogue.find((p) => p.slug === slug);
     const bag = document.querySelector(".bag__count");
 
@@ -1046,8 +1046,8 @@
     const data = () => (show
       ? Promise.resolve()
       : Promise.all([
-        fetch("assets/data/show.json").then((r) => r.json()),
-        fetch("assets/data/products.json").then((r) => r.json()),
+        fetch("assets/data/show.json?v=508f51f4").then((r) => r.json()),
+        fetch("assets/data/products.json?v=8740c359").then((r) => r.json()),
       ]).then(([s, c]) => { show = s.looks; catalogue = c; }));
 
     const lookAt = (t) => {

@@ -1740,7 +1740,10 @@
       const name = baseName(c);
       if (bases[name] !== undefined || !SCRIPT_URL) return;
       bases[name] = null;
-      fetch(new URL(`../models/body-${name}.bin`, SCRIPT_URL)).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+      /* the model carries this script's version (?v=…), so a new deploy never meets an old copy */
+      const url = new URL(`../models/body-${name}.bin`, SCRIPT_URL);
+      url.search = new URL(SCRIPT_URL).search;
+      fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
         .then((buf) => { bases[name] = parseBase(buf); dirtyGeo = true; kick(); })
         .catch(() => { delete bases[name]; });
     };

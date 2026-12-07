@@ -21,7 +21,7 @@
     bad?.scrollIntoView({ behavior: "smooth", block: "center" });
     bad?.focus({ preventScroll: true });
   };
-  const catalogue = () => fetch("assets/data/products.json").then((r) => r.json());
+  const catalogue = () => fetch("assets/data/products.json?v=8740c359").then((r) => r.json());
 
   /* Contact ------------------------------------------------------------------ */
   const contact = $("[data-contact-form]");
