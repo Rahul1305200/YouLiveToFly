@@ -74,10 +74,14 @@
   transition: opacity var(--dur-slow) var(--ease-out);
 }
 
+/* every caption is the same height (two lines of name, then the price), so
+   the looks share one floor and the prices line up across the strip;
+   a gap keeps one look's name clear of the next */
 .lineup__caption {
   display: grid;
+  grid-template-rows: calc(var(--lh-meta) * 2em) auto;   /* room for two lines of name, then the price */
   gap: var(--s-1);
-  width: calc(var(--fig-h) * (0.8 - 2 * var(--overlap)));
+  width: calc(var(--fig-h) * (0.8 - 2 * var(--overlap)) - var(--s-5));
   margin-inline: auto;
   text-align: center;
   font-size: var(--fs-meta);
@@ -89,6 +93,7 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  align-self: end;   /* a one-line name sits right on its price */
 }
 
 .lineup__price {
@@ -141,9 +146,11 @@
   }
 }
 
-/* Tablet and up: the five looks share the full width in equal columns and
-   stand on one floor line; each is as tall as the screen allows. */
-@media (min-width: 48rem) {
+/* Wide screens (and tablets on their side): the five looks share the full
+   width in equal columns and stand on one floor line; each is as tall as the
+   screen allows. A tablet held upright keeps the strip: five columns there
+   would leave the looks small under an empty band. */
+@media (min-width: 64rem), (min-width: 48rem) and (orientation: landscape) {
   .hero {
     --caption-band: 6.5rem;   /* two lines of name + price, never reaching the headline */
     --fig-h: min(
@@ -177,6 +184,7 @@
     position: absolute;
     top: calc(100% + var(--s-3));
     left: 50%;
+    width: max(calc(var(--fig-h) * 0.6), 11rem);   /* one caption at a time here: it may use more room */
     opacity: 0;
     transform: translate(-50%, -0.25rem);
     transition: opacity var(--dur-base) var(--ease-out),
