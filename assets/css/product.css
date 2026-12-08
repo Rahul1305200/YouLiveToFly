@@ -426,3 +426,8 @@
     mix-blend-mode: difference;
   }
 }
+
+/* Try it on and Book an appointment read as one list: no gap between them */
+.product__info > .book-link + .book-link {
+  margin-top: calc(var(--s-6) * -1);
+}

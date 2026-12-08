@@ -1,0 +1,551 @@
+/* ==========================================================================
+   Fitting room (/fitting-room/)
+   The mirror on the left (the piece, your photo, the camera, the result),
+   three short steps on the right, the rack underneath. Same parts as the
+   rest of the site: the floor colour, outlined buttons, numbered steps.
+   ========================================================================== */
+
+.fit {
+  padding: var(--head-space) var(--gutter) var(--section-gap);
+}
+
+.fit__head {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 44rem;
+  margin-bottom: var(--s-8);
+}
+
+.fit__title {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+}
+
+.fit__lede {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-ink-muted);
+}
+
+.fit__room {
+  display: grid;
+  gap: var(--s-7);
+}
+
+@media (min-width: 64rem) {
+  .fit__room {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+  }
+
+  .fit__panel {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+}
+
+/* The mirror -------------------------------------------------------------- */
+.mirror {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.mirror__stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: calc(100svh - var(--header-h) - 6rem);
+  overflow: hidden;
+  background: var(--c-floor);
+}
+
+@media (min-width: 64rem) {
+  .mirror__stage {
+    aspect-ratio: auto;
+    height: min(calc(100svh - var(--header-h) - 8rem), 58rem);
+    min-height: 34rem;
+    max-height: none;
+  }
+}
+
+.mirror__piece,
+.mirror__photo,
+.mirror__result,
+.mirror__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mirror__piece {
+  padding: var(--s-7) var(--s-6) 0;
+  object-position: 50% 100%;
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+
+.mirror__video {
+  object-fit: cover;
+  background: var(--c-ink);
+}
+
+.mirror__video.is-front {
+  transform: scaleX(-1);   /* a mirror, as people expect from a front camera */
+}
+
+.mirror__result {
+  animation: mirror-in var(--dur-slow) var(--ease-out);
+}
+
+@keyframes mirror-in {
+  from { opacity: 0; }
+}
+
+.mirror__stage[data-state="result"].is-comparing .mirror__result {
+  opacity: 0;
+}
+
+.mirror__hint {
+  position: absolute;
+  left: var(--s-5);
+  right: var(--s-5);
+  top: var(--s-5);
+  font-size: var(--fs-small);
+  font-style: italic;
+  color: var(--c-ink-muted);
+}
+
+.mirror__stage:not([data-state="piece"]) .mirror__hint {
+  display: none;
+}
+
+/* working: the photo dims, a quiet line in the middle */
+.mirror__busy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s-4);
+  background: rgb(235 235 233 / 0.72);
+  font-size: var(--fs-meta);
+}
+
+.mirror__busy[hidden] {
+  display: none;
+}
+
+.mirror__spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--c-line);
+  border-top-color: var(--c-ink);
+  border-radius: 50%;
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* camera controls: a round shutter in the middle, switch and close beside */
+.mirror__cam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--s-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-6);
+}
+
+.mirror__cam[hidden] {
+  display: none;
+}
+
+.mirror__shutter {
+  width: 4.25rem;
+  height: 4.25rem;
+  padding: 0;
+  border: 3px solid var(--c-inverse);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.35);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.mirror__shutter:hover {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.mirror__shutter:active {
+  transform: scale(0.94);
+}
+
+.mirror__cam-btn {
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.85);
+}
+
+.mirror__compare {
+  position: absolute;
+  left: 50%;
+  bottom: var(--s-4);
+  transform: translateX(-50%);
+  min-height: var(--tap);
+  padding: 0 var(--s-5);
+  border: 1px solid var(--c-ink);
+  background: rgb(255 255 255 / 0.92);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.mirror__compare[hidden] {
+  display: none;
+}
+
+.mirror__compare[aria-pressed="true"] {
+  background: var(--c-ink);
+  color: var(--c-inverse);
+}
+
+.mirror__status {
+  min-height: 1.5em;
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+}
+
+.mirror__status.is-error {
+  color: var(--c-ink);
+}
+
+/* The steps --------------------------------------------------------------- */
+.fit__panel {
+  display: grid;
+  gap: var(--s-6);
+  align-content: start;
+}
+
+.fit-step {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--s-3);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--c-line);
+}
+
+.fit-step__num {
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--c-ink-muted);
+  padding-top: 0.35rem;
+}
+
+.fit-step__body {
+  display: grid;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.fit-step__title {
+  font-size: var(--fs-lv-sub);
+  line-height: var(--lh-title);
+}
+
+.fit-step__text {
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--c-ink-muted);
+}
+
+.fit-step__link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: var(--fs-meta);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.fit-step__link::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-left: var(--s-2);
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg) translate(-0.1rem, -0.1rem);
+}
+
+.fit-step__link:hover {
+  color: var(--c-ink-muted);
+}
+
+.fit-step__actions,
+.fit-step__after {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.fit-step__after[hidden] {
+  display: none;
+}
+
+.fit-step__actions .btn,
+.fit-step__after .btn {
+  gap: var(--s-2);
+  padding-inline: var(--s-3);
+}
+
+.fit-step__actions svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+.fit-upload {
+  cursor: pointer;
+}
+
+.fit-upload:focus-within {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 2px;
+}
+
+.btn[disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* the chosen piece */
+.fit-piece {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: center;
+}
+
+.fit-piece__figure {
+  aspect-ratio: var(--ratio-product);
+  background: var(--c-floor);
+  overflow: hidden;
+}
+
+.fit-piece__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.fit-piece__text {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.fit-piece__name {
+  font-size: var(--fs-meta);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.fit-piece:hover .fit-piece__name {
+  color: var(--c-ink-muted);
+}
+
+.fit-piece__price {
+  font-size: var(--fs-meta);
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fit-piece__kind {
+  font-size: var(--fs-small);
+  font-style: italic;
+  color: var(--c-ink-muted);
+}
+
+.fit__note {
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--c-ink-muted);
+}
+
+.fit__note a {
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.fit__note a:hover {
+  color: var(--c-ink-muted);
+}
+
+/* The rack ---------------------------------------------------------------- */
+.rack {
+  margin-top: var(--section-gap);
+  scroll-margin-top: calc(var(--header-h) + var(--s-4));
+}
+
+.rack__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-6);
+}
+
+.rack__title {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+}
+
+.rack__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.rack__filter {
+  min-height: var(--tap);
+  padding: 0 var(--s-4);
+  border: 1px solid var(--c-line);
+  background: none;
+  font-size: var(--fs-meta);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.rack__filter:hover {
+  border-color: var(--c-ink);
+}
+
+.rack__filter[aria-pressed="true"] {
+  border-color: var(--c-ink);
+  background: var(--c-ink);
+  color: var(--c-inverse);
+}
+
+.rack__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--seam);
+}
+
+@media (min-width: 48rem) {
+  .rack__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  .rack__list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* every card fills its row, so the floor runs without gaps and the prices line up */
+.rack__item {
+  display: grid;
+}
+
+.rack__item[hidden] {
+  display: none;
+}
+
+.rack__btn {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--s-2);
+  width: 100%;
+  height: 100%;
+  padding: 0 0 var(--s-4);
+  border: 0;
+  background: var(--c-floor);
+  text-align: center;
+}
+
+.rack__price {
+  align-self: end;
+}
+
+.rack__figure {
+  aspect-ratio: var(--ratio-product);
+  padding: var(--s-4) var(--s-4) 0;
+}
+
+.rack__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.rack__btn:hover .rack__figure img {
+  transform: translate3d(0, -0.35rem, 0);
+}
+
+.rack__name {
+  padding-inline: var(--s-3);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rack__price {
+  font-size: var(--fs-meta);
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rack__btn[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--c-ink);
+}
+
+.rack__btn:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: -2px;
+}
+
+/* Phones ------------------------------------------------------------------ */
+@media (max-width: 47.99rem) {
+  .fit__head {
+    margin-bottom: var(--s-6);
+  }
+
+  .fit-step {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .rack__name {
+    -webkit-line-clamp: 3;
+  }
+
+  .rack__filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mirror__spinner {
+    animation-duration: 3s;
+  }
+
+  .mirror__result {
+    animation: none;
+  }
+}
