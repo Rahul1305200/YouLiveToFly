@@ -1410,6 +1410,7 @@ body[data-no-cta] .site-main {
 .newsletter {
   display: grid;
   gap: var(--s-4);
+  align-content: start;   /* beside the taller link columns, its rows keep their own height */
   max-width: 30rem;
 }
 
