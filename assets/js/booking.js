@@ -306,6 +306,7 @@
       t.classList.toggle("is-done", i < n);
       if (i === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
     });
+    $(".book__steps").style.setProperty("--progress", String(n / 4));
     back.hidden = n === 1;
     next.textContent = n === 4 ? "Confirm appointment" : "Continue";
     if (n === 2) { drawCal(); drawSlots(); }

@@ -49,62 +49,118 @@
   min-width: 0;
 }
 
-/* Steps: four numbers on one line; done steps can be revisited */
+/* Steps: one line, "01 How and what" to "04 Confirm", over a thin track
+   that fills in ink as you go (--progress, set by booking.js). Done steps
+   turn to ink and can be revisited; the steps ahead stay quiet. */
 .book__steps {
+  --progress: 0.25;
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--s-2);
-  margin-bottom: var(--s-7);
+  gap: var(--s-4);
+  margin-bottom: var(--s-8);
+  padding-bottom: var(--s-4);
+}
+
+.book__steps::before,
+.book__steps::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+}
+
+.book__steps::before {
+  right: 0;
+  background: var(--c-line);
+}
+
+.book__steps::after {
+  width: calc(var(--progress) * 100%);
+  height: 2px;
+  bottom: -0.5px;
+  background: var(--c-ink);
+  transition: width var(--dur-slow) var(--ease-out);
 }
 
 .book__step button {
-  display: grid;
-  gap: var(--s-2);
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
   width: 100%;
-  padding: var(--s-3) 0 0;
+  min-height: var(--tap);
+  padding: 0;
   border: 0;
-  border-top: 1px solid var(--c-line);
   background: none;
   color: var(--c-ink-muted);
   text-align: left;
-  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 .book__step button:disabled {
   cursor: default;
 }
 
-.book__step.is-done button,
-.book__step.is-current button {
-  border-top-color: var(--c-ink);
+.book__step-num {
+  flex: none;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.book__step-name {
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book__step.is-current button,
+.book__step.is-done button {
   color: var(--c-ink);
 }
 
-.book__step.is-current button {
-  box-shadow: inset 0 1px 0 var(--c-ink);
+.book__step.is-current .book__step-name {
+  font-weight: var(--fw-medium);
+}
+
+/* a done step shows a tick in place of its number */
+.book__step.is-done .book__step-num {
+  position: relative;
+  visibility: hidden;   /* keeps its width, so the names stay in line */
+}
+
+.book__step.is-done .book__step-num::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.3em;
+  width: 0.7rem;
+  height: 0.38rem;
+  border-left: 1.25px solid currentColor;
+  border-bottom: 1.25px solid currentColor;
+  transform: rotate(-45deg);
+  visibility: visible;
 }
 
 .book__step.is-done button:not(:disabled):hover {
   color: var(--c-ink-muted);
 }
 
-.book__step-num {
-  font-size: var(--fs-small);
-  font-variant-numeric: tabular-nums;
+.book__step button:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 2px;
 }
 
-.book__step-name {
-  font-size: var(--fs-meta);
-}
-
-/* a phone: four bars, and one line under them for where you are,
-   "Step 2 of 4 · Day and time"; the numbers stay for screen readers */
+/* a phone: the track alone, and one line for where you are,
+   "Step 2 of 4 · Day and time"; the names stay for screen readers */
 @media (max-width: 47.99rem) {
   .book__steps {
-    position: relative;
     counter-reset: step;
-    padding-bottom: calc(var(--lh-meta) * 1em + var(--s-3));
+    gap: 0;
     margin-bottom: var(--s-6);
+    padding-bottom: var(--s-3);
   }
 
   .book__step {
@@ -112,8 +168,7 @@
   }
 
   .book__step button {
-    min-height: 2rem;   /* the bar stays easy to tap for going back */
-    padding-top: 0;
+    min-height: 1.75rem;
   }
 
   .book__step-num,
@@ -130,14 +185,12 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    top: 0;
   }
 
   .book__step.is-current .book__step-name::before {
     content: "Step " counter(step) " of 4 · ";
+    font-weight: var(--fw-regular);
     color: var(--c-ink-muted);
   }
 }
