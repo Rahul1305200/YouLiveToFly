@@ -688,7 +688,7 @@
       }
     }
     ui.saved.textContent = "";
-    document.querySelectorAll("dialog[open]").forEach((d) => { if (d !== dialog && d.id !== "lookview") d.close(); });
+    document.querySelectorAll("dialog[open]").forEach((d) => { if (d !== dialog && d.id !== "lookview" && d.id !== "consent") d.close(); });
     dialog.showModal();
     document.body.classList.add("is-locked");
     ensureBody();

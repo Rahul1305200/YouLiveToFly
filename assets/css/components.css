@@ -3329,3 +3329,451 @@ body[data-no-cta] .cta-band {
 .lookview__buy .make-custom {
   margin-bottom: var(--s-4);
 }
+
+/* 20. Cookie consent: asked once, in the middle of the screen; the choice is
+   equal (Decline all and Accept all weigh the same) and can be changed any
+   time from Cookie settings in the footer or the button at the bottom left */
+.consent {
+  width: min(34rem, calc(100vw - 2 * var(--gutter)));
+  max-width: none;
+  max-height: min(42rem, calc(100dvh - 2 * var(--gutter)));
+  padding: 0;
+  border: 0;
+  background: var(--c-page);
+  color: var(--c-ink);
+}
+
+.consent[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  animation: pop-in var(--dur-slow) var(--ease-out);
+}
+
+.consent::backdrop {
+  background: rgb(20 20 20 / 0.32);
+}
+
+.consent[open]::backdrop {
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+/* on the cookie and privacy pages it stays out of the way of the text */
+.consent.consent--docked {
+  position: fixed;
+  inset: auto var(--gutter) var(--gutter) auto;
+  z-index: calc(var(--z-header) + 1);
+  max-height: min(42rem, calc(100dvh - var(--header-h) - 2 * var(--gutter)));
+  margin: 0;
+  box-shadow: 0 0 0 1px var(--c-line);
+}
+
+.consent__scroll {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+  padding: var(--s-6) var(--s-6) var(--s-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.consent__main,
+.consent__doc {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+.consent__main[hidden],
+.consent__doc[hidden] {
+  display: none;
+}
+
+.consent__doc {
+  animation: make-in var(--dur-base) var(--ease-out);
+}
+
+.consent__back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 2.25rem;
+  margin-left: calc(var(--s-1) * -1);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-meta);
+  color: var(--c-ink);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.consent__back:hover {
+  color: var(--c-ink-muted);
+}
+
+.consent__back svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+/* the policy text, set small to read inside the box */
+.consent__doc-body {
+  display: grid;
+  gap: var(--s-3);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--c-ink-muted);
+}
+
+.consent__doc-body h2 {
+  margin-top: var(--s-3);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-meta);
+  color: var(--c-ink);
+}
+
+.consent__doc-body h3 {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--c-ink);
+}
+
+.consent__doc-body ul {
+  display: grid;
+  gap: var(--s-2);
+  padding-left: var(--s-4);
+  list-style: disc;
+}
+
+.consent__doc-body strong {
+  font-weight: var(--fw-medium);
+  color: var(--c-ink);
+}
+
+.consent__title {
+  font-size: var(--fs-lv-sub);
+  line-height: var(--lh-title);
+}
+
+.consent__title:focus {
+  outline: none;
+}
+
+.consent__text {
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--c-ink-muted);
+}
+
+.consent__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+}
+
+.consent__links a,
+.consent__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  font-size: var(--fs-meta);
+  color: var(--c-ink);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.consent__links a::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-left: var(--s-2);
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.consent__links a:hover,
+.consent__more:hover {
+  color: var(--c-ink-muted);
+}
+
+.consent__more {
+  justify-self: start;
+  gap: var(--s-2);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.consent__more::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: -0.2rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.consent__more[aria-expanded="true"]::after {
+  margin-top: 0.2rem;
+  transform: rotate(-135deg);
+}
+
+.consent__details {
+  display: grid;
+  gap: var(--s-5);
+  animation: make-in var(--dur-base) var(--ease-out);
+}
+
+.consent__groups {
+  display: grid;
+  border-top: 1px solid var(--c-line);
+}
+
+.consent__group {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.consent__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: var(--tap);
+}
+
+label.consent__row {
+  cursor: pointer;
+}
+
+.consent__name {
+  font-size: var(--fs-meta);
+}
+
+.consent__always {
+  font-size: var(--fs-small);
+  font-style: italic;
+  color: var(--c-ink-muted);
+}
+
+.consent__desc {
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--c-ink-muted);
+}
+
+.consent__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-6) var(--s-6);
+  border-top: 1px solid var(--c-line);
+}
+
+.consent__actions .btn {
+  padding-inline: var(--s-3);
+}
+
+@media (max-width: 29.99rem) {
+  .consent__scroll {
+    padding: var(--s-5) var(--s-5) var(--s-4);
+  }
+
+  .consent__actions {
+    padding: var(--s-4) var(--s-5) var(--s-5);
+  }
+}
+
+/* An on/off switch: a native checkbox, drawn as a track and a knob */
+.switch {
+  flex: none;
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 1px solid var(--c-ink);
+  border-radius: 999px;
+  background: var(--c-page);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--c-ink);
+  transform: translate3d(0, -50%, 0);
+  transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+
+.switch:checked {
+  background: var(--c-ink);
+}
+
+.switch:checked::before {
+  background: var(--c-inverse);
+  transform: translate3d(1.2rem, -50%, 0);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .switch,
+  .switch::before {
+    forced-color-adjust: none;
+  }
+
+  .switch {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .switch::before {
+    background: CanvasText;
+  }
+
+  .switch:checked {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .switch:checked::before {
+    background: HighlightText;
+  }
+}
+
+/* the way back to the choice: small, round, bottom left, out of the way */
+.consent-reopen {
+  position: fixed;
+  left: var(--s-3);
+  bottom: var(--s-3);
+  z-index: calc(var(--z-header) - 1);   /* above the page, under the header and the price bar */
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  background: var(--c-page);
+  color: var(--c-ink);
+  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.consent-reopen[hidden] {
+  display: none;
+}
+
+/* on a phone it would sit on top of the content: Cookie settings in the footer does the job */
+@media (max-width: 47.99rem) {
+  .consent-reopen {
+    display: none;
+  }
+}
+
+.consent-reopen:hover {
+  border-color: var(--c-ink);
+}
+
+.consent-reopen svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+/* on a phone product page the price bar holds the bottom: sit above it */
+@media (max-width: 63.99rem) {
+  body:has(.buy-bar.is-visible) .consent-reopen {
+    transform: translate3d(0, calc(-1 * var(--buy-bar-h, 4.5rem)), 0);
+  }
+}
+
+.footer-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  color: var(--c-ink-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footer-nav__btn:hover {
+  color: var(--c-ink);
+}
+
+/* 21. Book an appointment: one quiet row under the buying buttons, on every
+   product page and in the Look view; it leads to /book-an-appointment/ */
+.book-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--s-4);
+  align-items: center;
+  margin-top: var(--s-5);
+  padding: var(--s-4) 0;
+  border-top: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-ink);
+}
+
+.book-link__icon,
+.book-link__arrow {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+.book-link__arrow {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.book-link__text {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.book-link__title {
+  font-size: var(--fs-meta);
+}
+
+.book-link__note {
+  font-size: var(--fs-small);
+  font-style: italic;
+  color: var(--c-ink-muted);
+}
+
+.book-link:hover .book-link__arrow {
+  transform: translate3d(0.25rem, 0, 0);
+}
+
+.book-link:hover .book-link__title {
+  color: var(--c-ink-muted);
+}
+
+.lookview__content > .book-link {
+  margin-top: 0;
+}

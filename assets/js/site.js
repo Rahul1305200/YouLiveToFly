@@ -247,7 +247,7 @@
       el.src = at(path); el.onload = done; el.onerror = fail;
       document.head.appendChild(el);
     });
-    profileLoading = Promise.all([css, script("assets/js/body3d.js?v=5a177b14").then(() => script("assets/js/custom-order.js?v=fc8e3c23"))])
+    profileLoading = Promise.all([css, script("assets/js/body3d.js?v=5a177b14").then(() => script("assets/js/custom-order.js?v=50e747a2"))])
       .catch((err) => { profileLoading = null; throw err; });
     return profileLoading;
   };
@@ -310,7 +310,7 @@
       if (!cartEl || typeof cartEl.showModal !== "function") return;
       opener = from || document.activeElement;
       if (!cartEl.open) {
-        document.querySelectorAll("dialog[open]").forEach((d) => { if (d !== cartEl && d.id !== "lookview" && d.id !== "film") d.close(); });
+        document.querySelectorAll("dialog[open]").forEach((d) => { if (d !== cartEl && d.id !== "lookview" && d.id !== "film" && d.id !== "consent") d.close(); });
         cartEl.showModal();
         document.body.classList.add("is-locked");
       }
@@ -375,6 +375,140 @@
     return { add, open, setQty, clear, on, items: () => items.map((i) => ({ ...i })) };
   })();
   window.yltfCart = cart;
+
+  /* Cookie consent: asked once (again after a year), in the middle of the
+     screen; on the cookie and privacy pages it docks in a corner so the text
+     stays readable. The choice is kept in local storage and a first-party
+     cookie (so the server can read it later), and announced with a
+     "yltf:consent" event; window.yltfConsent.allows("statistical") tells any
+     script whether it may run. Strictly necessary is always on. ----------- */
+  const consent = (() => {
+    const dlg = document.getElementById("consent");
+    const KEY = "yltf-consent";
+    const VERSION = 1;
+    const YEAR = 365 * 24 * 60 * 60 * 1000;
+    const GROUPS = ["functional", "statistical", "marketing"];
+    const read = () => {
+      try {
+        const v = JSON.parse(localStorage.getItem(KEY) || "null");
+        return v && v.v === VERSION && Date.now() - Date.parse(v.at) < YEAR ? v : null;
+      } catch (err) { return null; }
+    };
+    let state = read();
+    const reopeners = [...document.querySelectorAll("[data-consent-open]")];
+    const floatBtn = document.querySelector(".consent-reopen");
+    const showFloat = () => { if (floatBtn) floatBtn.hidden = !state; };
+    showFloat();
+    const api = {
+      get: () => (state ? { ...state } : null),
+      allows: (group) => group === "necessary" || !!(state && state[group]),
+      open: () => {},
+    };
+    window.yltfConsent = api;
+    if (!dlg || typeof dlg.showModal !== "function") return api;
+
+    const boxes = Object.fromEntries(GROUPS.map((g) => [g, dlg.querySelector(`input[name="${g}"]`)]));
+    const more = dlg.querySelector("[data-consent-more]");
+    const details = dlg.querySelector(".consent__details");
+    const docked = /^\/(?:[^/]+\/)?(cookie-policy|privacy-policy)\/?$/.test(location.pathname);
+    let opener = null;
+
+    const setDetails = (open) => {
+      details.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? "Hide details" : "Show details";
+    };
+    const fill = () => GROUPS.forEach((g) => { if (boxes[g]) boxes[g].checked = !!(state && state[g]); });
+    const save = (choice) => {
+      state = { v: VERSION, necessary: true, ...choice, at: new Date().toISOString() };
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) { /* storage unavailable: asked again next time */ }
+      const code = GROUPS.map((g) => g[0] + (state[g] ? 1 : 0)).join("");
+      document.cookie = `yltf_consent=${code}; max-age=${365 * 24 * 60 * 60}; path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+      document.dispatchEvent(new CustomEvent("yltf:consent", { detail: { ...state } }));
+      showFloat();
+      dlg.close();
+    };
+    const open = (from) => {
+      if (dlg.open) return;
+      opener = from || null;
+      fill();
+      setDetails(!!state);   /* coming back to change it: the switches show at once */
+      dlg.classList.toggle("consent--docked", docked && !state);
+      if (docked && !state) dlg.show(); else { dlg.showModal(); document.body.classList.add("is-locked"); }
+      dlg.querySelector(".consent__title").focus({ preventScroll: true });
+    };
+    api.open = open;
+
+    more.addEventListener("click", () => setDetails(details.hidden));
+
+    /* the Cookie Policy opens inside the box (its text comes from the policy
+       page itself, so there is one copy); Back returns to the choice. If it
+       cannot be loaded, the link simply opens the page. */
+    const main = dlg.querySelector("[data-consent-main]");
+    const doc = dlg.querySelector("[data-consent-doc]");
+    const docBody = dlg.querySelector("[data-consent-doc-body]");
+    const scroller = dlg.querySelector("[data-consent-scroll]");
+    const readLink = dlg.querySelector("[data-consent-read]");
+    let policy = null;
+    const reading = (on) => {
+      main.hidden = on;
+      doc.hidden = !on;
+      scroller.scrollTop = 0;
+      (on ? doc.querySelector(".consent__title") : readLink).focus({ preventScroll: true });
+    };
+    readLink?.addEventListener("click", async (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   /* a new tab is the visitor's choice */
+      e.preventDefault();
+      try {
+        if (!policy) {
+          const page = new DOMParser().parseFromString(await (await fetch(readLink.href)).text(), "text/html");
+          const body = page.querySelector(".doc__body");
+          if (!body) throw new Error("no policy text");
+          body.querySelectorAll(".doc__actions, [data-reveal]").forEach((el) => {
+            if (el.classList.contains("doc__actions")) el.remove(); else el.removeAttribute("data-reveal");
+          });
+          body.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+          policy = body.innerHTML;
+        }
+        docBody.innerHTML = policy;
+        reading(true);
+      } catch (err) {
+        location.href = readLink.href;
+      }
+    });
+    dlg.querySelector("[data-consent-back]")?.addEventListener("click", () => reading(false));
+    dlg.addEventListener("close", () => { if (!doc.hidden) { main.hidden = false; doc.hidden = true; } });
+    dlg.querySelectorAll("[data-consent-choice]").forEach((b) => b.addEventListener("click", () => {
+      const all = b.dataset.consentChoice === "all";
+      save(Object.fromEntries(GROUPS.map((g) => [g, all])));
+    }));
+    dlg.querySelector("[data-consent-save]").addEventListener("click", () => {
+      save(Object.fromEntries(GROUPS.map((g) => [g, !!boxes[g]?.checked])));
+    });
+    /* a first choice has to be made: Escape only closes it once there is one.
+       Browsers let a dialog be cancelled once without a click (close-watcher
+       rule), so the key itself is stopped, and a close with no choice (a back
+       gesture) asks again */
+    dlg.addEventListener("keydown", (e) => { if (e.key === "Escape" && !state) e.preventDefault(); });
+    dlg.addEventListener("cancel", (e) => { if (!state) e.preventDefault(); });
+    dlg.addEventListener("close", () => {
+      if (!state && !dlg.classList.contains("consent--docked")) { setTimeout(() => open(opener), 0); return; }
+      dlg.classList.remove("consent--docked");
+      if (!document.querySelector("dialog[open]")) document.body.classList.remove("is-locked");
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+      opener = null;
+    });
+    reopeners.forEach((b) => b.addEventListener("click", () => open(b)));
+    /* coming back (browser Back) after choosing on another page */
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      state = read();
+      showFloat();
+      if (state && dlg.open) dlg.close();
+    });
+    if (!state) open();
+    return api;
+  })();
 
   /* Newsletter pop-up: offered once per visitor, after a real moment of
      interest (12 s or half the page), never over another panel ------------ */
@@ -509,7 +643,7 @@
       content: $("[data-lv-content]"), title: $("[data-lv-title]"), price: $("[data-lv-price]"),
       collection: $("[data-lv-collection]"), thumbs: $("[data-lv-thumbs]"), form: $("[data-lv-form]"),
       sizesWrap: $("[data-lv-sizes-wrap]"), sizes: $("[data-lv-sizes]"), add: $("[data-lv-add]"),
-      details: $("[data-lv-details]"), msg: $("[data-lv-msg]"),
+      details: $("[data-lv-details]"), book: $("[data-lv-book]"), msg: $("[data-lv-msg]"),
       make: $("[data-lv-make]"), makeCustom: $("[data-lv-make-custom]"), span: $("[data-lv-span]"),
       moreTitle: $("[data-lv-more-title]"), more: $("[data-lv-more]"),
     };
@@ -600,6 +734,7 @@
       ui.price.textContent = money(p.price);
       ui.collection.textContent = COLLECTION[p.collection] || "";
       ui.details.href = p.url;
+      if (ui.book) ui.book.href = `/YouLiveToFly/book-an-appointment/?product=${encodeURIComponent(p.slug)}`;
       showImage(p.images[0]);
 
       /* the photos first, the walk last; up to five sit in one row */
@@ -717,7 +852,7 @@
       ui.img.style.transition = "";
       ui.img.getAnimations().forEach((x) => x.cancel());
       if (target) target.style.visibility = "";
-      document.body.classList.remove("is-locked");
+      if (!document.querySelector("dialog[open]")) document.body.classList.remove("is-locked");
       if (!fromHistory) {
         if (pushed) { pushed = false; history.back(); } else setUrl(null);
       } else {
@@ -887,7 +1022,12 @@
       else if (slug && !lv.open) open(slug, null, document.querySelector(`[data-look="${CSS.escape(slug)}"] img`), { push: false });
     });
     const initial = new URL(location.href).searchParams.get("look");
-    if (initial) open(initial, null, null, { push: false });
+    if (initial) {
+      /* a first visit from a shared look: the cookie choice comes first */
+      const go = () => open(initial, null, null, { push: false });
+      if (!window.yltfConsent || window.yltfConsent.get() || !document.getElementById("consent")?.open) go();
+      else document.addEventListener("yltf:consent", go, { once: true });
+    }
   }
 
   /* Runway film: silent loops respect reduced motion; the full show opens

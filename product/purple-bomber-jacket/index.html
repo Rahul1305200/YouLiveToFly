@@ -16,13 +16,13 @@
 
   <link rel="stylesheet" href="assets/css/tokens.css?v=b2a1b83b">
   <link rel="stylesheet" href="assets/css/base.css?v=360483c8">
-  <link rel="stylesheet" href="assets/css/components.css?v=0e8dac98">
-  <link rel="stylesheet" href="assets/css/product.css?v=73cd1759">
+  <link rel="stylesheet" href="assets/css/components.css?v=dcb65952">
+  <link rel="stylesheet" href="assets/css/product.css?v=2e866004">
   <link rel="stylesheet" href="assets/css/custom-order.css?v=74a75185">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="assets/js/site.js?v=9317ba22" defer></script>
+  <script src="assets/js/site.js?v=b5950e05" defer></script>
   <script src="assets/js/body3d.js?v=5a177b14" defer></script>
-  <script src="assets/js/custom-order.js?v=fc8e3c23" defer></script>
+  <script src="assets/js/custom-order.js?v=50e747a2" defer></script>
   <script src="assets/js/product.js?v=668f71d1" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Purple Bomber Jacket", "image": ["https://youlivetofly.com/assets/img/products/purple-bomber-jacket-1.webp", "https://youlivetofly.com/assets/img/products/purple-bomber-jacket-2.webp", "https://youlivetofly.com/assets/img/products/purple-bomber-jacket-3.webp", "https://youlivetofly.com/assets/img/products/purple-bomber-jacket-4.webp"], "description": "Purple Bomber Jacket", "brand": {"@type": "Brand", "name": "You Live to Fly"}, "category": "Be Bold Collection", "offers": {"@type": "Offer", "url": "https://youlivetofly.com/product/purple-bomber-jacket/", "priceCurrency": "USD", "price": "150.00", "availability": "https://schema.org/InStock"}}</script>
 </head>
@@ -194,6 +194,11 @@
           <a class="btn btn--ghost btn--block" href="#" data-lv-details>View full details</a>
           <p class="lookview__msg" aria-live="polite" data-lv-msg></p>
         </form>
+        <a class="book-link" href="/YouLiveToFly/book-an-appointment/" data-lv-book>
+          <svg class="book-link__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+          <span class="book-link__text"><span class="book-link__title">Book an appointment</span><span class="book-link__note">Questions? Talk to us on a video or phone call.</span></span>
+          <svg class="book-link__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
 
         <section class="lookview__more" aria-labelledby="lv-more-title">
           <h3 class="lookview__more-title" id="lv-more-title" data-lv-more-title></h3>
@@ -408,6 +413,12 @@
           <p class="product__msg" aria-live="polite" data-msg></p>
         </form>
 
+        <a class="book-link" href="/YouLiveToFly/book-an-appointment/?product=purple-bomber-jacket">
+          <svg class="book-link__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+          <span class="book-link__text"><span class="book-link__title">Book an appointment</span><span class="book-link__note">Questions? Talk to us on a video or phone call.</span></span>
+          <svg class="book-link__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
+
 
 
         <div class="product__details">
@@ -562,6 +573,9 @@
               <li><a href="/YouLiveToFly/custom-order-terms/">Custom Order Terms</a></li>
               <li><a href="/YouLiveToFly/shipping-return-policy/">Shipping &amp; Return Policy</a></li>
               <li><a href="/YouLiveToFly/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/YouLiveToFly/cookie-policy/">Cookie Policy</a></li>
+              <li><button class="footer-nav__btn" type="button" data-consent-open>Cookie settings</button></li>
+              <li><a href="/YouLiveToFly/book-an-appointment/">Book an appointment</a></li>
               <li><a href="/YouLiveToFly/contact/">Contact</a></li>
             </ul>
           </div>
@@ -609,5 +623,67 @@
       <button class="nl-pop__skip" type="button" data-nl-close>No, thank you</button>
     </div>
   </dialog>
+  <!-- Cookie consent: asked once on the first visit, changed any time from
+       "Cookie settings" in the footer or the small button at the bottom left -->
+  <dialog class="consent" id="consent" aria-labelledby="consent-title" aria-describedby="consent-text" data-consent>
+    <div class="consent__scroll" data-consent-scroll>
+     <div class="consent__main" data-consent-main>
+      <h2 class="consent__title" id="consent-title" tabindex="-1" autofocus>Your privacy, your choice</h2>
+      <p class="consent__text" id="consent-text">We use cookies and similar technologies to keep this site working, to remember your choices, to understand how the site is used and, only if you allow it, to show you advertising that suits you.</p>
+      <p class="consent__text">Choose Accept all or Decline all, or pick what you allow under Show details. You can change your choice at any time from Cookie settings at the foot of every page.</p>
+      <p class="consent__links"><a href="/YouLiveToFly/cookie-policy/" data-consent-read>Cookie Policy</a><a href="/YouLiveToFly/privacy-policy/">Privacy Policy</a></p>
+      <button class="consent__more" type="button" aria-expanded="false" aria-controls="consent-details" data-consent-more>Show details</button>
+      <div class="consent__details" id="consent-details" hidden>
+        <ul class="consent__groups" role="list">
+            <li class="consent__group">
+              <div class="consent__row">
+                <span class="consent__name">Strictly necessary</span>
+                <span class="consent__always">Always on</span>
+              </div>
+              <p class="consent__desc">Keep the site working: your bag, checkout, signing in, your saved body profiles and this choice. They cannot be switched off.</p>
+            </li>
+            <li class="consent__group">
+              <label class="consent__row" for="consent-functional">
+                <span class="consent__name">Functional</span>
+                <input class="switch" type="checkbox" id="consent-functional" name="functional" aria-describedby="consent-functional-text">
+              </label>
+              <p class="consent__desc" id="consent-functional-text">Remember choices that make the site easier to use, such as preferences you set.</p>
+            </li>
+            <li class="consent__group">
+              <label class="consent__row" for="consent-statistical">
+                <span class="consent__name">Statistical</span>
+                <input class="switch" type="checkbox" id="consent-statistical" name="statistical" aria-describedby="consent-statistical-text">
+              </label>
+              <p class="consent__desc" id="consent-statistical-text">Tell us how visitors use the site, which pages are read and where people get stuck, in numbers that do not identify you, so we can make it better.</p>
+            </li>
+            <li class="consent__group">
+              <label class="consent__row" for="consent-marketing">
+                <span class="consent__name">Marketing</span>
+                <input class="switch" type="checkbox" id="consent-marketing" name="marketing" aria-describedby="consent-marketing-text">
+              </label>
+              <p class="consent__desc" id="consent-marketing-text">Let us and our advertising partners show you You Live to Fly advertising that suits you on other sites, and measure how well it works.</p>
+            </li>
+        </ul>
+        <button class="btn btn--block consent__save" type="button" data-consent-save>Save settings</button>
+      </div>
+     </div>
+     <!-- the Cookie Policy, read here without leaving the page -->
+     <div class="consent__doc" data-consent-doc hidden>
+      <button class="consent__back" type="button" data-consent-back>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Back
+      </button>
+      <h2 class="consent__title" id="consent-doc-title" tabindex="-1">Cookie Policy</h2>
+      <div class="consent__doc-body" data-consent-doc-body></div>
+     </div>
+    </div>
+    <div class="consent__actions">
+      <button class="btn btn--ghost" type="button" data-consent-choice="none">Decline all</button>
+      <button class="btn btn--ghost" type="button" data-consent-choice="all">Accept all</button>
+    </div>
+  </dialog>
+  <button class="consent-reopen" type="button" data-consent-open hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12.6A8.5 8.5 0 1 1 11.4 3.5a3 3 0 0 0 3.6 3.6 3 3 0 0 0 3.5 3.5 2.9 2.9 0 0 0 2 2Z"/><circle cx="8.5" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="13" cy="15" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+    <span class="visually-hidden">Cookie settings</span>
+  </button>
 </body>
 </html>

@@ -400,3 +400,15 @@
   margin: 0;
   color: var(--c-ink-muted);
 }
+
+/* Book an appointment sits right above the accordions: the first
+   accordion's line closes it, so there is one rule, not two */
+.product__info > .book-link {
+  max-width: 36rem;
+  margin-top: 0;
+  border-bottom: 0;
+}
+
+.product__info > .book-link + .product__details {
+  margin-top: calc(var(--s-6) * -1);   /* cancel the column gap: the row and the accordions touch */
+}
