@@ -790,3 +790,41 @@
     animation: none;
   }
 }
+
+/* Phones: fixes from the phone audit */
+@media (max-width: 47.99rem) {
+  /* Back and Continue share the row equally */
+  .mto__foot .mto__back,
+  .mto__foot .mto__next {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* the step dots and zoom buttons: a full tap area */
+  .mto__dots {
+    gap: 2.25rem;
+  }
+
+  .mto__dot {
+    position: relative;
+  }
+
+  .mto__dot::before {
+    content: "";
+    position: absolute;
+    inset: -1.125rem;   /* 8px dot + 36px: a 44px tap area */
+  }
+
+  .mto__zoom-btn {
+    width: var(--tap);
+    height: var(--tap);
+  }
+
+  .mto__tip {
+    padding-inline: var(--gutter);
+  }
+
+  .mto-chips .mto-label {
+    padding: 0;
+  }
+}

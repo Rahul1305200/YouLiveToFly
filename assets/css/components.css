@@ -3777,3 +3777,206 @@ label.consent__row {
 .lookview__content > .book-link {
   margin-top: 0;
 }
+
+/* 22. Phones: buttons fill the width ------------------------------------------
+   On a phone a button is never a short box on the left: a single button spans
+   the line, and two or more side by side share the row in equal halves (an
+   odd last one spans the row). Labels may wrap inside their button. Icon
+   buttons and full-width block buttons keep their own layout. Desktop and
+   tablet are untouched. */
+@media (max-width: 47.99rem) {
+  .btn:not(.btn--icon) {
+    width: 100%;
+    justify-self: stretch;
+    padding-inline: var(--s-2);
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+    line-height: 1.2;
+  }
+
+  /* a group of buttons (with or without a line of text) */
+  :is(div, p, nav, section, footer, header, form):has(> .btn:not(.btn--icon):not(.btn--block):not([hidden]) ~ .btn:not(.btn--icon):not(.btn--block):not([hidden])) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+    width: 100%;
+    justify-self: stretch;
+    justify-items: stretch;
+  }
+
+  :is(div, p, nav, section, footer, header, form):has(> .btn:not(.btn--icon):not(.btn--block):not([hidden]) ~ .btn:not(.btn--icon):not(.btn--block):not([hidden])) > :not(.btn) {
+    grid-column: 1 / -1;
+  }
+
+  /* an odd last button spans the row (counted among the buttons only) */
+  :is(div, p, nav, section, footer, header, form):has(> .btn:not(.btn--icon):not(.btn--block):not([hidden]) ~ .btn:not(.btn--icon):not(.btn--block):not([hidden])) > .btn:nth-last-child(1 of .btn:not(.btn--icon):not(.btn--block):not([hidden])):nth-child(odd of .btn:not(.btn--icon):not(.btn--block):not([hidden])) {
+    grid-column: 1 / -1;
+  }
+
+  /* a list of buttons, one button per item (search panel collections); cards that
+     only end in a button are not touched */
+  :is(ul, ol):has(> li > .btn:not(.btn--icon):only-child) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+    width: 100%;
+  }
+
+  :is(ul, ol):has(> li > .btn:not(.btn--icon):only-child) > li {
+    display: grid;
+  }
+
+  :is(ul, ol):has(> li > .btn:not(.btn--icon):only-child) > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* a button set on a picture or beside a field keeps its own size */
+  .newsletter__row .btn.btn,
+  .btn.product__walk-film {
+    width: auto;
+  }
+
+  /* long contact labels (an email address) do not halve well: one per line */
+  .contact__actions {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* footer and other small links: a full tap target */
+  .footer-nav a,
+  .footer-nav__btn,
+  .page-head__back,
+  .consent__links a,
+  .consent__more,
+  .consent__back {
+    min-height: var(--tap);
+  }
+
+  .consent__links {
+    row-gap: 0;
+  }
+
+  /* product names may run to three lines in the half-width columns */
+  .look__name {
+    -webkit-line-clamp: 3;
+  }
+
+  /* the footer without the empty bands */
+  .site-footer__inner,
+  .site-footer__top {
+    gap: var(--s-6);
+  }
+
+  /* newsletter sheet: the page gutter, no dead space, a full-width "No, thank you" */
+  .nl-pop__body {
+    padding: var(--s-8) var(--gutter) var(--s-5);
+  }
+
+  .nl-pop__close {
+    right: calc(var(--gutter) - var(--s-3));
+  }
+
+  .nl-pop__form .newsletter__msg:empty {
+    min-height: 0;
+    margin-top: calc(-1 * var(--s-3));
+  }
+
+  .nl-pop__skip {
+    justify-self: stretch;
+    text-align: center;
+  }
+
+  /* search results: names in full */
+  .search-results {
+    padding: var(--s-5) var(--s-3) var(--s-4);
+    column-gap: var(--s-3);
+  }
+
+  /* breadcrumb and small inline links: a taller tap area, the line unchanged */
+  .crumbs a,
+  .post-meta a {
+    display: inline-block;
+    padding-block: 0.625rem;
+    margin-block: -0.625rem;
+  }
+
+  /* text areas in the site's type, not the browser's */
+  .field--area {
+    font-family: inherit;
+    font-size: var(--fs-body);
+    color: inherit;
+  }
+}
+
+/* Phones: second audit round */
+@media (max-width: 47.99rem) {
+  /* the price bar keeps its name and price; its button stays compact */
+  .buy-bar .btn.btn {
+    width: auto;
+    flex: 0 0 auto;
+    padding-inline: var(--s-6);
+    white-space: nowrap;
+  }
+
+  /* shop and collection bar: tabs and the sort row fill the width; labels stay on one line */
+  .archive-bar {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+  }
+
+  .archive-tools {
+    gap: var(--s-3);
+  }
+
+  .archive-count,
+  .archive-tools .dropdown__button {
+    white-space: nowrap;
+  }
+
+  .archive-tools .dropdown__button {
+    gap: var(--s-2);
+  }
+
+  /* size guide: every size fits, even on the narrowest phones */
+  .size-table {
+    font-size: var(--fs-small);
+  }
+
+  .size-table th,
+  .size-table td {
+    padding-inline: var(--s-1);
+  }
+
+  /* Look view: the photo never wider than its stage */
+  .lookview__figure {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    max-height: 100%;
+  }
+
+  /* bag: the quantity and Remove keep apart */
+  .cart-item {
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    gap: var(--s-3);
+  }
+
+  /* a long placeholder ends in an ellipsis rather than being cut */
+  .field {
+    text-overflow: ellipsis;
+  }
+
+  /* contact: every button on its own full line */
+  .contact__actions {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  /* runway look card: "Shop this look" on one line, across its column */
+  .reel__shop {
+    align-self: stretch;
+    justify-content: center;
+    padding-inline: var(--s-1);
+    white-space: nowrap;
+  }
+}

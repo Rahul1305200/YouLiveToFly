@@ -560,3 +560,34 @@
     animation: none;
   }
 }
+
+/* Phones: fixes from the phone audit */
+@media (max-width: 47.99rem) {
+  .book__legend {
+    padding: 0;
+  }
+
+  /* Back and Continue share the row equally */
+  .book__nav [data-book-back],
+  .book__nav [data-book-next] {
+    flex: 1 1 0;
+    padding-inline: var(--s-2);
+  }
+
+  /* the step bars stay thin but are a full tap target for going back */
+  .book__step button {
+    position: relative;
+  }
+
+  .book__step button::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem 0;
+  }
+
+  /* on the last step and when booked, the review already lists the choices */
+  .book__layout:has(.book__panel[data-step="4"]:not([hidden])) .book__summary,
+  .book__layout:has(.book__done:not([hidden])) .book__summary {
+    display: none;
+  }
+}

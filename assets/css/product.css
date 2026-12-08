@@ -412,3 +412,17 @@
 .product__info > .book-link + .product__details {
   margin-top: calc(var(--s-6) * -1);   /* cancel the column gap: the row and the accordions touch */
 }
+
+/* Phones: fixes from the phone audit */
+@media (max-width: 47.99rem) {
+  /* the price bar never covers the end of the footer */
+  .buy-bar ~ .site-footer {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  /* the photo counter reads on the dark film and on the light photos */
+  .product__shot-count {
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+}

@@ -816,3 +816,57 @@
     opacity: 0.32;
   }
 }
+
+/* Phones: fixes from the phone audit */
+@media (max-width: 47.99rem) {
+  /* every tab visible: they wrap into rows instead of running off the screen */
+  .account-nav ul {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .account-nav li {
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  .account-nav a,
+  .account-nav button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* buttons in the dashboard and headings fill their line */
+  .account-panel__head .btn,
+  .account-block__head .btn {
+    flex: 1 0 100%;
+  }
+
+  .account-form__actions .btn,
+  .m-profile__actions .btn {
+    flex: 1 1 0;
+  }
+
+  /* "Browse products" is a button, not a sentence */
+  .account-muted + p {
+    margin-top: var(--s-4);
+  }
+
+  [data-recent-order] p > .btn,
+  [data-orders] > p > .btn {
+    font-style: normal;
+    -webkit-text-stroke: 0;
+  }
+
+  .auth__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+
+  /* Track your order: space between the intro and the form */
+  .track [data-track-form-wrap] {
+    display: grid;
+    gap: var(--s-5);
+  }
+}

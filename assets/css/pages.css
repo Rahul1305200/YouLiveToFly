@@ -1765,3 +1765,163 @@
   font-size: var(--fs-lv-sub);
   line-height: var(--lh-title);
 }
+
+/* Phones: fixes from the phone audit ---------------------------------------- */
+@media (max-width: 47.99rem) {
+  /* 404: room under the buttons for the big numeral; the heading of the floor spans both columns */
+  .lost {
+    padding-bottom: 9rem;
+  }
+
+  .lost__more {
+    grid-column: 1 / -1;
+  }
+
+  /* Redbubble: the two cards of a row line up, the button sits at the foot */
+  .rb-row {
+    align-items: stretch;
+  }
+
+  .rb-item {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .rb-item__name {
+    align-self: start;
+  }
+
+  .rb-item__btn {
+    align-self: end;
+    padding-block: var(--s-2);
+  }
+
+  /* Wishlist: Add to bag and Remove, one per line, full tap height */
+  .wish__actions {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .wish__actions .btn {
+    min-height: var(--tap);
+  }
+
+  /* doc pages: tables read as tables */
+  .doc__body table:not(.size-table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-meta);
+    line-height: var(--lh-body);
+  }
+
+  .doc__body table:not(.size-table) th,
+  .doc__body table:not(.size-table) td {
+    padding: var(--s-3) var(--s-3) var(--s-3) 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .doc__body table:not(.size-table) th {
+    font-weight: var(--fw-medium);
+    color: var(--c-ink-muted);
+  }
+
+  .doc__body table:not(.size-table) :is(th, td):last-child {
+    padding-right: 0;
+  }
+
+  /* custom order steps: the number above, the text across the card */
+  .doc__steps > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2);
+    padding: var(--s-5) var(--s-4);
+  }
+
+  .doc__steps > li::before {
+    grid-row: auto;
+    font-size: var(--fs-body);
+  }
+
+  /* About: photos at their own shape, faces kept in the frame, side photos across the column */
+  .about-split__media,
+  .about-mark__media {
+    aspect-ratio: auto;
+  }
+
+  .about-split__media img,
+  .about-mark__media img {
+    width: 100%;
+    height: auto;
+  }
+
+  .chapter__main img {
+    object-position: 50% 0;
+  }
+
+  .chapter__side {
+    width: 100%;
+  }
+
+  /* blog: tag links and share buttons at a full tap height; excerpts kept short; clearer headings */
+  .tag-list {
+    gap: 0 var(--s-5);
+  }
+
+  .tag-list a {
+    min-height: var(--tap);
+    align-items: center;
+  }
+
+  .post__foot .chip {
+    min-height: var(--tap);
+  }
+
+  .post__foot-row:last-child .chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .post__foot-row:last-child .chip {
+    justify-content: center;
+  }
+
+  .post-row__summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post__body h3 {
+    margin-top: var(--s-6);
+    font-size: 1.5rem;
+    line-height: var(--lh-title);
+  }
+}
+
+/* Phones: the search box never props the head wider than the screen */
+@media (max-width: 47.99rem) {
+  .archive-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search-page__input {
+    width: 100%;
+  }
+}
+
+/* Phones: the size chart shows every size (to XXL) without scrolling sideways */
+@media (max-width: 47.99rem) {
+  .size-table--page {
+    font-size: var(--fs-small);
+  }
+
+  .size-table--page th,
+  .size-table--page td {
+    padding: var(--s-3) var(--s-1);
+  }
+
+  .size-table--page th:first-child,
+  .size-table--page td:first-child {
+    padding-left: 0;
+  }
+}
