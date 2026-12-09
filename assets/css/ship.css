@@ -1,0 +1,550 @@
+/* ==========================================================================
+   Shipping calculator preview (/shipping-calculator/)
+   The shopper's bag and shipping options on the left, the owner's settings on
+   the right (on a phone, one at a time behind two tabs). Option rows, fields,
+   switches and buttons are the same parts as checkout.
+   ========================================================================== */
+
+.sd {
+  padding: var(--head-space) var(--gutter) var(--section-gap);
+}
+
+.sd__head {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 46rem;
+  margin-bottom: var(--s-7);
+}
+
+.sd__title {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+}
+
+.sd__lede {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-ink-muted);
+}
+
+.sd__note {
+  justify-self: start;
+  padding: var(--s-2) var(--s-4);
+  background: var(--c-floor);
+  font-size: var(--fs-small);
+}
+
+.sd__h2 {
+  margin: var(--s-7) 0 var(--s-4);
+  font-size: var(--fs-lv-sub);
+  line-height: var(--lh-title);
+}
+
+.sd-shop > .sd__h2:first-child,
+.sd-owner > .sd__h2:first-child {
+  margin-top: 0;
+}
+
+.sd__layout {
+  display: grid;
+  gap: var(--s-8);
+}
+
+@media (min-width: 64rem) {
+  .sd__layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+  }
+
+  .sd-owner {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-5));
+  }
+}
+
+/* Tabs: phone and tablet only */
+.sd__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: var(--s-6);
+  border: 1px solid var(--c-ink);
+}
+
+.sd__tab {
+  min-height: var(--tap);
+  border: 0;
+  background: var(--c-page);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: var(--fs-meta);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.sd__tab[aria-selected="true"] {
+  background: var(--c-ink);
+  color: var(--c-inverse);
+}
+
+.sd__tab:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 2px;
+}
+
+@media (min-width: 64rem) {
+  .sd__tabs {
+    display: none;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .sd[data-view="shop"] [data-sd-panel="owner"],
+  .sd[data-view="owner"] [data-sd-panel="shop"] {
+    display: none;
+  }
+}
+
+/* Paragraphs are italic site-wide for reading text; these are interface rows. */
+.sd-item p,
+.sd-row,
+.sd-alert {
+  font-style: normal;
+}
+
+/* Bag */
+.sd-bag {
+  display: grid;
+  border-top: 1px solid var(--c-line);
+}
+
+.sd-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: var(--s-4);
+  align-items: center;
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.sd-item__img {
+  width: 4.5rem;
+  aspect-ratio: var(--ratio-product);
+  object-fit: contain;
+  background: var(--c-floor);
+}
+
+.sd-item__name {
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+}
+
+.sd-item__price {
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+}
+
+.sd-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--c-line);
+}
+
+.sd-qty button {
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  background: none;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.sd-qty button:hover {
+  background: var(--c-floor);
+}
+
+.sd-qty output {
+  min-width: 1.75rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sd-empty {
+  padding: var(--s-5) 0;
+  color: var(--c-ink-muted);
+}
+
+.sd-add {
+  margin-top: var(--s-4);
+}
+
+.sd-add > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  cursor: pointer;
+  font-size: var(--fs-meta);
+  list-style: none;
+}
+
+.sd-add > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sd-add > summary::before {
+  content: "+";
+  margin-right: var(--s-2);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.sd-add[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.sd-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--seam);
+  margin-top: var(--s-3);
+}
+
+.sd-pick button {
+  display: grid;
+  gap: var(--s-2);
+  width: 100%;
+  padding: 0 0 var(--s-3);
+  border: 0;
+  background: none;
+  color: var(--c-ink);
+  font: inherit;
+  font-size: var(--fs-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sd-pick img {
+  width: 100%;
+  aspect-ratio: var(--ratio-product);
+  object-fit: contain;
+  background: var(--c-floor);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.sd-pick button:hover img {
+  opacity: 0.85;
+}
+
+.sd-pick button:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 2px;
+}
+
+.sd-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.sd-row--total {
+  border-top: 1px solid var(--c-ink);
+  font-size: var(--fs-price);
+}
+
+/* Address */
+.sd-addr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--s-4);
+  align-items: end;
+}
+
+.sd-field {
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--fs-small);
+}
+
+.sd-field .field {
+  width: 100%;
+}
+
+.sd-addr .sd-switch,
+.sd-error {
+  grid-column: 1 / -1;
+}
+
+.sd-error {
+  color: #9b1c1c;
+  font-size: var(--fs-small);
+}
+
+.field[aria-invalid="true"] {
+  border-color: #9b1c1c;
+}
+
+/* Switches and radios */
+.sd-switch,
+.sd-radio {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tap);
+  font-size: var(--fs-meta);
+  cursor: pointer;
+}
+
+.sd-radio input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--c-ink);
+}
+
+/* Shipping options: checkout's choice rows */
+.choices {
+  display: grid;
+  border: 1px solid var(--c-line);
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--s-1) var(--s-4);
+  align-items: center;
+  padding: var(--s-4) var(--s-5);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.choice + .choice {
+  border-top: 1px solid var(--c-line);
+}
+
+.choice:hover {
+  background: var(--c-floor);
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  margin: 0;
+}
+
+.choice__dot {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--c-ink-muted);
+  border-radius: 50%;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.choice input:checked + .choice__dot {
+  border-color: var(--c-ink);
+  box-shadow: inset 0 0 0 4px var(--c-page), inset 0 0 0 10px var(--c-ink);
+}
+
+.choice input:focus-visible + .choice__dot {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+.sd-opt__name {
+  font-size: var(--fs-body);
+}
+
+.sd-opt__meta {
+  grid-column: 2 / 3;
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+}
+
+.sd-opt__price {
+  grid-row: 1;
+  grid-column: 3;
+  font-size: var(--fs-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.sd-tag {
+  display: inline-block;
+  margin-left: var(--s-2);
+  padding: 0.125rem var(--s-2);
+  border: 1px solid var(--c-ink);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  vertical-align: 0.15em;
+}
+
+.sd-how {
+  grid-column: 2 / -1;
+  font-size: var(--fs-small);
+}
+
+.sd-how > summary {
+  cursor: pointer;
+  color: var(--c-ink-muted);
+  padding: var(--s-1) 0;
+}
+
+.sd-how table {
+  width: 100%;
+  max-width: 24rem;
+  margin-top: var(--s-2);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.sd-how th {
+  font-weight: 400;
+  text-align: left;
+  padding: 0.125rem 0;
+}
+
+.sd-how td {
+  text-align: right;
+  padding: 0.125rem 0 0.125rem var(--s-4);
+}
+
+.sd-status {
+  margin-bottom: var(--s-3);
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+}
+
+.sd-status:empty {
+  display: none;
+}
+
+.sd-totals {
+  margin-top: var(--s-5);
+}
+
+.sd-alert {
+  margin: var(--s-4) 0;
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-floor);
+  border: 1px solid var(--c-ink);
+  font-size: var(--fs-meta);
+}
+
+[data-sd-place] {
+  margin-top: var(--s-4);
+}
+
+/* Owner */
+.sd-owner {
+  padding: var(--s-6);
+  background: var(--c-floor);
+}
+
+.sd-set {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.sd-group {
+  display: grid;
+  gap: var(--s-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 var(--s-5);
+  border: 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.sd-group legend {
+  margin-bottom: var(--s-2);
+  padding: 0;
+  font-size: var(--fs-body);
+}
+
+.sd-hint {
+  font-size: var(--fs-small);
+  color: var(--c-ink-muted);
+}
+
+.sd-nums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--s-3) var(--s-4);
+  margin: var(--s-2) 0;
+}
+
+.sd-num {
+  display: grid;
+  gap: var(--s-1);
+  font-size: var(--fs-small);
+}
+
+.sd-num__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sd-num__box i {
+  position: absolute;
+  font-style: normal;
+  color: var(--c-ink-muted);
+  pointer-events: none;
+}
+
+.sd-num__box i:first-child {
+  left: var(--s-3);
+}
+
+.sd-num__box i:last-child:not(:first-child),
+.sd-num__box input + i {
+  right: var(--s-3);
+}
+
+.sd-num .field {
+  width: 100%;
+  min-height: var(--tap);
+  padding-left: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sd-owner .field {
+  background: var(--c-page);
+}
+
+.sd-num__box:not(:has(i:first-child)) .field,
+.sd-num__box input:first-child {
+  padding-left: var(--s-3);
+}
+
+@media (max-width: 47.99rem) {
+  .sd-owner {
+    padding: var(--s-5) var(--s-4);
+    margin: 0 calc(-1 * var(--gutter));
+  }
+
+  .sd-addr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .choice {
+    padding: var(--s-4);
+  }
+
+  .sd-item {
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+  }
+
+  .sd-item__img {
+    width: 3.75rem;
+    grid-row: span 2;
+  }
+
+  .sd-qty {
+    justify-self: start;
+  }
+}
